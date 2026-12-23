@@ -1,0 +1,5 @@
+# Root workspace dependencies
+-r backend/requirements.txt
+-r data_pipeline/requirements.txt
+-r ml_model/requirements.txt
+-r generative_ai/requirements.txt

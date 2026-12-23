@@ -1,0 +1,1 @@
+# Data pipeline dependencies (e.g., numpy, pandas, pillow, opencv-python, scikit-learn)
