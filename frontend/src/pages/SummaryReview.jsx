@@ -14,12 +14,14 @@ export default function SummaryReview({ scan, onUpdateScan }) {
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [saveError, setSaveError] = useState("");
 
   useEffect(() => {
     if (scan) {
       setEditedSummary(scan.aiSummary || "");
       setNotes(scan.radiologistNotes || "");
       setFeedback("");
+      setSaveError("");
     }
   }, [scan]);
 
@@ -34,16 +36,22 @@ export default function SummaryReview({ scan, onUpdateScan }) {
   const submitReview = async (status, flagged = scan.flagged, label = "Changes saved") => {
     setSaving(true);
     setFeedback("");
+    setSaveError("");
     const payload = {
       aiSummary: editedSummary,
       radiologistNotes: notes,
       status,
       flagged,
     };
-    const res = await updateScanReview(scan.id, payload);
-    onUpdateScan?.({ ...scan, ...payload, updatedAt: res.updatedAt || new Date().toISOString() });
-    setSaving(false);
-    setFeedback(`${label} (${status})`);
+    try {
+      const updated = await updateScanReview(scan.id, payload);
+      onUpdateScan?.(updated);
+      setFeedback(`${label} (${updated.status})`);
+    } catch (err) {
+      setSaveError(err.message || "Failed to save review to backend.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -105,6 +113,12 @@ export default function SummaryReview({ scan, onUpdateScan }) {
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-clinical-500"
           />
         </div>
+
+        {saveError && (
+          <p className="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+            {saveError}
+          </p>
+        )}
 
         {feedback && (
           <p className="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">

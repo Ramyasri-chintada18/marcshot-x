@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Layers } from "lucide-react";
 
 export default function HeatmapViewer({
@@ -7,6 +7,16 @@ export default function HeatmapViewer({
   mode = "overlay",
 }) {
   const [opacity, setOpacity] = useState(55);
+  const [baseError, setBaseError] = useState(false);
+  const [heatmapError, setHeatmapError] = useState(false);
+
+  useEffect(() => {
+    setBaseError(false);
+  }, [imageUrl]);
+
+  useEffect(() => {
+    setHeatmapError(false);
+  }, [heatmapUrl]);
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col">
@@ -20,21 +30,31 @@ export default function HeatmapViewer({
       </div>
 
       <div className="bg-slate-950 h-80 relative flex items-center justify-center overflow-hidden">
-        {mode === "overlay" && (
+        {mode === "overlay" && imageUrl && !baseError && (
           <img
             src={imageUrl}
             alt="Base MRI"
+            onError={() => setBaseError(true)}
             className="max-h-full max-w-full object-contain"
           />
         )}
-        <img
-          src={heatmapUrl}
-          alt="Grad-CAM Heatmap"
-          className={`max-h-full max-w-full object-contain ${
-            mode === "overlay" ? "absolute inset-0 m-auto mix-blend-screen" : ""
-          }`}
-          style={{ opacity: mode === "overlay" ? opacity / 100 : 1 }}
-        />
+        {heatmapUrl && !heatmapError ? (
+          <img
+            src={heatmapUrl}
+            alt="Grad-CAM Heatmap"
+            onError={() => setHeatmapError(true)}
+            className={`max-h-full max-w-full object-contain ${
+              mode === "overlay" && imageUrl && !baseError
+                ? "absolute inset-0 m-auto mix-blend-screen"
+                : ""
+            }`}
+            style={{ opacity: mode === "overlay" ? opacity / 100 : 1 }}
+          />
+        ) : (
+          <p className="text-xs text-slate-400 px-6 text-center">
+            Grad-CAM attention heatmap is not available for this analysis yet.
+          </p>
+        )}
       </div>
 
       <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 flex items-center gap-3">

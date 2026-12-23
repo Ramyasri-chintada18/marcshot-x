@@ -21,6 +21,7 @@ from backend.database.connection import SessionLocal, init_db
 from backend.routes import (
     dashboard_routes,
     evaluation_routes,
+    frontend_compat_routes,
     image_routes,
     prediction_routes,
     review_routes,
@@ -240,6 +241,8 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     api_router.include_router(dashboard_routes.router)
 
     application.include_router(api_router)
+    # Mount backward-compatible /api routes for existing frontend/src/services/api.js
+    application.include_router(frontend_compat_routes.router, prefix="/api")
 
     @application.get("/", tags=["Health"])
     def root_info():

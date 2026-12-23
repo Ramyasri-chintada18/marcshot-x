@@ -1,5 +1,6 @@
 import axios from "axios";
 
+<<<<<<< Updated upstream
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/$/, "");
 
 const api = axios.create({
@@ -103,11 +104,55 @@ export async function getScans(pageSize = 24, datasetSplit = "validation") {
     if (!latestByImage.has(a.image_id)) {
       latestByImage.set(a.image_id, a);
     }
+=======
+const rawBase = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api"
+).replace(/\/+$/, "");
+
+// Support either "http://localhost:8000" or "http://localhost:8000/api"
+const API_BASE = rawBase.endsWith("/api") ? rawBase : `${rawBase}/api`;
+const API_V1_BASE = `${API_BASE}/v1`;
+
+const api = axios.create({
+  baseURL: API_BASE,
+  timeout: 15000,
+});
+
+const apiV1 = axios.create({
+  baseURL: API_V1_BASE,
+  timeout: 30000,
+});
+
+function formatApiError(err, fallback = "Unable to reach the backend API.") {
+  const detail =
+    err?.response?.data?.error?.message ||
+    err?.response?.data?.detail ||
+    err?.message;
+  return detail || fallback;
+}
+
+export async function getHealth() {
+  try {
+    const res = await apiV1.get("/health");
+    return res.data;
+  } catch (err) {
+    throw new Error(formatApiError(err, "Backend health check failed."));
+  }
+}
+
+export async function getScans() {
+  try {
+    const res = await api.get("/scans");
+    return Array.isArray(res.data) ? res.data : [];
+  } catch (err) {
+    throw new Error(formatApiError(err, "Failed to load MRI scans from backend."));
+>>>>>>> Stashed changes
   }
   return images.map((img) => mapImageWithAnalysis(img, latestByImage.get(img.image_id) || null));
 }
 
 export async function getScanById(id) {
+<<<<<<< Updated upstream
   const imgRes = await api.get(`/images/${encodeURIComponent(id)}`);
   const analysesRes = await api
     .get("/analyses", { params: { image_id: id, page: 1, page_size: 1, include_mock: true } })
@@ -115,6 +160,27 @@ export async function getScanById(id) {
   const analysis = analysesRes.data?.items?.[0] || null;
   if (!analysis) {
     return mapImageWithAnalysis(imgRes.data, null);
+=======
+  try {
+    const res = await api.get(`/scans/${encodeURIComponent(id)}`);
+    return res.data;
+  } catch (err) {
+    throw new Error(formatApiError(err, `Failed to load scan '${id}'.`));
+  }
+}
+
+export async function analyzeImage(imageId) {
+  try {
+    const res = await apiV1.post("/analyze", {
+      image_id: imageId,
+      include_heatmap: true,
+      include_summary: true,
+      include_evaluation: true,
+    });
+    return res.data;
+  } catch (err) {
+    throw new Error(formatApiError(err, `Failed to analyze image '${imageId}'.`));
+>>>>>>> Stashed changes
   }
   const detailRes = await api.get(`/analyses/${encodeURIComponent(analysis.analysis_id)}`).catch(() => null);
   const detail = detailRes?.data;
@@ -138,9 +204,17 @@ export async function runAnalyzeImage(imageId) {
 }
 
 export async function updateScanReview(id, payload) {
+<<<<<<< Updated upstream
   const targetScan = await getScanById(id);
   if (!targetScan.analysisId) {
     throw new Error("Run model analysis on this scan before submitting a review.");
+=======
+  try {
+    const res = await api.patch(`/scans/${encodeURIComponent(id)}/review`, payload);
+    return res.data;
+  } catch (err) {
+    throw new Error(formatApiError(err, "Failed to save radiologist review."));
+>>>>>>> Stashed changes
   }
   const backendStatus = LABEL_TO_REVIEW_STATUS[payload.status] || "pending";
   const res = await api.post("/reviews", {
@@ -158,6 +232,7 @@ export async function updateScanReview(id, payload) {
 }
 
 export async function getEvaluationMetrics() {
+<<<<<<< Updated upstream
   const [modelRes, sumRes] = await Promise.all([
     api.get("/evaluation/model").catch(() => ({ data: { available: false } })),
     api.get("/evaluation/summaries", { params: { include_mock: false } }).catch(() => ({ data: { available: false } })),
@@ -196,6 +271,24 @@ export async function getEvaluationMetrics() {
     ],
     raw: { model: modelData, summaries: sumRes.data || {} },
   };
+=======
+  try {
+    const res = await api.get("/evaluation");
+    return res.data;
+  } catch (err) {
+    throw new Error(formatApiError(err, "Failed to load evaluation metrics."));
+  }
+>>>>>>> Stashed changes
 }
 
+export async function getDatasetStatistics() {
+  try {
+    const res = await apiV1.get("/dataset/statistics");
+    return res.data;
+  } catch (err) {
+    throw new Error(formatApiError(err, "Failed to load dataset statistics."));
+  }
+}
+
+export { API_BASE, API_V1_BASE };
 export default api;

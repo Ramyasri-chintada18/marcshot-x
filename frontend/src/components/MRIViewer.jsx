@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ZoomIn, ZoomOut, RotateCcw, SunMedium, Contrast } from "lucide-react";
 
 export default function MRIViewer({ imageUrl, title = "Original MRI" }) {
   const [zoom, setZoom] = useState(1);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [imageUrl]);
 
   const reset = () => {
     setZoom(1);
@@ -42,15 +47,22 @@ export default function MRIViewer({ imageUrl, title = "Original MRI" }) {
       </div>
 
       <div className="bg-slate-950 h-80 flex items-center justify-center overflow-hidden">
-        <img
-          src={imageUrl}
-          alt={title}
-          className="max-h-full max-w-full object-contain transition-transform duration-150 select-none"
-          style={{
-            transform: `scale(${zoom})`,
-            filter: `brightness(${brightness}%) contrast(${contrast}%)`,
-          }}
-        />
+        {imageUrl && !imgError ? (
+          <img
+            src={imageUrl}
+            alt={title}
+            onError={() => setImgError(true)}
+            className="max-h-full max-w-full object-contain transition-transform duration-150 select-none"
+            style={{
+              transform: `scale(${zoom})`,
+              filter: `brightness(${brightness}%) contrast(${contrast}%)`,
+            }}
+          />
+        ) : (
+          <p className="text-xs text-slate-400 px-6 text-center">
+            Original MRI image file is not available in the dataset directory yet.
+          </p>
+        )}
       </div>
 
       <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
