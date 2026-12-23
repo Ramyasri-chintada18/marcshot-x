@@ -1,0 +1,210 @@
+{
+  "report_version": "1.1",
+  "review_date": "2026-12-23",
+  "workspace_root": "C:\\Users\\purni\\OneDrive\\Desktop\\mars\\marcshot-x",
+  "readiness_status": "READY FOR TRAINING",
+  "static_checks_passed": true,
+  "runtime_dataloader_verified": true,
+  "metrics": {
+    "raw_counts": {
+      "glioma": 1321,
+      "meningioma": 1339,
+      "notumor": 1595,
+      "pituitary": 1457
+    },
+    "raw_total": 5712,
+    "raw_corrupt_pillow": 0,
+    "raw_formats": {
+      "JPEG": 5707,
+      "PNG": 5
+    },
+    "raw_modes": {
+      "RGB": 3236,
+      "L": 2472,
+      "RGBA": 3,
+      "P": 1
+    },
+    "unique_sha256": 5521,
+    "extra_exact_duplicates": 191,
+    "exact_cross_class_conflicts": 0,
+    "orig_training_checked": true,
+    "orig_training_mismatches": 0,
+    "manifest_rows": 5460,
+    "sum_splits": 5460,
+    "missing_raw": 0,
+    "missing_processed": 0,
+    "disk_sha256_mismatches": 0,
+    "bad_processed_dimensions": 0,
+    "bad_processed_mode": 0,
+    "processed_corrupt": 0,
+    "non_gray_replicated_sample": 0,
+    "bad_class_labels": 0,
+    "bad_binary_labels": 0,
+    "splits": {
+      "train": {
+        "count": 3821,
+        "ratio": 0.6998,
+        "unique_groups": 2453,
+        "internal_dup_sha256": 0,
+        "class_dist": {
+          "Glioma": 899,
+          "Meningioma": 919,
+          "No Tumor": 992,
+          "Pituitary": 1011
+        },
+        "binary_dist": {
+          "0": 992,
+          "1": 2829
+        }
+      },
+      "validation": {
+        "count": 820,
+        "ratio": 0.1502,
+        "unique_groups": 756,
+        "internal_dup_sha256": 0,
+        "class_dist": {
+          "Glioma": 193,
+          "Meningioma": 197,
+          "No Tumor": 213,
+          "Pituitary": 217
+        },
+        "binary_dist": {
+          "0": 213,
+          "1": 607
+        }
+      },
+      "test": {
+        "count": 819,
+        "ratio": 0.15,
+        "unique_groups": 755,
+        "internal_dup_sha256": 0,
+        "class_dist": {
+          "Glioma": 192,
+          "Meningioma": 197,
+          "No Tumor": 213,
+          "Pituitary": 217
+        },
+        "binary_dist": {
+          "0": 213,
+          "1": 606
+        }
+      }
+    },
+    "cross_split_overlaps": {
+      "train_vs_validation": {
+        "sha256": 0,
+        "group_id": 0,
+        "image_id": 0,
+        "raw_path": 0,
+        "processed_path": 0,
+        "stored_phash_hamming_le4": 0
+      },
+      "train_vs_test": {
+        "sha256": 0,
+        "group_id": 0,
+        "image_id": 0,
+        "raw_path": 0,
+        "processed_path": 0,
+        "stored_phash_hamming_le4": 0
+      },
+      "validation_vs_test": {
+        "sha256": 0,
+        "group_id": 0,
+        "image_id": 0,
+        "raw_path": 0,
+        "processed_path": 0,
+        "stored_phash_hamming_le4": 0
+      }
+    },
+    "patient_ids_available": false,
+    "filename_patterns": {
+      "Tr-glTr_<NUM>.jpg": 10,
+      "Tr-gl_<NUM>.jpg": 1274,
+      "Tr-meTr_<NUM>.jpg": 10,
+      "Tr-me_<NUM>.jpg": 1303,
+      "Tr-noTr_<NUM>.jpg": 10,
+      "Tr-no_<NUM>.jpg": 1408,
+      "Tr-piTr_<NUM>.jpg": 10,
+      "Tr-pi_<NUM>.jpg": 1435
+    }
+  },
+  "checks": [
+    {
+      "task": "Required monorepo files and folders",
+      "status": "PASS",
+      "evidence": "All 16 required Member 1 directories, scripts, manifests, configs, and reports exist at root monorepo paths.",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Class mapping consistency",
+      "status": "PASS",
+      "evidence": "Validated configs\\class_mapping.json: idx_to_api_key={'0': 'glioma', '1': 'meningioma', '2': 'notumor', '3': 'pituitary'}, binary_mapping={'Glioma': 1, 'Meningioma': 1, 'No Tumor': 0, 'Pituitary': 1}.",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Preprocessing configuration completeness",
+      "status": "PASS",
+      "evidence": "image_size=[224, 224], input_channels=3, normalization=imagenet_standardization, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225].",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Raw dataset presence, readability & immutability",
+      "status": "PASS",
+      "evidence": "Verified 5712 images ({'glioma': 1321, 'meningioma': 1339, 'notumor': 1595, 'pituitary': 1457}); 0 corrupt via Pillow; 5521 unique SHA-256 (191 exact dups, 0 cross-class conflicts). Byte-for-byte vs Training/: 0 mismatches.",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Processed images & disk hash integrity",
+      "status": "PASS",
+      "evidence": "All 5460 referenced raw & processed files exist; 0 SHA-256 mismatches; all processed PNGs are 224x224 RGB; 0/200 non-gray-replicated.",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Split manifests, proportions & label validity",
+      "status": "PASS",
+      "evidence": "train=3821 (69.98%), val=820 (15.02%), test=819 (15.00%); 0 bad class/binary labels.",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Cross-split leakage prevention",
+      "status": "PASS",
+      "evidence": "0 overlap across all split pairs for sha256, group_id, image_id, raw_path, processed_path, and stored pHash Hamming <= 4.",
+      "issue": null,
+      "recommendation": null
+    },
+    {
+      "task": "Patient-level grouping audit",
+      "status": "WARNING",
+      "evidence": "Filename patterns contain sequential indices only (8 patterns); no patient IDs exist.",
+      "issue": "Patient-independent evaluation cannot be guaranteed across splits.",
+      "recommendation": "Document explicitly as a project limitation in training_report.md and README.md."
+    },
+    {
+      "task": "OpenCV decode check",
+      "status": "WARNING",
+      "evidence": "opencv-python (cv2) is not installed in the active environment.",
+      "issue": "OpenCV re-decode was skipped.",
+      "recommendation": "Install opencv-python (or run in Kaggle/Colab) to execute cv2 decode check."
+    },
+    {
+      "task": "Pixel-level pHash recomputation",
+      "status": "WARNING",
+      "evidence": "ImageHash is not installed in the active environment; stored pHash cross-split overlap was still checked (0 overlaps).",
+      "issue": "Pixel-level pHash recomputation was skipped.",
+      "recommendation": "Install ImageHash (or run in Kaggle/Colab) to verify stored hashes."
+    },
+    {
+      "task": "Live PyTorch DataLoader & determinism check",
+      "status": "PASS",
+      "evidence": "train_batch=(8, 3, 224, 224), dtype=torch.float32, finite=True, min=-2.1179, max=2.2043, eval_deterministic=True.",
+      "issue": null,
+      "recommendation": null
+    }
+  ]
+}

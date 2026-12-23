@@ -118,6 +118,8 @@ class ImageService:
                 path_col = (
                     normalized_fields.get("filepath")
                     or normalized_fields.get("image_path")
+                    or normalized_fields.get("processed_path")
+                    or normalized_fields.get("raw_path")
                     or normalized_fields.get("path")
                     or normalized_fields.get("file_path")
                 )
@@ -130,6 +132,7 @@ class ImageService:
                 )
                 label_col = (
                     normalized_fields.get("label")
+                    or normalized_fields.get("canonical_class")
                     or normalized_fields.get("class")
                     or normalized_fields.get("category")
                 )

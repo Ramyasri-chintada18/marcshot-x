@@ -1,1 +1,820 @@
-filepath,label,class_id
+image_id,raw_path,processed_path,canonical_class,class_label,binary_label,sha256,split
+gl_00002,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00002.png,Glioma,0,1,8caf6357d1b77edadfc5ba76f86689682337353af22308444cedcbd212b7f542,test
+gl_00006,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00006.png,Glioma,0,1,51afc66dfcf93acc634ff7101de530745afca110807dc5d9bd320b2389132cd5,test
+gl_00014,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00014.png,Glioma,0,1,b347459dadc7c91512903bac768c8a9d6854028a28161c14f6464eb421284af1,test
+gl_00018,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00018.png,Glioma,0,1,a4ce6845d3d8e5ba971e8a571892cb8292799547c173d239560e481c0c2392e8,test
+gl_00019,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00019.png,Glioma,0,1,99699c67ff05507eac2d0d9bb20177c640f022a22ebbd7eb2a9146fd9a62efb7,test
+gl_00025,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00025.png,Glioma,0,1,1691e410ca0851f30b3b7d2304169ddb947f00f843ca3a5a7e595fca9fd3937f,test
+gl_00030,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00030.png,Glioma,0,1,52e0d0959ae9aef347190dc8e6a73182cd0c72c2cf7873aab3d81675473dfbe0,test
+gl_00031,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00031.png,Glioma,0,1,1e0b5b9dbb1995e35f5d6c51eeef4e88371736e2fa51b6c200c1b10ebd052317,test
+gl_00036,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00036.png,Glioma,0,1,3ecc0a4c4f0bec5b236b47003030a5a1c94950bce85b74ee8c17fd13b2ab9ecf,test
+gl_00038,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00038.png,Glioma,0,1,f627b524135be2f7c6eb8414e1e0fefee168c6715cc52fec05c44afc86f34ebd,test
+gl_00042,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00042.png,Glioma,0,1,dcac24cd8fa27fd229fa276e21d775adf1e12f0b6e47078c668be53ccfd0e9fc,test
+gl_00050,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00050.png,Glioma,0,1,d00fa090532cfa81a7e41f3ec28ee5bf368f78b6f6215d11ac08fc66a37f2ec0,test
+gl_00051,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00051.png,Glioma,0,1,622da2bd03ac4ce30f4c30f6dcfdb0472ee734f8fe23519da87008b03d3a914f,test
+gl_00062,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00062.png,Glioma,0,1,5d695f61f7813168a05cdea78f553307789c094cc5e8e36a8f774d3ef7c04147,test
+gl_00071,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00071.png,Glioma,0,1,fdb2d0cd7aec86d8c2324fb4dcd46ec19b4f9911834a41c13efa53552ab98208,test
+gl_00073,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00073.png,Glioma,0,1,d08f29c60e4472711cf6d47d8ffc65ed3bf204d64b2950559ecfaa64aa76f6eb,test
+gl_00075,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00075.png,Glioma,0,1,a731c36cad3d039455e6f0f2eb0538a184d6fbb28cd7233b7e268f8940d4b7f4,test
+gl_00081,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00081.png,Glioma,0,1,b32ad336c6fc6830811fa96b37fcd5b33a6336c4c3dddb80f52ad07c1fa922a2,test
+gl_00085,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00085.png,Glioma,0,1,f5db1602bc49d1814b69f89117a57c35f4308396315a4b439aa26e613ba31d1c,test
+gl_00088,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00088.png,Glioma,0,1,aef72ddc236cafb2eec7c72c38d1d33b3966bdcaf5d9578afc30b79b7164ea31,test
+gl_00097,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00097.png,Glioma,0,1,6b4cb5e0775801b699a08f12e0573a67548916cf1d3accd672c698d23b216f3b,test
+gl_00101,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00101.png,Glioma,0,1,37e2206ba09bfe31b2a0461bc60035e691127c8e0e66e0ffb04e66c56c1a8453,test
+gl_00120,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00120.png,Glioma,0,1,4b30d6dca3ca836db8dd8122ff61be208ba83f9d46cdc7cd5cc7bde56f3487b2,test
+gl_00137,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00137.png,Glioma,0,1,4d8b982dc26ebd73a8fea6019068481f7525183b50bbf0b9ac2fc327324ee744,test
+gl_00157,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00157.png,Glioma,0,1,b77f6c881595813f0d364b4eb727541c1f429b106b4d8095046614f29dac1fa7,test
+gl_00159,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00159.png,Glioma,0,1,b96603389829bc20eeca82dc6fa43479d3ef34cb6150891b311756d8bbd90811,test
+gl_00168,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00168.png,Glioma,0,1,eb604dee2577ca01c0ceaa4f5a6ee8b02be39d1e321aa3e194f384d4622c8e02,test
+gl_00178,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00178.png,Glioma,0,1,689a54962e42e6bd9cc70767d164c6ab08908f81b72b240b87c31711a218e80c,test
+gl_00179,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00179.png,Glioma,0,1,f15ab73a030b0b2a5721df5837589d9d539f8de89ce7dcbccc88b33a867b9f62,test
+gl_00181,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00181.png,Glioma,0,1,b53d272c282eb0509ead93563ad9aa45a1a9dfe222f4aeb7422deae81f3267b8,test
+gl_00183,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00183.png,Glioma,0,1,dfa523af1ebd9d181a64c895b1f9d377bd13656c556c66dc07ea55b4817d3420,test
+gl_00187,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00187.png,Glioma,0,1,d862dbbe43d9f872229fd0a7326565b31c64da34d8ead9a7ef75838dd369c6f4,test
+gl_00209,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00209.png,Glioma,0,1,3748d77361283a8664f4a62f444f1275cf4d29efff174b4ecfbf4e1b802c43ac,test
+gl_00216,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00216.png,Glioma,0,1,65c6f5bd5112a6bed6760241c9ed65122adb3ded2a145e9ae18a0aa7738ef32e,test
+gl_00219,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00219.png,Glioma,0,1,2df7aa01970609f0074a7fc63c2da5c5fc9b6a2edebe58fde2bf0e9bc6c6bf90,test
+gl_00234,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00234.png,Glioma,0,1,c3b735d2328680188a49375ab13bf0ebbb62316139df2d68eb423388c436b04a,test
+gl_00237,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00237.png,Glioma,0,1,950aeb57f5d977b85b5da3b803947da7d468a9732823ae5444c0e5bb49b4c1cf,test
+gl_00246,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00246.png,Glioma,0,1,51486b5bad4150c8ce18a95efc11910f4e66b244a395b1d3c1aa0591d8393871,test
+gl_00261,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00261.png,Glioma,0,1,23f3678cd4fdc821fcd1e2e826893126b7a643fd5c4d46e92e1dfc4c08e4d21f,test
+gl_00263,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00263.png,Glioma,0,1,8218d92f3fff13966e06131c531405b3284bfaed57123e45c04560e9c1aced90,test
+gl_00267,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00267.png,Glioma,0,1,77f92d48f94873da79560bae7d4e6f546d4c5216211076e01c7efa7ab3f0bd75,test
+gl_00290,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00290.png,Glioma,0,1,58e75442590f1361a9e43db43bc2498fb43ac83f86d048994324cfbbff816da1,test
+gl_00313,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00313.png,Glioma,0,1,01a3fda5af532d38008a36f94735112a17be4c5424a5566ceae7c3282fd868b6,test
+gl_00314,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00314.png,Glioma,0,1,337867f22339437cb8451f79077d53bbaa5b619b5fd1441ad939d628abf638e7,test
+gl_00317,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00317.png,Glioma,0,1,691ad7518ca34588e3517f04b6707154fab3465ba73924c210266efca997fa13,test
+gl_00328,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00328.png,Glioma,0,1,302e4e7fb69a97f826263651b471839dff33b029362f08f0e6d49b33693e3ab3,test
+gl_00336,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00336.png,Glioma,0,1,dda3ef6b4af7deacc130a8c2cca14b1cdc00163742b1dbcbf396a4c1a5132ad1,test
+gl_00352,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00352.png,Glioma,0,1,68af556a010cca34e699f02499d4eb727d3345001a6c0684138302b4ee2cb500,test
+gl_00354,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00354.png,Glioma,0,1,1f2cdbcd4e7ea154c28474d4b9230b94b704c9e35dd65eca7e42e1a2141fbeea,test
+gl_00355,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00355.png,Glioma,0,1,4488790935d96a7d3b54a094bf19fa7d2246e5e362fbb8cee2466daddb017f60,test
+gl_00356,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00356.png,Glioma,0,1,52654762b1afb7b6950eaa17d8af895529a7f93fb3e66dab21b1517ce740eae7,test
+gl_00361,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00361.png,Glioma,0,1,f884d35c7528a9d04a574ac7428cd6e27e20173fd1b34de5bbe7bae449d85f17,test
+gl_00365,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00365.png,Glioma,0,1,7f97f46cf99997158fbd8628b0d31ba85b4975df23eed80464d3ae59edfd8606,test
+gl_00383,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00383.png,Glioma,0,1,00d692726028071f8bd805ad0bf9ec2bde6cf89c3a8859df796d4168011c73f6,test
+gl_00385,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00385.png,Glioma,0,1,6ebf2a43479a077b14131b62f61a1f2b5a0b30cc56fdcc3945529165c27e754d,test
+gl_00388,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00388.png,Glioma,0,1,ed1a3eb980b450a94f43a0d9a00fa7a6de482da074ee8360aff9e28a7134e9dd,test
+gl_00397,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00397.png,Glioma,0,1,fea058716c5291266041d6e1a9d10d2ad2537f27de2348bb44438c0683a3b1c4,test
+gl_00400,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00400.png,Glioma,0,1,3676c608af66a9a54e569ce1a052fc5f6f6784e47ece23916122a42b5f710520,test
+gl_00401,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00401.png,Glioma,0,1,7d05958b2485ce4b6cc14862b71f94d3d37c93d67abfdc367108f8026bacc004,test
+gl_00403,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00403.png,Glioma,0,1,a012b9e3c2b94f8f92b8711546315be4851261b5d4e8abb65dcf6825dffbe012,test
+gl_00413,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00413.png,Glioma,0,1,c59c33ad1f8943c3c134a92858b85f67bb4a13a8a2de01b77177210d8603e846,test
+gl_00423,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00423.png,Glioma,0,1,a808edfa7ba0f9d1c5f1b59fe10b450a86de3044efbb082d4a8d29f09266e316,test
+gl_00425,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00425.png,Glioma,0,1,622f81449fadd05fb39fd866135c5c5bac222f7d19008147beeb7166f75d3ad5,test
+gl_00441,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00441.png,Glioma,0,1,4e4a4469e82fcac2d944f2ffff9cc02ec4df2c451596da1f1fe8f87614558da2,test
+gl_00444,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00444.png,Glioma,0,1,9e4346af46aed904c75315e64c43e0ebfa1e35811852514a5f1f623bb1852400,test
+gl_00446,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00446.png,Glioma,0,1,d47833b9ffae081093b8ef1fd5f576b2b4d241f59fa5341cd0f9e9db4ca91331,test
+gl_00494,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00494.png,Glioma,0,1,74eadb5f7d6e12a2e767053ca099efc5d25ea2ad451e92314dfa10814e5621dc,test
+gl_00495,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00495.png,Glioma,0,1,3f03029697577ba7d73c09ee2d5558c2d6cab5594fe3eeef15cc9dc56628fca8,test
+gl_00510,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00510.png,Glioma,0,1,b3ff95edfa108d7a11acb75aac727965238871180258e7512d696712186045b8,test
+gl_00515,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00515.png,Glioma,0,1,352463a37d7cb965d270cd09f6ac3ef8f37c7d245f1af12a7659ab66ffd737d9,test
+gl_00517,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00517.png,Glioma,0,1,a7593299c7c0e7ce36fe0bb10d03e2361b5e4f2ef7e327b45baef0bef8dc8902,test
+gl_00523,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00523.png,Glioma,0,1,6524f4f8a78f755221cfd42277b9b4f047bb8db65091febcbcde06e3ddda2822,test
+gl_00544,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00544.png,Glioma,0,1,891164665152a3785995030cfc5c60ba098085fa0e83729a1e7d44a8e72d08db,test
+gl_00548,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00548.png,Glioma,0,1,0bbfcf9f35480c72db309258b61652a51fe8012e5690774929ac06a9e216497d,test
+gl_00552,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00552.png,Glioma,0,1,5b5971ec677abb7404cc2b4226f49cb38f9c81597e1a9e1296bf95b6519e90f3,test
+gl_00557,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00557.png,Glioma,0,1,dbee9ce8751e439e101d688b7b47a6ced8daf7a5eb6e704b7fb394a0e395d9b6,test
+gl_00559,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00559.png,Glioma,0,1,cf9139c2635a6cc1a08baecfa61343f8696af4f9bcf94eade357b39152a0df51,test
+gl_00570,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00570.png,Glioma,0,1,cbac86272acbf73492debb442d7ec9053bf7494d428d8fbdcb183cea53af47d0,test
+gl_00575,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00575.png,Glioma,0,1,d878a5366d37bf0ba5154bcbde420adb9b6bf25750de4fb7b5c4e5daab0dbbfc,test
+gl_00577,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00577.png,Glioma,0,1,de8b731233eefcd861428b9383149f2b461f046ad849b6b18e08c58d44a732c9,test
+gl_00580,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00580.png,Glioma,0,1,7fa8a57f846883794a0f03d33ee48974a12c1dfc9c655f07ccd62d2f77ba2875,test
+gl_00583,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00583.png,Glioma,0,1,00ce8d51ec88855d1b849220b91be07b67b7bd908d766b9b65c974aaf6175d30,test
+gl_00589,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00589.png,Glioma,0,1,28f02ed7240120c0e741fd8cc69ccaf7a55545afe6cae509cfb741280e5590c0,test
+gl_00607,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00607.png,Glioma,0,1,06c138ed67dc5a527d5586fb5b62c5d738f1912af8fa7171eaa7cf3d347ebcd2,test
+gl_00608,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00608.png,Glioma,0,1,ec9b993b26fd4e1c1f469b1ad98c1bed86ad76cae484bbede2bc220deabe66d9,test
+gl_00614,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00614.png,Glioma,0,1,6cbc5932bddd780b86639406a3e9b0ca13ca602764e529be1771c2a0edf275ac,test
+gl_00615,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00615.png,Glioma,0,1,19cf066270b5d176388af1f468c43ac2e3b6093692f1abefc0241d93da668922,test
+gl_00620,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00620.png,Glioma,0,1,5f7b2244504328b2e7703040c7947de600aa2bed1fa316c4616ed4f65d84fff7,test
+gl_00637,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00637.png,Glioma,0,1,e3b77f32466734e652423c78bde8cf3b60b72dfa43697b08f416d334dd457de6,test
+gl_00640,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00640.png,Glioma,0,1,262acab8a67e050e367c70a5512dd01d9d00fed110c6c7d5be923daf73238eb8,test
+gl_00662,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00662.png,Glioma,0,1,277c5a9e64e43794cff16fe9ed08fef5fe39c8209833597f6ef5a1a9af2cb5c0,test
+gl_00675,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00675.png,Glioma,0,1,11ed7ee95f5cb5ea31945d7e99aa512a2d059f52797917f70655dae26d50d5a2,test
+gl_00676,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00676.png,Glioma,0,1,66174be434d6e59409ae481e4d425780e7307395c787a02e0ca04c5dc2c365fc,test
+gl_00684,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00684.png,Glioma,0,1,7adbe22c134976cf2ee6fc2ac8c99d898ec0618cdab9ed4aa9b33a078b5db7e2,test
+gl_00710,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00710.png,Glioma,0,1,0a2f200ea9c6bcf5c98a5e962fa2d7f82927799e2752da0f40726ba71e09bfd3,test
+gl_00719,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00719.png,Glioma,0,1,22c8654c76d339b5066ffa805f96dbee217d004ec90685780f7ce1faf2d77554,test
+gl_00721,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00721.png,Glioma,0,1,eb9b4a900d6485179182c28785d026f66bd6e4cbb0bb18c0f093d71b396b9db2,test
+gl_00722,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00722.png,Glioma,0,1,e9c337dc652c21066268765ec1d2a8bfbe3002c6f0e3b781b535245ebc75f018,test
+gl_00723,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00723.png,Glioma,0,1,ed9fe07c0393eb02d421dfac840c981d1edc6f5556c85027295d883ad0b7b885,test
+gl_00735,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00735.png,Glioma,0,1,ab86daaf66998305fc19b7e0dad4443087efabba45e70bd6263a173e39dcb580,test
+gl_00737,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00737.png,Glioma,0,1,faff18e330999ff5a07882418d06fd5ff4b841988737da358141f76f1200cb7b,test
+gl_00744,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00744.png,Glioma,0,1,f2890e9c42687f5be7c612a3fdfdf7e7d532298a4a03529021ff64f6e24002a1,test
+gl_00745,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00745.png,Glioma,0,1,ea7bb0fc05f393d7209101193cbdd410e2973514ba730cceffd109adad8e057b,test
+gl_00748,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00748.png,Glioma,0,1,3ba7f02998abf3ea4c6bf8bd12dbf8d0c468c9a755715ba97609f080fec0bdb3,test
+gl_00750,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00750.png,Glioma,0,1,02bec232cfba1e910e1d8afd9f31869f27182f1196a6816410cdc1088f2ad5ea,test
+gl_00754,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00754.png,Glioma,0,1,b69fb98355d286cf617c9d9ea91ff0cc6f45146c57da02a8f162c38b09adb5b9,test
+gl_00763,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00763.png,Glioma,0,1,cd1e216eeed5aa29d3d6003938404a34dca4361b6dcc3599c13190d1c9c3f33e,test
+gl_00773,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00773.png,Glioma,0,1,61323ee15977dadacbf98874e1a971a5afb94dd4a9b1c03a4454f6420fad456c,test
+gl_00775,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00775.png,Glioma,0,1,1377af23c99c6ea7dd9beb863cad794d35101674836ad3445befe56c0c7dd85e,test
+gl_00777,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00777.png,Glioma,0,1,df3ee811c625c8d86b30a5ef6d8d1d44a4ba9f38929a6b18e6e242f023dcd378,test
+gl_00778,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00778.png,Glioma,0,1,512db635e4d6960fb98ce12eb2297a896ae3df1f7e8ceac5c0586baac6e30c87,test
+gl_00779,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00779.png,Glioma,0,1,2aaabf896562bba98d4ed3affbe6f6fb01d298a5e9f19bc141d087d54c9b6a01,test
+gl_00780,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00780.png,Glioma,0,1,5fc4b80c8c63e2e7edc3faf6f7a00c5dd83fe19cb7fe443496e12c4f8e2e1a6a,test
+gl_00784,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00784.png,Glioma,0,1,82d1414e9717f76b8bda271eb2d75c8b0d4cf4379b7379046a5199d7ccfe1b30,test
+gl_00789,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00789.png,Glioma,0,1,1f2f6088de214b0c05dbcbf0c54a5b1434e8213f37fd8d6b1a1ba7b30d150c93,test
+gl_00793,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00793.png,Glioma,0,1,6a33131883880a64e3924f1aaef8df54692b380e11f0076950b9bce07812d425,test
+gl_00803,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00803.png,Glioma,0,1,9b6082195342c6859ca196e5fd632f27a8a2bfb0534c008159e16bbd2a9e37eb,test
+gl_00807,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00807.png,Glioma,0,1,5dc4d339346e5998f1e4374b7bc5e83f0480920f56791cd7b1d350c44e478a78,test
+gl_00809,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00809.png,Glioma,0,1,a3d0542ffed88b7efe0383acbd9859cf3a0a65556da975e3720ed913857ab81b,test
+gl_00826,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00826.png,Glioma,0,1,a0698c0cf3c28d088bcba08b53e408d9611c86ee983edeb3142150bfce6300fd,test
+gl_00828,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00828.png,Glioma,0,1,a38e7fc5b83135e8666da1d297db226740437c1db332144a18b3910761cd586a,test
+gl_00837,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00837.png,Glioma,0,1,d46cd9a450d46f3ba616534d291d79ecd514e76c6fb72cb80a5f6e73ef90ff3f,test
+gl_00855,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00855.png,Glioma,0,1,bace7cac63696b8478df8c2c6177a96bb375b4c8eb38d86468d1abaaa5775de6,test
+gl_00863,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00863.png,Glioma,0,1,e4076c7c48b4c0316551232ca05c5e0e01095682b60089445b566b8e67feab5a,test
+gl_00865,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00865.png,Glioma,0,1,417e466e16a1e5d61b32176900a56b3db60fefe9241c3b0e1da991c0a0e09754,test
+gl_00870,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00870.png,Glioma,0,1,26ddaf41d009e47abb851b32383d581ae07fe46a2deb6fb1ae7a53644526c505,test
+gl_00871,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00871.png,Glioma,0,1,58ccd109c814192418fb4dc91775b7fd3a54cacd9407933437db7699c23a4b26,test
+gl_00872,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00872.png,Glioma,0,1,5bd7041edb8cd5e4ac8ca57957c9764302828b3678914cc7e17d95d10c0a9640,test
+gl_00880,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00880.png,Glioma,0,1,9b1999226967674dddb010d1a07a9a32f33b2c62e75d2eca6e0181079a307fa6,test
+gl_00886,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00886.png,Glioma,0,1,78d1b94f1adfc456775d7799d78bbfbedd716d9e32100613a59c96adbcd3c466,test
+gl_00887,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00887.png,Glioma,0,1,b5568967abc52f281a1217160db2a35f65178e321509ee0c8181dbddcd311710,test
+gl_00909,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00909.png,Glioma,0,1,06a87d333edd4f8eeafa9ec5a899ee301c2c637518894ad3efb2e54b51403d51,test
+gl_00913,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00913.png,Glioma,0,1,4c636dee0faae69f1337f49003b58a4119a348290ddf61d3575147fb06bd7f95,test
+gl_00918,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00918.png,Glioma,0,1,a48a1835c65e3cd8e84c58bde8a2cc3f9663e2581f9ecb25e0a21075414d0cb0,test
+gl_00919,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00919.png,Glioma,0,1,56cb925d3395a053512c3577aa51649a5b592d84636d39d43f81062d02af227d,test
+gl_00921,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00921.png,Glioma,0,1,0a55d47d207503510519fbef83e5b5a2f4305846fd6c4e97aa921357c85c2f4e,test
+gl_00939,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00939.png,Glioma,0,1,2bdf32e2c85086cefb22d79f85a318fa195101c03ea3b2cf0eb806c2990b7b9f,test
+gl_00942,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00942.png,Glioma,0,1,b2fd606f7fbf760bf5ceee04dea0bb7fbb1b31d7c9d45d24d611285a4a981ba9,test
+gl_00943,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00943.png,Glioma,0,1,f27723bc59493c70e4f6f61e5c9e33231a2670c212b7a899086092b6eaa1add6,test
+gl_00946,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00946.png,Glioma,0,1,20cf84b81f7fcad5956e46b00b0d579b2c4e068bd46b73b6a24c7befc65a008d,test
+gl_00953,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00953.png,Glioma,0,1,d48ae7b42a165cbe447597ad3ce59f50d7c268c914f53e88a045fa8871f2930e,test
+gl_00957,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00957.png,Glioma,0,1,33a5ac383c2b5fcc221fd7c5e6f5cf297ea5905e23e160f4ccbfa0c5bd90c14a,test
+gl_00970,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00970.png,Glioma,0,1,d814e59e1a61232ae22d9d67088c24de382de2413c5cc219f37a4e9387206a62,test
+gl_00977,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00977.png,Glioma,0,1,1d38a117663b449166e8908079b7442c8acc5318523e9747df4f5a0cb741ca64,test
+gl_00978,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00978.png,Glioma,0,1,40b7ee6dbd7eee26ef8fe0328794aa47f43e1c62f46aaec5b0b7e2387b163c81,test
+gl_00981,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00981.png,Glioma,0,1,25d299e21002dfb823630d52ecea4375306906647a6ae474c01fdc2430fd25cd,test
+gl_00985,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00985.png,Glioma,0,1,6d9e95e7545d9599aebcf84a76543526898ece4ac4caad1529819ffe84a0da5f,test
+gl_00990,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00990.png,Glioma,0,1,9571cd694d7ec4f98985a233239f5abd4d7d322c3adc2ad22e869f4a254b1d57,test
+gl_00997,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00997.png,Glioma,0,1,02cb5706c44e9381423b7b5ee043836159bdcedc14f1df7122357f212427ffe5,test
+gl_00998,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_00998.png,Glioma,0,1,73920ec0831443140793c85a3179744fcb77d87a63ffb7104137d3ea84422bc8,test
+gl_01000,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01000.png,Glioma,0,1,6ecca542ddeda62cca1b62d099b361e440f386dfc683ea8b9df123e1b1a27f9a,test
+gl_01008,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01008.png,Glioma,0,1,2563d10f8b6e188a5691b5453743c347ad382b38f4f5fcf01cec90063882a289,test
+gl_01038,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01038.png,Glioma,0,1,7fca656426e390c497d850b65ab512797353daeeb36987bc4cdc3373cf32d6da,test
+gl_01040,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01040.png,Glioma,0,1,b7167ac777079795a4967208e3b17a9d647f9cd5f7882d1e48b70f149374a0d4,test
+gl_01041,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01041.png,Glioma,0,1,2f12f902141c36bd0c215f018ce1c679d356d242dfe8b399d64d3b02058c90e3,test
+gl_01044,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01044.png,Glioma,0,1,8bb6ac5bcb80b7df1434159d344ed1d24bbe40255c83a3c90ac537aee3592ca0,test
+gl_01052,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01052.png,Glioma,0,1,fccb5daac5d4395136acfd0ecf4201181974e03ee131614380fac9c93e0a441e,test
+gl_01059,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01059.png,Glioma,0,1,0920da4a8b502191b3c15af07af87154244a38fd5e8dc98cf023bf80eb79328b,test
+gl_01067,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01067.png,Glioma,0,1,4da022e954f441252272b197d6a08a629704dc20c4cc75f83ab417ca9179f2b4,test
+gl_01068,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01068.png,Glioma,0,1,7c415a27b516528e165f76cb696080338088adadc33eac62d4dbab8378e60e20,test
+gl_01079,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01079.png,Glioma,0,1,7ca4a4786f3ac36fca6dc359c793441bc2df02939e6a6b8931552b6b05f425b3,test
+gl_01083,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01083.png,Glioma,0,1,2b2805c96458332cb5e7255339a0955d3f0faf59916acaaef885a5bf721e2e68,test
+gl_01087,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01087.png,Glioma,0,1,bb9794c7aa4836fd05308b5aff3593d31de764b7405bb69c5c6f077db049d8b8,test
+gl_01094,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01094.png,Glioma,0,1,cb514c5b855d1c5896603d66b85739fcdbde6ea158ad10e4636beb1eb80fd03e,test
+gl_01097,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01097.png,Glioma,0,1,e577be4adbef90ff0b793ef427579991c647b6ac229cb5b00853e57886aa36b8,test
+gl_01103,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01103.png,Glioma,0,1,1b44b924ad532600a557eb2fd0e6e36444300587b1ed4261d4eb3034b76764f2,test
+gl_01105,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01105.png,Glioma,0,1,5d5a89da42fc9cef7f0d6b0cf2ce9d562e36ee913924983e36866488d0ddc31c,test
+gl_01106,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01106.png,Glioma,0,1,69998bf0f4420bd5af868a59eba0b749bd7fa10a63d5050046cd16c4e1580b7c,test
+gl_01109,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01109.png,Glioma,0,1,9da69ebed69d16b8f4855c074b23e1993b0e9f9b1b11230f086f33fd6995e8c4,test
+gl_01117,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01117.png,Glioma,0,1,a9aed10bace8e5aaa2d05aa41203b7976f64e570a3b00a002b08e24287d39551,test
+gl_01139,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01139.png,Glioma,0,1,4f662b055833fae3a731c0a1b08495968a4d1e34f13dcbb2b4e8f7336030af79,test
+gl_01157,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01157.png,Glioma,0,1,98640578b9503a1b00a0a7b5f00f5133303cd1407b5fb5cc01e8a1ee52df4502,test
+gl_01161,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01161.png,Glioma,0,1,9fd29636470eeefe51a1f768113f330dc4c0b9c6f6d8b632abef2136758812bc,test
+gl_01162,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01162.png,Glioma,0,1,d54be99e8c69553ccfc91f6229d174bfdaa962f5fa0228f2d6fc5749501d16da,test
+gl_01169,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01169.png,Glioma,0,1,75f7fa4edb6b6be4fa4fc2c87d913fd01db7a252adf288c603b74f863030180a,test
+gl_01173,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01173.png,Glioma,0,1,67e7bdc455d9c2f16799821a0341694a728423d4611fa5418b46a7a60bcbefd8,test
+gl_01183,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01183.png,Glioma,0,1,44b94ad67b7c99bbd7f8313ca23d5e80c22cad54f3aaef7de2c6b711f6ada31f,test
+gl_01190,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01190.png,Glioma,0,1,a54fe4705f9d062dfab89c9adf3948cdc6e1c2b85cc4717f65f46ecb421d7b42,test
+gl_01192,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01192.png,Glioma,0,1,cc0dd6695b8733997542f00d3bba4dda85af8db4e4f2beabd48df83064c56308,test
+gl_01211,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01211.png,Glioma,0,1,b4eb66842da916e7e2d8063b045d66a7307055398e90b0b14571e4edeaeb65f3,test
+gl_01214,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01214.png,Glioma,0,1,d4ac521bed8b1b501c0a436081d8ec0b441cff71206718eef95f3ddc15c7373a,test
+gl_01215,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01215.png,Glioma,0,1,c198b1effa820b734bbe32083243e6e8b985d6e040ad95e5ead02054f7cda6fe,test
+gl_01218,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01218.png,Glioma,0,1,b9b3ef27ddf974e04d1bf0fb3eec8a4324c2001811cae19eb3f339891750d02e,test
+gl_01221,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01221.png,Glioma,0,1,b1266d605bf9b4d117f645cb82f718f75e667d38239c8207666633f04bdc15d2,test
+gl_01223,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01223.png,Glioma,0,1,3186b68dc0c6e09901d162991cb7a263c4121e299a6ed322b9c64eadc98a4cad,test
+gl_01237,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01237.png,Glioma,0,1,52fe592f79fdee7ca3a50dc629f6dc97c08d1470ff2d3a82a3f21640b2875724,test
+gl_01248,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01248.png,Glioma,0,1,4248e99042d3d5ca4ea001c0090bce3624b7890faf3251b05d9f686ae4becb09,test
+gl_01258,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01258.png,Glioma,0,1,f1959ef693d26cb362d61f71831644a0f2209e529d63723d8347ea0fed059a8b,test
+gl_01259,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01259.png,Glioma,0,1,2acde321d4b2cc7604b21e03b1ba7db554ad99c4e31d8592559e5b8f5b4b3b28,test
+gl_01269,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01269.png,Glioma,0,1,9b936232242b17418062d8dc483341d85fc5f5adfaa00786275b359a80f7e262,test
+gl_01277,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01277.png,Glioma,0,1,97d6bf696c8e3e7541da93b44671ca4dbd93c1b063a90c580853fe2d7a6f6b0a,test
+gl_01279,dataset/raw/Training/glioma,dataset/processed/Glioma/gl_01279.png,Glioma,0,1,e725285d1de735ad116364bb1331337e5a46ac6db36de7260b0ce27259789c11,test
+me_00005,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00005.png,Meningioma,1,1,188a0a11d7faf699e3c59a8db259ffba7c31acea2e6c6b351dd643232aa5c790,test
+me_00009,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00009.png,Meningioma,1,1,ec3725dd84e89215fe325065a497fcb29c194ad8dd8f1d2398904d5c201bc1c2,test
+me_00018,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00018.png,Meningioma,1,1,170326794ecb6eb7a66741fbaf84da1cd238d5a6c99eea956e31dc1c22e34480,test
+me_00021,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00021.png,Meningioma,1,1,c0303a371c5746d612304870834252a8fd8e6e476cd25a89c393c4ba2eb7ac93,test
+me_00026,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00026.png,Meningioma,1,1,5735412f60e85209d98130e1f2cbe103366a978f4ba83bb65079845c741d341a,test
+me_00040,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00040.png,Meningioma,1,1,dab6093fa3d4c45045f27202615f239bc5ed50304666a1c9dd34d12bb184068f,test
+me_00062,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00062.png,Meningioma,1,1,be90bca4be301c1173c9019c9264657ddcf617b06f86d0f0d2f5305594d2fd75,test
+me_00063,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00063.png,Meningioma,1,1,2109961d97050b613e4a9493b86fa321b71bdf0931015c977a0c1bfc1d959a23,test
+me_00064,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00064.png,Meningioma,1,1,be2a114ff7b3adf4b3a69cd611d4795f2585348adaa331dc49676d45ca533c33,test
+me_00068,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00068.png,Meningioma,1,1,4ef9c8ab8b76cc992e4731ed52775917acf41ab61e42d24f85fe803234b2b693,test
+me_00069,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00069.png,Meningioma,1,1,ccf25a23704314c4620e7332dc4c3e76aa12e6352454bc117773b944ee4ea02f,test
+me_00070,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00070.png,Meningioma,1,1,dbd1db2e9563a74061ab9f0be97fc141ce0962a56bfdba549b8969f7486f43e4,test
+me_00074,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00074.png,Meningioma,1,1,971a38ebd3ae1970d4f3223509dda46d309685c06c768cfc4ce8f27f3f2496ff,test
+me_00076,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00076.png,Meningioma,1,1,3c375cc97a2d2ca354a43619a98bcb68a8550769902864b3049f706a678e3552,test
+me_00081,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00081.png,Meningioma,1,1,96306a7de424c9856890bf743488d999ceefd98aff86e57872c1a7b8de5415b6,test
+me_00085,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00085.png,Meningioma,1,1,4d56f1c1050e8facf76bd29de73191e8e93c8786a46939c16d73d2c3b413035e,test
+me_00104,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00104.png,Meningioma,1,1,cfccdbf544b38097e9fd9ff64e24619e8e5342cace40b9fbb45cae6d857f6226,test
+me_00108,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00108.png,Meningioma,1,1,fd9458842d677635b54e11539b645cbbfc09e79bdb4201fbfd4520d1faff3f9c,test
+me_00111,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00111.png,Meningioma,1,1,dc1bf4bf2763d628e0d780b2f7219a455c2011e4c8b49e3900e7562d96cd7140,test
+me_00118,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00118.png,Meningioma,1,1,c651052870c5e2854bd9e4224b3c2e66e21e3d59c30cddba66bd93e5c12bfa1c,test
+me_00119,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00119.png,Meningioma,1,1,5bce05bfbc11d62e2179c8cd3d0b0a21e04017242d923076c4259201faf25133,test
+me_00142,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00142.png,Meningioma,1,1,7db1d8c80ea0d565c02d00ab5a3bc6351f3ed16604458bc3893d597aa433712b,test
+me_00153,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00153.png,Meningioma,1,1,816c9c89562f34f0479cf740c05380178bd177fe48ee55d7b3754a2f54e183d7,test
+me_00155,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00155.png,Meningioma,1,1,67becbe3688adaccc034573c5048df23df5b9cb0e1534e3af3d9506f64bffa1b,test
+me_00165,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00165.png,Meningioma,1,1,ae9083fd3d56ec86a0457e86ea85e25708085cdf7dda71ef1c6d223d30f8d956,test
+me_00171,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00171.png,Meningioma,1,1,d1455fd6db255438dacb6f966254563376861f7b45c4490d97fe449c388075dc,test
+me_00172,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00172.png,Meningioma,1,1,1ea1760068f10bdf8694b69b1e6f13861f01ad57db1d8a81ad3cc626386806c2,test
+me_00189,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00189.png,Meningioma,1,1,909f7d434921a54fa0ce2e31a315e0b482b3768341382ef141c94088c500b5dc,test
+me_00193,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00193.png,Meningioma,1,1,24ccdab444c7bbadc206616f53caa9daf9991252ecf4dc6376ac01e7683a1d74,test
+me_00195,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00195.png,Meningioma,1,1,c7784fc079b5ef284e85780ac876aac8ad4b23301fc15d734dc9a6365ff8d93d,test
+me_00200,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00200.png,Meningioma,1,1,3ef930c1ff6c305e64ba43ee199c2ddef290b5447f9e40fc75b42b635eaaa2ac,test
+me_00202,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00202.png,Meningioma,1,1,70ae15f426f5c0ed0552ac95e6d907bc1feec02419d01bf33602a5ca9638893d,test
+me_00205,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00205.png,Meningioma,1,1,8f4bf79b71e697bc2e7598e6ca1a6d2aecfbcd5b9044fe9ab98115373670517f,test
+me_00219,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00219.png,Meningioma,1,1,eb955ce460ba1c43dabf7122ed7b88779f77f2112c7f28a3ba395cd299978d90,test
+me_00235,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00235.png,Meningioma,1,1,ddffdf15749739c1ecbf048d516e5d510c49f7b8214b6c9c30beae1932ed9e97,test
+me_00249,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00249.png,Meningioma,1,1,ba049c219bbf5e1c5d6b20281d0d35e178cd39b67ac50b5f061bb6af8a606092,test
+me_00251,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00251.png,Meningioma,1,1,f863f54da614f53a29954f20d313bad24241243308671e6cb92ab4eb1c1b1946,test
+me_00256,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00256.png,Meningioma,1,1,f0f5ba0f5baeb9948feca3af4201cab2ba386073bcfb5d86528c0fb4353993f0,test
+me_00259,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00259.png,Meningioma,1,1,775ad8b517528902bc586c6ea8cdc7d9586f51873e8f695f0c84941a09320e32,test
+me_00272,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00272.png,Meningioma,1,1,3f36d01cbaccd7ce49f00cb6071b13adb814231ed0af5bcfff4969d99c93a43d,test
+me_00295,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00295.png,Meningioma,1,1,4d2d70c31c07226e6630f8afcc9130ec0fb73c132e665106109fe00bf9d9f2ef,test
+me_00296,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00296.png,Meningioma,1,1,9696241a478830e4e54c1350032c93f9a9a15a9689b7e12254281fe2b98a69e4,test
+me_00300,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00300.png,Meningioma,1,1,5b34298e7f479b4ec1c02d48065111310a44e586889b54e7c81342d195ca3866,test
+me_00305,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00305.png,Meningioma,1,1,4a98758543271ae6aaf32a4dfc98d82df1f481fd337904618e9bbc5ccbb057c0,test
+me_00319,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00319.png,Meningioma,1,1,53495898b8205b2de68bf16e3cd2e9869bf17e8ae52d201869c9a9cc10dbc960,test
+me_00327,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00327.png,Meningioma,1,1,66735786d85be208e0ca273284bc56b57a95c85716a7989912bf6a898d8cfbea,test
+me_00329,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00329.png,Meningioma,1,1,98ab1137192dff30e2e0ca716048d8d769328db69349d454ab38185e2f6bec85,test
+me_00331,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00331.png,Meningioma,1,1,c6497d650e51f64a62b4738223e83a94f5f26cffa0e3fd4b9e98df94f57a79c8,test
+me_00333,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00333.png,Meningioma,1,1,44eb6383a26bda85414956435b1f3121942b933446b973a2fcc0ff4d332a7f5b,test
+me_00356,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00356.png,Meningioma,1,1,f44b8e0cdc3f64497c8beaffc10fdfb38873b39bd6b268fad1c263a31e669bad,test
+me_00358,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00358.png,Meningioma,1,1,3773f90ce735a76a2798e4b0bb1caf4bc4fb91cab0e701eb94991db6af3e355a,test
+me_00366,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00366.png,Meningioma,1,1,15502d302a7e711245507c7de24c5a6256a3b9e7495cceeb8474eefd4bd698ba,test
+me_00380,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00380.png,Meningioma,1,1,9c115ee5eb8cc9f96f76933dc392f5b7849536e4d45a2cb922dfb08e0bbad887,test
+me_00385,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00385.png,Meningioma,1,1,5d2a75446f88e2c94b5bb3540765cdf11abdc91fef93a142b0908e859d30ebed,test
+me_00392,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00392.png,Meningioma,1,1,8c16b22eea16b051435a04f612fa62e2500fd6a6fc2b52261705243232aaa8ed,test
+me_00398,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00398.png,Meningioma,1,1,a2588d997abc55361983829e37400d13c13d0ac01ae527654184fdbaa4a09e02,test
+me_00399,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00399.png,Meningioma,1,1,488e98cfa67ff423ec6b53b8edd65c25a5f9b6e8fc76238ca48e251d44fe7d53,test
+me_00405,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00405.png,Meningioma,1,1,bf43df5d5abe9f77b1ac8b613068cfdf75997269d3b39ca1aeaa4782abf0aacf,test
+me_00410,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00410.png,Meningioma,1,1,a4dade526425b468d27edb27ddab4cc0b605caf45676222584801496f7541d02,test
+me_00423,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00423.png,Meningioma,1,1,2fdffe8c86dfb8cb6cc3710da2a7a7fc11dcb69ff3b8f13aa4b2b44f0804f5a6,test
+me_00435,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00435.png,Meningioma,1,1,9165514345f9c7cc27cf66cfa9b6d89a6978d68d6b6da4cc7e4ba6b750815288,test
+me_00436,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00436.png,Meningioma,1,1,6540c49f2ba29ebfa67454b0dd7cdff2a9e7b241f4493a68d0d7700a47b51152,test
+me_00437,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00437.png,Meningioma,1,1,cc07007d3d11f358ca1d7175c0ca8bcc1f3570f0a3c48e84f4873651665944f3,test
+me_00438,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00438.png,Meningioma,1,1,76becfb46913cb7a947666de72036071b50b236eb2b7c7b3c2344ed48dbd17ea,test
+me_00439,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00439.png,Meningioma,1,1,edf8594d1914ee359db14e3982c527f95390156fa59c23219de7c4ed5ee15566,test
+me_00483,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00483.png,Meningioma,1,1,91f024e09818082574609865aab94b3a5cb4fe9dd824712c15448d43a38610b6,test
+me_00484,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00484.png,Meningioma,1,1,d41f2ac067459b9e7b3e87f800942be3c2c622ebdc295eb09f60e8538a848f0a,test
+me_00485,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00485.png,Meningioma,1,1,aeb1cd5cc5bad0065c9a081e0f2f95ab19ca245a2026695b41e435b16be14dc3,test
+me_00490,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00490.png,Meningioma,1,1,59cc6dae8190e93a8897198a8304479938ee70d072051179c10f40f299debde5,test
+me_00495,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00495.png,Meningioma,1,1,a103b609a0cef14b67cc814b28feb6bf9b4c0e02d5c128dbad3314c05a889846,test
+me_00514,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00514.png,Meningioma,1,1,7c427a81e0a19fb0ea43008b4c53220c1dbe4b8599c5c0e2e664250d53632d2f,test
+me_00515,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00515.png,Meningioma,1,1,03c877728bcd8f5db5e26ce37a5811b4af72bb7d0c16b19c680baab556a0b3de,test
+me_00518,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00518.png,Meningioma,1,1,c3671aeeacbbbb4b7ebebfb380e186cfec5af394979c9b51313f6e0379d8ef84,test
+me_00521,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00521.png,Meningioma,1,1,cc6a803a32e73a852a0dae68d9deba1728b4a8f1d46e25263baa1a7926b71910,test
+me_00522,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00522.png,Meningioma,1,1,f2dfae49227f01d7ee7b3b8223bbe79e89722ba01ec33ae3e77704c4f6c9e2af,test
+me_00523,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00523.png,Meningioma,1,1,813aa8589c192ef0b735c2346a0952d0dac402f7b34d99d6b8229df034c050ab,test
+me_00535,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00535.png,Meningioma,1,1,fc2a03c4b7fa97def3cadaea82839c4485aa76066eace939b4b4f1289c79c337,test
+me_00540,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00540.png,Meningioma,1,1,2ceca34a01ed52ca96c00135e7a9fe99c49a98fc35852cda59bc6d0f9dc350db,test
+me_00545,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00545.png,Meningioma,1,1,b44622b9c34748968ed36f2acf1a88464133fda9c619d353d14bd7e1960e6345,test
+me_00551,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00551.png,Meningioma,1,1,af6c8725a3d144ff78fce64e4b7a6ce2b87be95d14184b18b28cac33b79ad024,test
+me_00561,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00561.png,Meningioma,1,1,e1a2e1caee653654ba0bf6f5fdea1990d9b4f2e422b00e51117be69b31f70ddf,test
+me_00571,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00571.png,Meningioma,1,1,865c0f758ee14d69dda48a6b4fe16b94cf6bfe6a280bd47bef80dcc957c73e0c,test
+me_00575,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00575.png,Meningioma,1,1,f4e1db35dbf55def0d8c40053cccee0a85603da10258aa316852de6f03894a23,test
+me_00580,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00580.png,Meningioma,1,1,9a29730e6a1eb651d74def882e6b995004646377af9d369f6d30f14ba942c24c,test
+me_00586,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00586.png,Meningioma,1,1,59ff1e2823173cd9229c9308c2f9d7de28eae411bf92672ae8ddef5ba45a07be,test
+me_00587,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00587.png,Meningioma,1,1,89836344fab78aba7624883894ce5c8d0e02ad120958d0a3c4df017a5079f652,test
+me_00602,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00602.png,Meningioma,1,1,acad2de38e5d14ba8655f707fb57a570c4b6cff2934fdfa8d9f3d78b288da3dc,test
+me_00604,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00604.png,Meningioma,1,1,f4cbd36176667a7ea477ed03c00ffb827e91b7bf1a96b51fd2018dae96aa8918,test
+me_00648,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00648.png,Meningioma,1,1,24b35f12a92f1ea99eefa82243576695bf25453498b8a5ae2c388017b909bd81,test
+me_00658,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00658.png,Meningioma,1,1,fcfa5ba31ff553116950bb17b509bdc46540de28502c30ed02f093d4d7237234,test
+me_00661,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00661.png,Meningioma,1,1,ff0e8d7a1a99a9f4a0f58cd8001566e8b834b9c2201a67a0ec680e0600b2344b,test
+me_00662,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00662.png,Meningioma,1,1,a09a627ef160a89fa69044a112c0255284daee8477dc64f0d3e9142457c8202f,test
+me_00665,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00665.png,Meningioma,1,1,a83abfdf2455083eb6271d3db52f43be5cad83f9043206256f1fc97be61750ce,test
+me_00668,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00668.png,Meningioma,1,1,5afb10fe62250e119abaafb88861cf5335618cb9b8d96d3cca2661a956579913,test
+me_00672,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00672.png,Meningioma,1,1,cc00905ccfd40df22945f1573b849120eabe82286c6ec82b862650c4388319c0,test
+me_00680,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00680.png,Meningioma,1,1,9eb60e4585eb70344be78d7e3249e115d3fdfc3d24f48db6c520836d26b1841e,test
+me_00681,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00681.png,Meningioma,1,1,ee1b28585f3a7de2faa52fcad6389d03fc291808cf17a45afba3199562a05fce,test
+me_00683,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00683.png,Meningioma,1,1,4900608b4195636146ddc901bde14b98232e87eb6c26937e6b8996e0687c5838,test
+me_00686,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00686.png,Meningioma,1,1,b350d2d22f106788c2acd5b6ccb392e5df970b1d7268737b39038e9a42af5809,test
+me_00687,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00687.png,Meningioma,1,1,84404b323c0c15447be886570246e194b2f405b5ee5ba91ccbccc6d8910404c7,test
+me_00693,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00693.png,Meningioma,1,1,e9ce4a5f7ec1a7d3c236a365f0263a85c7ec10eac06ebe64ac4213dd2e5e8022,test
+me_00694,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00694.png,Meningioma,1,1,1d8de1219ed7661a187053e70b093a44cc43c2a3e4d945c377e64870bcc2c9f7,test
+me_00695,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00695.png,Meningioma,1,1,cb5ab1cbbeb599615781911e8337a8c1e6b522b80be3a1f53877e863fc972cfb,test
+me_00704,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00704.png,Meningioma,1,1,73a42100df1f96d1f82d38f17d23a84d7e003306ebb54a49bd2010c4f14547c4,test
+me_00708,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00708.png,Meningioma,1,1,af4b9337f1f723a10ff6abbc886c8c30f5756b565c483f44541138364a76037a,test
+me_00715,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00715.png,Meningioma,1,1,fabe909479455fee212fcf1e637a3ebf0d13eb7c7e1258342d3378fcc2c2526d,test
+me_00736,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00736.png,Meningioma,1,1,109e8eb2aed805293e785bdfc3011e7923f4553296bcf6e879f52daefa507735,test
+me_00742,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00742.png,Meningioma,1,1,9e7294fca53e304a75cb51e7d09c30f69feaed4416c021c0aa2532d83e7b5bed,test
+me_00743,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00743.png,Meningioma,1,1,b111fadd629bdea6c0f2149279ec5e44397247451d53edcb6a23e105cd50a45d,test
+me_00744,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00744.png,Meningioma,1,1,e29f80f9237de89442a5efbd532c2572ca3cc8c5451465c79a70783ba196163f,test
+me_00754,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00754.png,Meningioma,1,1,c004c539c655ff8f250177f0788a5bee53bff96fe5fd26a7ff5cb3710a54bee6,test
+me_00765,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00765.png,Meningioma,1,1,d908b75d5a89f444baf478880b5b2acbd8a26205eae5f35b371a54f89831c709,test
+me_00766,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00766.png,Meningioma,1,1,11f3e447723479788ed31952ec8456eb839e2ce911d912dd05f720204a3600f8,test
+me_00771,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00771.png,Meningioma,1,1,15daeb47d66df1a1b8b1135db181bec8ce3326bdd79f5354b8b0247c62728490,test
+me_00772,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00772.png,Meningioma,1,1,894acd5d35a40c83befde78dd232ec6fc739134f94ff1635e2e59cea3f203e89,test
+me_00780,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00780.png,Meningioma,1,1,815a3cb17c0d0d2b582a6be8f9bef67becbacad0c6a277ff9aac3e452f0a2615,test
+me_00784,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00784.png,Meningioma,1,1,98e30ef8e4112d84697d66d10f70deffdfbde692c534545a6ff10bb53368c9e8,test
+me_00801,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00801.png,Meningioma,1,1,19a71c715e3290bc5f0cbcc3784f987099905843343ac0322ec1f1fbb7b41238,test
+me_00812,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00812.png,Meningioma,1,1,1bc342eeb180a496ec425ffd0c85b3b3666c917b3b662b2be32c1b382cc9a058,test
+me_00821,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00821.png,Meningioma,1,1,cdcf2498b9974a745409a5641367e356ccc1a025c2f7308a2a48b28cc56b1f56,test
+me_00827,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00827.png,Meningioma,1,1,7b9488371c4375fbc82ee74fb540a4309992d846b2e96e8ec88714424cda3387,test
+me_00829,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00829.png,Meningioma,1,1,ee7332ed829ceff30e56ace07ae120a6fd8fb5b6957b982bc9f170b3839a061a,test
+me_00838,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00838.png,Meningioma,1,1,70aa25f91e8ca94dff47ef364cca2a8fc5c987c505d9cd2e7a420b9ec493cf74,test
+me_00839,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00839.png,Meningioma,1,1,f1daef9246323e4bf14954d595fa9b678419f3987af04471002d8186204c1668,test
+me_00845,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00845.png,Meningioma,1,1,cc14c0acf1f2bbdc44c1a1893d72905f1df00a6a33c7e47254e9d5bdbfff2503,test
+me_00848,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00848.png,Meningioma,1,1,68da4631bb8548ce402a08a9d31ffdcce316ba2c9d2208d9169d275193feb4f7,test
+me_00859,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00859.png,Meningioma,1,1,9453992cd03ee20494637562bca4d642a9117d65bc8eafcbeccc7c231c182480,test
+me_00860,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00860.png,Meningioma,1,1,6029316f28418f808a9e2b6a35ad49d4e3de53f91647286a7750a3f9f9c9a174,test
+me_00868,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00868.png,Meningioma,1,1,ac37345b5f604e7834126497bb3ded3cd015485a53ac96a87fcd4c1e8c803805,test
+me_00871,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00871.png,Meningioma,1,1,397b9e474ae10afbbe05d92d6282a29223f26d94eac718edac17e39c6c974751,test
+me_00883,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00883.png,Meningioma,1,1,a47827bcefefbb5bc76c6b289b19c89fa80bf3407bc18c6729dc157285702c6f,test
+me_00884,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00884.png,Meningioma,1,1,12f09eba445b20efedeaec80a994ef35f62e600e6a332fcfdbc4800781e9a3d8,test
+me_00897,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00897.png,Meningioma,1,1,4495c7afa5e23fb3940d5a6a25ccd7ee9d90279d22fe19447259473f44c49005,test
+me_00902,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00902.png,Meningioma,1,1,a8b8af0bd48d55478eded748d11271d91851a2f500442511dc2d1f4ef69ba054,test
+me_00903,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00903.png,Meningioma,1,1,5e3db6583e5ac36317558fdf392c685cfb9f77a5f86d97cd0ac14f7cdb900c0a,test
+me_00907,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00907.png,Meningioma,1,1,f02f663087859a2489ce992dfcdae2dc3dd161460eedd5084974c0f937d61dff,test
+me_00910,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00910.png,Meningioma,1,1,2ec56f8fe1b526d0cca86e6f1a7f038f7e819ee2fd3285458ff1ccd606018256,test
+me_00916,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00916.png,Meningioma,1,1,990cff90763de7b59b10888bbbe302adf04b2d81dc9aa252437a89c6b42ee520,test
+me_00918,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00918.png,Meningioma,1,1,159ef1589362721ed564fa82c4ededd01647a25e35ee9cdf909c35b1dfa2482f,test
+me_00921,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00921.png,Meningioma,1,1,2e22ea3f77c23162eb49c0796adfaf1dc350a6f48f5d8f1098a186b2e538203c,test
+me_00923,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00923.png,Meningioma,1,1,2c50bd83182db52ce63cb661d3d54dc99f8b1afe1bb51b59ea4a7095a064fa1d,test
+me_00924,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00924.png,Meningioma,1,1,9ca1e8fd53ab39f890dffed04c66e81aed9d35b6ab822bb748d52d4764e21386,test
+me_00926,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00926.png,Meningioma,1,1,dd30095e322c3c391b73de65105be90672a31203221a1f5afaf7d69432720a70,test
+me_00932,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00932.png,Meningioma,1,1,17923efa55f5bb67ebb29b0a733c5f0447c4a69f7d2ff324e07afbc66650f4cb,test
+me_00934,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00934.png,Meningioma,1,1,7e855f5866135fd7210bdaeba522e626f953913fb0cfc589bd27a719d38324b3,test
+me_00936,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00936.png,Meningioma,1,1,d48ea760748ec8b9e4b6f57a6ae1e020e7d3b9ecc54bbe18c5f92a3f8db68718,test
+me_00942,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00942.png,Meningioma,1,1,5a08ffdb90d14d490779d13e41563586a42b375c566b6a3d029ec499b5951b31,test
+me_00944,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00944.png,Meningioma,1,1,d4cf980904be57e4a3b1f3b7e78ae291b35d582a21a18b18deb749768a8a1d67,test
+me_00951,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00951.png,Meningioma,1,1,cb2293a8953830eab828c8ad41e2d842f5dc9d8f48ac21ae23c48ea45f8c4052,test
+me_00953,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00953.png,Meningioma,1,1,d7642246c56ab7e6e4005dba759a64ffb0b01070a34413a550d75c2f868f5c42,test
+me_00955,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00955.png,Meningioma,1,1,fc0b97eb379ff7d03d1d2ba48ec8a08d0a2840f4a45744a23c9b714cd7bdd5ce,test
+me_00964,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00964.png,Meningioma,1,1,980f0318933265665ee4c3004e7b0a237119280d2e1fb15f7e8e10e86b9435a9,test
+me_00974,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00974.png,Meningioma,1,1,0663215f3a20738d2de8707cbf8daddbd537d50856aa1a829ac01b904f577699,test
+me_00981,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00981.png,Meningioma,1,1,46cbec109bd0694e12cb8029b81bf10916ac1cb890dfeefdc81eccc091c773df,test
+me_00983,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00983.png,Meningioma,1,1,e78b47b5e2ba338c8b5b372a7aee433a995c377c8d575e9b5c3fbf6c417a84e9,test
+me_00999,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_00999.png,Meningioma,1,1,c673f02231f800001cc5c5a143a70369a0304c548e45241cb3a3696415caf955,test
+me_01000,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01000.png,Meningioma,1,1,bc4cdfca653dff3c062a3ee765a3b523ec2575e5181f88523677401a7a40dafb,test
+me_01019,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01019.png,Meningioma,1,1,413af60395596cc9ce0903f35fb4913dd1c0c00b32af1c19b4f436d28410f7ff,test
+me_01023,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01023.png,Meningioma,1,1,dde6a4eac341e2d875bbf5b87d8060dc0ab89f903a99eaf37aad21036afb90f4,test
+me_01028,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01028.png,Meningioma,1,1,1d3f91b10736e5562e3b32c87309508b05cbaec6ee5a90fbe2e8b05c4a95fee5,test
+me_01041,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01041.png,Meningioma,1,1,f037f43fb0153bb2e4ee1a0740ff30f29068fa4486684249f608aeaab6980af6,test
+me_01042,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01042.png,Meningioma,1,1,1e4cef1f93c99a5133274f01d67c982d8388dfa6cfe039a3dd21f870cc85a46d,test
+me_01043,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01043.png,Meningioma,1,1,7ef17b6fbbba322698338850279c11223338b67cb82991a1e91354df8a737419,test
+me_01057,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01057.png,Meningioma,1,1,060992c80c95e24d471a6995c79ed8e57ca62fe42ba02f7c347b21f467a2a56a,test
+me_01067,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01067.png,Meningioma,1,1,3d406756f0333ab346f2f9a0aa372b761fb6c2fb3efc9d39cb43401afa8d6e09,test
+me_01071,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01071.png,Meningioma,1,1,829793f9845e0d0ef0c58dc83eb3c35ba541aec15e1ae6f60d7bd7f8ee3d659d,test
+me_01072,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01072.png,Meningioma,1,1,fc08d107f9c64d49eb1cd0bc7b9b745bc27add4af28d9f747d77bc84eaea5255,test
+me_01089,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01089.png,Meningioma,1,1,487225381aeba2344542cb119e6d7b445a4b0d1ae1aa82b915e9409784db19bb,test
+me_01092,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01092.png,Meningioma,1,1,ce41a24eddd32e01b06f553b3c3312c8eb806bf70d33fe96bdb578721321cac9,test
+me_01104,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01104.png,Meningioma,1,1,c5120c3b16f85b741575e47497ff1de1de2db67a09867134d389c0a3fbb6bb20,test
+me_01108,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01108.png,Meningioma,1,1,c9d85ab5d78577dec6965d7bb27bb8091ec21136a8863d362c9b4c463a1b8a2a,test
+me_01109,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01109.png,Meningioma,1,1,4f2422e48f27ed4122784580bf2fb061c656c3eaba305bf276debfb6dae63e89,test
+me_01110,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01110.png,Meningioma,1,1,a1708e8015337aad5f26d17708128627b63c827f96d896f9a5996012352c5188,test
+me_01115,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01115.png,Meningioma,1,1,d481352a7c52dc9571507dc55fa4096d15f0e0db179987745f4cd5c3c5951129,test
+me_01118,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01118.png,Meningioma,1,1,bcf88bdfcef90fcb02d7fdc73864e36d0ad6687f30c2b8fd9b922a76215dcc24,test
+me_01119,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01119.png,Meningioma,1,1,2ec2d3563887452beca816161618738dad98d9077a3e0436e7c465145fc387ac,test
+me_01126,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01126.png,Meningioma,1,1,15188aabea9394a7443d7b9268bda581b406137e420e3b0ab27c65425be6579c,test
+me_01133,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01133.png,Meningioma,1,1,ce699250557f6a1c897f0917dd84e7dff1853a640d79bafe1cf20d5a794d6c39,test
+me_01134,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01134.png,Meningioma,1,1,0f2197b6aa40c59b23b7208d948b0bc4d2e4d5e8ad97afe85a14c89f778692d3,test
+me_01145,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01145.png,Meningioma,1,1,7e3506883721a51f049fe9bc6ffb4cfc34b3f56070ce842ca0e63c9c3ca4fc9f,test
+me_01158,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01158.png,Meningioma,1,1,57bfca5611d594a719094b9050079c5f4f1a2b687394ca751c321784db5d4e93,test
+me_01164,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01164.png,Meningioma,1,1,e2e22c8c2c458912d2ed6a245968e741b78aee6c40d2a802d5e94ac27063d187,test
+me_01166,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01166.png,Meningioma,1,1,4f6ef9246676856128836194569ab215d6042bba790392d624f3b7bcd5ac9f01,test
+me_01174,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01174.png,Meningioma,1,1,b6e3e60a617b473b60447e98ecd14a16ca80ef5099ac7e0941c1f7ba9c3bb03d,test
+me_01203,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01203.png,Meningioma,1,1,9b55fa89d564a1a8ff40bcd028aad753616e923ed1478f9cd8ae43ece8c8357f,test
+me_01210,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01210.png,Meningioma,1,1,a3d05de710e916c4d67e8c1479ac074f59e8efb317a664739c7b3f726f6b842d,test
+me_01214,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01214.png,Meningioma,1,1,9378060d3887777b0817aeb51cee0b7e421735148d46bfe2e1c12aaebfb66c46,test
+me_01226,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01226.png,Meningioma,1,1,0f6ac937e1f6ec0daa105abb7275f574c9f912b970645ff6dba4018edbf8b867,test
+me_01232,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01232.png,Meningioma,1,1,44f04a9b164d0483806579191e03ec80adc7f3e1b6f5689dea2f868aa5d37146,test
+me_01235,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01235.png,Meningioma,1,1,520436cc95eb3bd113d16c360bc7a283d669ce2c98a89bce50a8129685024a7e,test
+me_01236,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01236.png,Meningioma,1,1,7b9c17e1ad2fa2294a1bef4e2f912fb60a498338bd79a8642b18eeb274f9d15b,test
+me_01247,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01247.png,Meningioma,1,1,72da1a95cffe7af53872e6637de311d22b04a5d09063b7017ba79ab0003b8e75,test
+me_01254,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01254.png,Meningioma,1,1,8c64512fb2e3ff9b0bfdef377da0f07b8ff3207e3ea9999c38239a3e25b8cdb4,test
+me_01280,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01280.png,Meningioma,1,1,85a3f2dd20e093e649afea2f4e84fff22775011bb7e9bc5f454892ebaa47da7d,test
+me_01282,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01282.png,Meningioma,1,1,8210f7bbc3bce1cbb4410f05c0eac802a0738f983d27c0561e6ca64e2430a096,test
+me_01290,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01290.png,Meningioma,1,1,9ee6516339ada1b72928b1b5e2ea3d0a8feef6aa9794fcc8084817047833fbe4,test
+me_01304,dataset/raw/Training/meningioma,dataset/processed/Meningioma/me_01304.png,Meningioma,1,1,f9c0e6d91791aaef63f3ed1a59202938cdd70de212d2b03c3936187db3d6f1a4,test
+no_00001,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00001.png,No Tumor,2,0,b6d0e1bc0fbd57c4b0d6446641daf2f312cda8829f385973c0bcd7c5118a9f01,test
+no_00005,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00005.png,No Tumor,2,0,1d7573e6234f68ddc652f5a3418d12cd2c316eeccf8677ddaf785bc98a328862,test
+no_00010,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00010.png,No Tumor,2,0,cc19e590c6421d19c78ef152ea6db80636b7c6a770dabc732df46d3349d1a90e,test
+no_00016,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00016.png,No Tumor,2,0,aff93340b3a193bc8a3933a634ee5fc744010afcef6fdfd5d1665cf2e3876c09,test
+no_00028,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00028.png,No Tumor,2,0,030b81bbf8d0268e11941ce4f56ca7ab54370e3d71ab0e444cb5bba3446145d8,test
+no_00037,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00037.png,No Tumor,2,0,3514311a99dde55038fbcdda746619bf5b2045f0f4176713f1d79999ff503ada,test
+no_00044,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00044.png,No Tumor,2,0,8cd2d3e923d1a19a749d6667ea74e68fbeeedf0541afadbba0b0961e5d48c175,test
+no_00045,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00045.png,No Tumor,2,0,e95fcb526e9ff0be3847697a4b9dcc89f4aff37b95bf9357b1cba095986bbb31,test
+no_00047,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00047.png,No Tumor,2,0,db3c7057ff3d033fc62dff4c0467749df42870545f9ecd8d75fd2a1b2d3e8080,test
+no_00048,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00048.png,No Tumor,2,0,b781bde69a1b8801460d8bd04747da8e7b1e18815c11532cf84ee35323e881f6,test
+no_00050,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00050.png,No Tumor,2,0,f299420d539968c53369d47ea5c529154fbd757faed829e260f90511fca8df7e,test
+no_00055,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00055.png,No Tumor,2,0,3eb34059a194de505aaec7b1318e7e6b282bedd82c900e017b47524cf12d1941,test
+no_00057,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00057.png,No Tumor,2,0,e4c9844210ac7d9057df7ba3bca904ae11d7bde3fbd63108339f94d536a64d1d,test
+no_00061,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00061.png,No Tumor,2,0,a70591097e4ba8569d699678dcb8c77c1ead894a6ff041930b451d3c291188eb,test
+no_00067,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00067.png,No Tumor,2,0,dcd01e960ecc904f8c244903eeec84e40d77bb69ceee4381b69d70fb40d62669,test
+no_00069,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00069.png,No Tumor,2,0,c2f28df5571e7307ff0833fcd3411fc2a93efca368f929291df50e174d5a8796,test
+no_00076,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00076.png,No Tumor,2,0,b11a8b63bbe4e90a2ffa0584573d090c3aa6bd4db761f5badfc85775aae6cbcc,test
+no_00077,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00077.png,No Tumor,2,0,dd979f55a50c39d72353618c73d02b4cad4be0e494fcd55a681cccd707ed69cb,test
+no_00078,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00078.png,No Tumor,2,0,79f182e3549ce03b15c478ef3396c72d701734df7746581078e3218166d0f11e,test
+no_00079,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00079.png,No Tumor,2,0,507f8fac16965f55d9999f7add0b63cd867b340c67a8a138e63537c2e09e360a,test
+no_00080,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00080.png,No Tumor,2,0,81b4cda34b1d1132069126d234cc258cd90b95ee5a29d5b7a80efbbbed459b99,test
+no_00081,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00081.png,No Tumor,2,0,7be9eb6291d09440991433a8095dc68dfd6513a566773a8390ffffe042e16c35,test
+no_00086,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00086.png,No Tumor,2,0,f539545c5118a060cbd3043641dd29c41f4dcf45fd2bb9c874d3b21825dc99c1,test
+no_00087,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00087.png,No Tumor,2,0,4090260e3cdc80985bef2a9ac309e0aa022832a430879b65c932750623a0db53,test
+no_00088,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00088.png,No Tumor,2,0,12473de2f34d8fa94a9675f9c2f830a40415beac22966a553fdeea6f309dbeb0,test
+no_00091,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00091.png,No Tumor,2,0,f4a335f8a2a027ca569bbfafae718e149b3b201d430e9de9f113764adab1e0e8,test
+no_00092,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00092.png,No Tumor,2,0,fb5d21a74e640c2bf8362e09061ffabe1e09ef2ed858b6adae4a132765990238,test
+no_00093,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00093.png,No Tumor,2,0,7868e3f03747cf529d10ce29ffd377eb943e62adf5572cbf7dc10bd035acf790,test
+no_00094,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00094.png,No Tumor,2,0,309092a1dedcb4762600006303ee8dfb6930150c97b0ea02bd040949f453c285,test
+no_00098,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00098.png,No Tumor,2,0,8c6747a0aeaca68d268a9ca73b8bd39847c65927357020ac7ee677436b6aa89f,test
+no_00108,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00108.png,No Tumor,2,0,d100f31f144a9aa842033937a89a9979bdbaff8c3197810f4ed5cf423a1c4fd0,test
+no_00110,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00110.png,No Tumor,2,0,97b3d119603ebde957ceee339dedda67a2544c7a1d91e5f4233c1db5c671bda2,test
+no_00111,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00111.png,No Tumor,2,0,26a6642a395b6eef2b3440e7b567d08b2526bb9a25e37dbb49c0d40fb0b766a7,test
+no_00112,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00112.png,No Tumor,2,0,45c921140e7358a8b0307ccc737c817f5999ba17c4ac252b801433280850bdce,test
+no_00113,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00113.png,No Tumor,2,0,2ab6debf94658a2a24ba1dec6c57d00a422fc65e6057c53542aa3ad9043fe1b3,test
+no_00116,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00116.png,No Tumor,2,0,220fa597434920ea38338c9428910bf08408fd53585918c9f92cf04807eaccfc,test
+no_00128,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00128.png,No Tumor,2,0,7ad5b172d57935fff9311081fdb3026f785da0ad30a772e275ca668183488084,test
+no_00135,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00135.png,No Tumor,2,0,6492f01557c6ac294fcc6df5710bad3da3f1c6e9be165e1b99e8d8a90df867a7,test
+no_00136,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00136.png,No Tumor,2,0,029295bee48ec07d85a661ff144ff829c5cc785f0dd98c81e85b282ab2ff3779,test
+no_00137,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00137.png,No Tumor,2,0,24673ac8407c20ecc956fd6c08cc79d0708e02de7f2202c920c468faa9e4edf1,test
+no_00138,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00138.png,No Tumor,2,0,65d8a5cfc9cf2b0a73bed7a3f9395aa28f660048caf64e9f7db1daa0b1c89501,test
+no_00149,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00149.png,No Tumor,2,0,bef1895f90b72ea86e99da8ad5c8b1a10132a5bdad39ceb1359216908bacc832,test
+no_00150,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00150.png,No Tumor,2,0,f8944dcd920027deac979c31a68d92bc8bc61e37ae4b7717b161ff41378c921a,test
+no_00151,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00151.png,No Tumor,2,0,5f4cb9a8b8a1ff2022a2b235bc85d308b09420cc4571ffefad89ca5693ec483a,test
+no_00158,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00158.png,No Tumor,2,0,9cb0764bc527d3bf93daed2db0ce762810d7b3bd0a47251c9851e9bcf758964a,test
+no_00161,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00161.png,No Tumor,2,0,174266d6eccd4a9b47dc7251d73dcb875e2d0832535331b48e501b4e9f6101c3,test
+no_00165,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00165.png,No Tumor,2,0,0e8c17804ce6a572aa5486e06614396f5f996c1b9a24d9ebdee8744ea3d4f5a6,test
+no_00167,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00167.png,No Tumor,2,0,615624e791730c26155467587ba7a26c1562c00e073eed6131880d0165e8fa61,test
+no_00168,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00168.png,No Tumor,2,0,8e19ac1210bb4b6aed75f2640c286c41099eb092126cf5cefcf28ad8f21aa010,test
+no_00169,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00169.png,No Tumor,2,0,da6741834332526fa808140a44a05003fcd7fbd8c8fab0a00bd0f7937e87f728,test
+no_00175,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00175.png,No Tumor,2,0,4c2b0ee45843687814d9dacd311fb7219651252da54cf1eff4130a37ce3f327a,test
+no_00177,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00177.png,No Tumor,2,0,2e82545c78196687dadd17af01561b3e543f5733b7b458e14841d9364ac0580f,test
+no_00181,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00181.png,No Tumor,2,0,6ae1e1299f30c429cae481de43c81f1bb9c23663991c21e1032e78439d6134b4,test
+no_00182,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00182.png,No Tumor,2,0,d45316e698094fa31539e9e57e45c24cddbac65dd1603f7c026b6a3e437dfb9a,test
+no_00183,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00183.png,No Tumor,2,0,24624c5aa2aaad31e590f0f203bcf933e54504b8b8143f9fc1daebb31ac01dfd,test
+no_00187,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00187.png,No Tumor,2,0,6a8cd2b9fefd57b62cff7384fe7592ed4dbc8c9b26f5e65e1c5c42f2070cf3a0,test
+no_00191,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00191.png,No Tumor,2,0,fe55eae4f2c8d36875222e4a037404c3029da00419996353d0a7320c60d4b5ca,test
+no_00192,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00192.png,No Tumor,2,0,6eefd680c15243d9bdd4400202d862f67cb41151b8328be5b0a67b684181f391,test
+no_00193,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00193.png,No Tumor,2,0,ea2543ec4bb08744a2546152bc7f06e641776a8c5c68ece933346b8e2b2c8ade,test
+no_00207,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00207.png,No Tumor,2,0,d42bf04c353c624b6e9094921b1cddc026bb815a638830d340e1faf867743b9b,test
+no_00208,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00208.png,No Tumor,2,0,52d2b87a99e0a7abdf1eee951d169e7597faf2cfaac61f35688e8f3b90652598,test
+no_00210,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00210.png,No Tumor,2,0,0d9f16b4c4ee311d8b2f38a3d13c637c005f935f7e50f39d7c9e82cf99357e83,test
+no_00223,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00223.png,No Tumor,2,0,710349d85c0867e1ab664f02ad5b2696a8fcef55bcaa121bca717f66d32bca89,test
+no_00227,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00227.png,No Tumor,2,0,b6f9728d1911f6957aa4f4af7683d9dea5affd77fe638eec00ee98dc95faee32,test
+no_00231,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00231.png,No Tumor,2,0,f57c2e12ffcf3b49fabcf268b61874b1c023946eab75e76a8923a0e971d24404,test
+no_00232,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00232.png,No Tumor,2,0,2779f9afec4aeb64b4fbe6f6bbefece89b958c52592589673d51847feda376a4,test
+no_00234,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00234.png,No Tumor,2,0,6405b6d3b266c30b7df3f9dd297c0acc16e3f244ae89f0de8e16977a2c1cc55f,test
+no_00237,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00237.png,No Tumor,2,0,7b39137725f3e39271d7f229b17eb88818f40720913b7c967ac481d5b6df5137,test
+no_00247,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00247.png,No Tumor,2,0,bb8ca8176e662b77a3beae13cc69e38d013106869eec2103d5d34f0d5ae19598,test
+no_00248,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00248.png,No Tumor,2,0,31da76ca3ab2d8fd2f0d45464ace25d6495470ac4c3d2dede1118658706c056d,test
+no_00249,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00249.png,No Tumor,2,0,52b3c20382df49acd932235a6f0406bdc532ebc1b1de5176bcbf2235d372818b,test
+no_00251,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00251.png,No Tumor,2,0,f58ec3e44522fff5a008adbc4f7df4c72761d1c9199599763abfbca1611bc460,test
+no_00263,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00263.png,No Tumor,2,0,95e8703a376210cce939e793035cd5f272318d1dcd0a2f35bcb776b9de5bda2e,test
+no_00264,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00264.png,No Tumor,2,0,c9d8e8a5161f88fcc7361b3d962d26f509175dd0bf7b3edf19d6ee1d3b9d700f,test
+no_00267,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00267.png,No Tumor,2,0,bea38d88e25f0c4517688119ca03cd1c60fa5ce800f9c3d3d6ed91f2d9e9e431,test
+no_00270,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00270.png,No Tumor,2,0,c324e5ac45da8f36c8f922aa6e867656c90d968021c8a161a0af426ca645062c,test
+no_00271,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00271.png,No Tumor,2,0,a3d8d58868a9cc01d2d1085236411651b193719edf0b1d279209920604ac831f,test
+no_00276,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00276.png,No Tumor,2,0,de717740db9c3ac0a677bb771e0ee9477ee9dafce62ff74c2a43a52d4b71d1d9,test
+no_00277,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00277.png,No Tumor,2,0,cea684aa1b089cb90fd2b45e0532740e534da89d60b6527b93d0445f3e52d8f4,test
+no_00278,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00278.png,No Tumor,2,0,e5e367f218838c5133c992cafcb50dd4f56cf317d6e9584adedb3a3cc72e2fa4,test
+no_00279,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00279.png,No Tumor,2,0,9780427ca541d56e0ac8aad7c3826dd68ab52438f93e218b09605800caf571b6,test
+no_00286,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00286.png,No Tumor,2,0,b781bde69a1b8801460d8bd04747da8e7b1e18815c11532cf84ee35323e881f6,test
+no_00287,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00287.png,No Tumor,2,0,822139bb6e0c8948b3d90f11a5c03f464ffea216578563c3ea200cab8f8e2b37,test
+no_00291,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00291.png,No Tumor,2,0,a53f5b63559e83fb124faea83798d6344786abb4a404a3171be08c2ac9549168,test
+no_00294,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00294.png,No Tumor,2,0,73f086b4f09fd00da31e30d624aa3628b83d88c016027b561c65aea7a683356b,test
+no_00295,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00295.png,No Tumor,2,0,db3c7057ff3d033fc62dff4c0467749df42870545f9ecd8d75fd2a1b2d3e8080,test
+no_00297,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00297.png,No Tumor,2,0,20862608640d0a41da8abbe0b84d06a1e45fe53a278f0d3ae6a3cd2043ad853a,test
+no_00299,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00299.png,No Tumor,2,0,5f4027ac624ecafa585cc5f756ad0111430ca1c388da935993ef51d1d5b95cbb,test
+no_00302,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00302.png,No Tumor,2,0,41158085c6258cbd2bb784b6ea27cbe3cdc34aa1515e17fd17dd695b4ca064aa,test
+no_00306,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00306.png,No Tumor,2,0,dd4ce193d65e74be1934a31d473ca836c8051f10641cc16250485bd676977ec7,test
+no_00313,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00313.png,No Tumor,2,0,b9887bf09b5542b92bd6470039126b5d351db429afe4ac24bd3c1c7aba59afff,test
+no_00314,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00314.png,No Tumor,2,0,3b0fce3000db0febcbd39d285d7a585634632bd7b4a59fbfeee5d4e73d2973b8,test
+no_00316,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00316.png,No Tumor,2,0,bd889033faf25b8ae3da9fd287843841e72d887296458e7bb686bd3ebc59825c,test
+no_00317,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00317.png,No Tumor,2,0,4a5f124bf3c7fcbcbf965513ca9cb0f8ae6c59aeee404f7fc5143da70d076e18,test
+no_00320,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00320.png,No Tumor,2,0,baf83e830754dbe0ff936925ce286660e42f10780217c8e6f9561d90d2a075cc,test
+no_00321,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00321.png,No Tumor,2,0,53a45c77cba459704fc131956687a558945c42556ee5596facd5b54d02f0d863,test
+no_00323,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00323.png,No Tumor,2,0,ca9156a565a761b345f32e16beaa673ef60f42f32350548055aa7714795dc12f,test
+no_00324,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00324.png,No Tumor,2,0,56e4c4bc423c384fdaaf94ff4a397dfc4efddbdd6042d49a0c28d31f02d185fa,test
+no_00329,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00329.png,No Tumor,2,0,18723564932fe97527f754e1c8884941963bb0569af7eb5cf14128517cdb19d1,test
+no_00334,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00334.png,No Tumor,2,0,73e4209065df0240257495a42e535c723b117aaaae0a43fd4c703db2e0d25572,test
+no_00335,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00335.png,No Tumor,2,0,1f63e6189c02f59c7ffdb9e0bc8060529feee7d74dea61f9529af0de2ec4a443,test
+no_00343,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00343.png,No Tumor,2,0,a3c61cf416e6994261e95100501f8f49cb70931e8bc1606f52492d698766ad42,test
+no_00350,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00350.png,No Tumor,2,0,7b35648d8b142af966c0054620c0039c9eb1fe1507e8ba91cbfaeb3370640b9d,test
+no_00361,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00361.png,No Tumor,2,0,fce74b27126c1bdba7714cfa22187562ae21ecf39365a0bf47033b02da4dd314,test
+no_00369,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00369.png,No Tumor,2,0,3c7753b0ec0ed76ffe6c71ff38759774ebafaf86ed4371c8015633de390a9cea,test
+no_00372,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00372.png,No Tumor,2,0,bb75315d1ab8f7431c89579c6cc9c1d0efca48f4bb3ba0bbe431613b6d022461,test
+no_00389,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00389.png,No Tumor,2,0,1d1908a8e97d8ca3169526da3b897d50ed6933587b700278efcd3af3640b8e78,test
+no_00400,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00400.png,No Tumor,2,0,63c56a4c49c0fdfa48e988d96675f0fdb3daf303f865acbd8c09a53247048f16,test
+no_00413,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00413.png,No Tumor,2,0,4d01a977a07554c50633ba110a5b03898d3270fffa82e4d3febdd5be3232b432,test
+no_00419,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00419.png,No Tumor,2,0,187363f603fa76f65054c1a1980e2a48f026d21b568c2db38133234f02500087,test
+no_00432,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00432.png,No Tumor,2,0,2e8d65dc151e6441d99ab3f67a267e46146cc03863d4a1beef129aedccf4cd6f,test
+no_00455,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00455.png,No Tumor,2,0,279fa458b50ac9fae2ad6f781f7ff1921c73667f8d532fddb8cc5d3287890d6e,test
+no_00457,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00457.png,No Tumor,2,0,3b2083934f499cf321138d43512c752df017a19bb687301047c0c2abfe3183eb,test
+no_00467,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00467.png,No Tumor,2,0,041e59117f208fb2022c00f5beebe7e03137c1b89be5baf97b610152e2ae88b6,test
+no_00471,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00471.png,No Tumor,2,0,00a874af9a2f943fc7fa54b3d0bf3a84dca2750b77bab02f9514988a4e4719b1,test
+no_00483,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00483.png,No Tumor,2,0,8d0ac32ef7f6ac0bb62c99e14a9d48bb84f2fdd071559c4a712f0604bbd21d6a,test
+no_00522,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00522.png,No Tumor,2,0,6caa9e40549ee34dc686c364e63e428db199187501b615a81ef4eee524f88643,test
+no_00529,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00529.png,No Tumor,2,0,cf9d5dc0340637813897c4c2c7bd237ad6ada0510c38471dd758ae4032afb492,test
+no_00537,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00537.png,No Tumor,2,0,0cfe9779fececa6db9efbb77575570c8bf8482f42d2cf3664152e16cfca8768f,test
+no_00541,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00541.png,No Tumor,2,0,02b104d95cac1c9bc400dc0e89013504aef44444cf666f9326839a9ffc624440,test
+no_00545,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00545.png,No Tumor,2,0,5a30d59e1e8a81c1a940e084f30d14c54dbeb45deb2626e58afccb4671ce5c9b,test
+no_00550,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00550.png,No Tumor,2,0,6456039240c555501bd9d61ef299a35daad3aa5c50e298a92a6cba58f878c83c,test
+no_00558,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00558.png,No Tumor,2,0,7b92fe55b66b8e6c692f56c28e067536206cbe4373ea8f6f38424c90c48c2aa3,test
+no_00569,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00569.png,No Tumor,2,0,52743e9c9dffd89ac0203fb5aafb99f64ee146d707cfb65ef76baf47a536a5ea,test
+no_00572,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00572.png,No Tumor,2,0,82b9c1ec199b49c7194aeb04e3af5dffec005213ecf735fa36ea27033be0633b,test
+no_00581,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00581.png,No Tumor,2,0,38eb3c504cfa9adfa97855dc2d35a13db0b8c6167a5354ad7197bdd847e60bb2,test
+no_00606,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00606.png,No Tumor,2,0,450baea5edf0708830b0b90d76c68ee0d791569b5178d84e51157b9dffa14390,test
+no_00620,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00620.png,No Tumor,2,0,89dd8cd6c5a4ea0a377a2845bb5a6b0515eed14ba5285a5f0ff5c935b079649f,test
+no_00644,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00644.png,No Tumor,2,0,951ce077118a01f534f7f40c6d98f8b82d942c67883f447438bd8ddf2a325eca,test
+no_00655,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00655.png,No Tumor,2,0,2cdc95a7335a0d08c0c26579150ad49176d45169f7697d63706f26ce81c8a97b,test
+no_00661,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00661.png,No Tumor,2,0,222b45d05daedc7e296f98057219d768ee1a0c9b404f4e32093b91ffbcb1cf7c,test
+no_00673,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00673.png,No Tumor,2,0,603445d013aaa6f909bf3850cdbcb42a2949e653b5e323d422f2a8900aa1db89,test
+no_00676,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00676.png,No Tumor,2,0,2e47e8da4c8dad4ec88f075ea0116a9239999273701a6b18e70a27af90a231a7,test
+no_00693,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00693.png,No Tumor,2,0,9350d125e72f758814a747a40956d2c20ee2565ad79927ba507c9e12c478b3ea,test
+no_00705,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00705.png,No Tumor,2,0,6a2c01b53b7a41ceaf322bda1db04daa9a0dbfbdc4e2984b8be125c93cbfdc08,test
+no_00708,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00708.png,No Tumor,2,0,299e5c33fa86d087aad7cf11a7538d905854d9bad2c3247f9fe475872e7836a4,test
+no_00713,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00713.png,No Tumor,2,0,484c784bfd5191b4f97ad32edce8ec89dd1902e536ca59555ae1b706aa31a77e,test
+no_00724,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00724.png,No Tumor,2,0,5570480b626bbb8b7b1cbcc71646e22e6f8dbed8097ea1226ac134367cc32d10,test
+no_00743,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00743.png,No Tumor,2,0,58ce4bbce4f0fe2e78764925c1b1eff59e309f5f6ca59ac23b185a9080ef9cf4,test
+no_00748,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00748.png,No Tumor,2,0,40a247391ee09db341784a215153fe996dcd0255ac666e1b8fef2b0c4df319c3,test
+no_00756,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00756.png,No Tumor,2,0,4ccdd9c2afc8a2f54f8c6f1e2359f7d61f2749804d576ec50f9b558916ff8798,test
+no_00758,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00758.png,No Tumor,2,0,07683b01f40a85d56e999a4ee852e716b1f88149ce68d0da62df340d2947da74,test
+no_00772,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00772.png,No Tumor,2,0,f9e57fd76e16a053105b99bee1162eacafbc14be89b380b10d10a08f2c39f945,test
+no_00795,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00795.png,No Tumor,2,0,c16eb25fbc33117659f3fda21809c85c0bb66caa2557fc4116e8b81082719de9,test
+no_00798,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00798.png,No Tumor,2,0,ed8815efd5fc1ae5abe3b3ed1a623bf203a74823fb706830a94e7934459cc061,test
+no_00799,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00799.png,No Tumor,2,0,e4785dcdbe69fb15862f12a40e96e6eec6972c81242a86b0c6caaf194412500c,test
+no_00805,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00805.png,No Tumor,2,0,b66201b36572846cdef9df7f5d60a81d3207965c442179dc356d302b810a4922,test
+no_00806,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00806.png,No Tumor,2,0,7be733c74edf038a668bdedff2f586d29bb0b3edeac816a41c824cedc2bafc6f,test
+no_00808,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00808.png,No Tumor,2,0,64974433b35c8d0cad2f28363cd2f93ee3a130b68637fd83d8ef994575a86764,test
+no_00812,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00812.png,No Tumor,2,0,2dc176f79f25ad854b4d384b83a0bc86561931f6cd57517dfce3ec37c699a162,test
+no_00829,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00829.png,No Tumor,2,0,91a1825f1754063af75fd2df0e8b9a919ed9347892c74d6c28dc031c63899494,test
+no_00850,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00850.png,No Tumor,2,0,8ecac4da6866ea1743ca4046714dd841d1a9a31bac5808cab6dd1145441ba836,test
+no_00865,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00865.png,No Tumor,2,0,59c1978e403805dcd7cb49a071ab001a2ba0e37e0c377196c1c04c40e6ee0ccc,test
+no_00867,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00867.png,No Tumor,2,0,e9187640f3bf457520863b5c4022d982dc52bdc2e67705914339417a7daab511,test
+no_00868,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00868.png,No Tumor,2,0,18c9644f27721fc67dd2696c129c8d253fc63a2ca0e3f9d2694e7fd69af02fd5,test
+no_00874,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00874.png,No Tumor,2,0,701bf78297fb25f080e22ce36f5c81f6afe3f85db952640a102e1946e96c3b52,test
+no_00888,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00888.png,No Tumor,2,0,97b778aeca4bbbaf9d59cbe51d1336b191e594b758b526a2eabd6d8d302c6d0c,test
+no_00891,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00891.png,No Tumor,2,0,347173fb278a87abbfcf5fc75535fa1279a1d64076ef6c6104eaa31894252c62,test
+no_00918,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00918.png,No Tumor,2,0,05bdb2e21ad6349f6b1895bd10974c6cb49c02f0e4a29516bf16166ef94aa796,test
+no_00932,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00932.png,No Tumor,2,0,d9f868d1667555ce236b9bd9486429ea564d1423af564ad626b272faa4a0436c,test
+no_00935,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00935.png,No Tumor,2,0,21b1ea1251ddf76e8138b68a7316c1e1b4bdc7701660e91272af2caa7f222ce4,test
+no_00946,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00946.png,No Tumor,2,0,23a4c933caaa2f2b82d4dd4476b9d4fd3d50b01acb1df651dcf681e8828628aa,test
+no_00952,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00952.png,No Tumor,2,0,d8adfb1dcdf7aa06c5ce91178c9f1aaa7386f7ae92486c6addb93e3aab09d982,test
+no_00979,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_00979.png,No Tumor,2,0,f299420d539968c53369d47ea5c529154fbd757faed829e260f90511fca8df7e,test
+no_01004,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01004.png,No Tumor,2,0,3eb34059a194de505aaec7b1318e7e6b282bedd82c900e017b47524cf12d1941,test
+no_01009,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01009.png,No Tumor,2,0,26ebc1f0dd7f993d1074f875c3a8dea921f221ed76a384155e6abc49a3c19f18,test
+no_01038,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01038.png,No Tumor,2,0,726e47591f46bcc7d0c6644b7eb54c7dd8903e7f8d6b86473281806711b55ede,test
+no_01085,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01085.png,No Tumor,2,0,128e2ba67b53a657737d7f5b5e71cd5abfba48fbcc068d4d86f1e6f5736814c7,test
+no_01090,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01090.png,No Tumor,2,0,20e7d2ab7c72c46d156a032c31ed56aa0f41fa70f6f08b9eeba45ff2636c6c20,test
+no_01110,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01110.png,No Tumor,2,0,e11d2e371981e3496c39d676ea1c130c21e0b16fa4e42f39c90fc7e85dcd4446,test
+no_01111,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01111.png,No Tumor,2,0,6b05ab9f2b020423ccc6d8ed708c6475217d3281424e65336165f7e1e8d20eb6,test
+no_01121,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01121.png,No Tumor,2,0,812bebed963038bded6cf07abc99a788e4c9f28d497e7ce43cccbe1e7ffd6856,test
+no_01170,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01170.png,No Tumor,2,0,23cbf8623d3bbf978afebca3cd8acaa7fcf26de3171195106db989cfc425d3f3,test
+no_01178,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01178.png,No Tumor,2,0,31cd67caea7eb8574a6a9c9409cd4a586b1194cdc1db57205e5b160c7e611a79,test
+no_01184,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01184.png,No Tumor,2,0,bfb7f14699cac21629d1617de91f7483643dd55fd95df010d0f420e1ba39820f,test
+no_01195,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01195.png,No Tumor,2,0,230467cbf704a08c30efe6730f905c9170956f447268c0ad84ad4929a58a25cd,test
+no_01196,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01196.png,No Tumor,2,0,562e72641f489cf1fc410d06962d60faed53bd569a1af1c55b76d990690fc6cc,test
+no_01205,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01205.png,No Tumor,2,0,a35c0cc77e70785112b59465443649f5148e0f0b8412a8eaaf2c72342f380618,test
+no_01214,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01214.png,No Tumor,2,0,612966a1253eaee06525fd348283177ce9ed9e3f04a04c75701f0e00c7e141fa,test
+no_01220,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01220.png,No Tumor,2,0,b3ec05bf36262feae94c15433cb813d6c67cdf4b043446f2e1ac159c3ed9c94a,test
+no_01230,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01230.png,No Tumor,2,0,7b7f0505bd4f1835aa65381274e5ad6a9787eddd6c79f5bb9b9b798dab769417,test
+no_01242,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01242.png,No Tumor,2,0,2924494edf7d52f63a6bb160bc83668190702cd2b944d1171fc8d70d00d2a895,test
+no_01255,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01255.png,No Tumor,2,0,01bb9834dad624121bd682872ce08131060dca99988464d993f27fa47fbc966d,test
+no_01261,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01261.png,No Tumor,2,0,66448dd0206e36fc3feecbe12c56854cb1de36dc41596e6fd94c7ca113704694,test
+no_01262,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01262.png,No Tumor,2,0,6112191d14068439a50db8b75f3a5939dbf4671474c461cd86432825c238769d,test
+no_01264,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01264.png,No Tumor,2,0,4e48d963f8f7cab1c33c8c05ab08c106650081a0e49b4f801006cc2b6d439c80,test
+no_01265,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01265.png,No Tumor,2,0,f14a11397886e6dc3c6d6a4bbc42ff8def699eba0b26bbdadfd519192b55fd4f,test
+no_01267,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01267.png,No Tumor,2,0,91dd6d34b7b46122bbd27632da4ea535e2ed4601a6d37fe5f2416cc8c01b569e,test
+no_01269,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01269.png,No Tumor,2,0,089571b1249514718211684c00d1b3a6e27b9f8f1db00f2828c1ba69733843b0,test
+no_01275,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01275.png,No Tumor,2,0,b81abb1a44209a42a28a3bbc3483b69806a611aac859694be7cd92e9ce33f7c9,test
+no_01280,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01280.png,No Tumor,2,0,a65f2be6e10df9900fcef8a7bbfdeb10e25f3eb82fb4dfbf6717da9b9c82510f,test
+no_01288,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01288.png,No Tumor,2,0,0de74fd550a0be2c411027b9e8d2a0a7dbaeffb9cbe2f8b8524a96f40130cbfe,test
+no_01292,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01292.png,No Tumor,2,0,6de4e1243bd207a86beb639e8a148913287627dc5d4067a3f8b15501d26fff9e,test
+no_01295,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01295.png,No Tumor,2,0,a0388b96871339ebb8faa9264d61d2543dc17b4d6893d77a0e797d0af8ad984b,test
+no_01296,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01296.png,No Tumor,2,0,90ac8afc8713391c4412db2ae3990abb73d7e78bc580020af5d9b15e7a5c0ae1,test
+no_01297,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01297.png,No Tumor,2,0,4667300cc7282154d6fe4bf99f9bf827906dadd242bffb081a6af8259d6dcd43,test
+no_01304,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01304.png,No Tumor,2,0,e550e63f7a934ee4d75526c2abfe1aa342237d2da00fa289ba3c9ad717732862,test
+no_01325,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01325.png,No Tumor,2,0,2983447c65ecfa9a790d9cc3cf0c8f21cdbadbd05a4b29ae77763b400420fb3b,test
+no_01330,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01330.png,No Tumor,2,0,779da79f44a6751a966bd1bd4d80fa26c5ffff5babcf7e42db0907236b6fc376,test
+no_01337,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01337.png,No Tumor,2,0,4df16623a1856c7adcfd0a25cedc8b1b38875605032f0b4a40a2c80cda9f3413,test
+no_01340,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01340.png,No Tumor,2,0,9e95281042c6987320a107b0f0d7b59561a5c30696af2cd96548c4ec1186f709,test
+no_01348,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01348.png,No Tumor,2,0,421519013be19c1181e55023b28862b29c57fb0c87e9a09331cfee8454560738,test
+no_01353,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01353.png,No Tumor,2,0,9c967600db4bccd4f7f61ce730dc9962508738e9436deb7b0f5f570ee21d9987,test
+no_01359,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01359.png,No Tumor,2,0,f13a187331fea7a00f82082863a670c73661c5400fdff09a8fdffcd1b8c798c5,test
+no_01364,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01364.png,No Tumor,2,0,2f48ddd55f1068718620c64ae690298d1f19c03841d934705c4ec221adc0295e,test
+no_01369,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01369.png,No Tumor,2,0,5e86381a350f9b8fc73a177c5be4300c1093e50a0a007c9f5396d69ae120182f,test
+no_01379,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01379.png,No Tumor,2,0,3e3e0f63b49fda4946ee4da29b58495d305742552009b3628ceaad8b63fd64b9,test
+no_01391,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01391.png,No Tumor,2,0,a992a684a471dafdf2142194089775aac55769dd33d6ebecd9508d95cc08a3a4,test
+no_01397,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01397.png,No Tumor,2,0,bc5f6d76958e1ce14c1529a46135499ca85a61765ec1f023863e9beab6ec7557,test
+no_01403,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01403.png,No Tumor,2,0,10519b8fcc26416417787b586fd5bd98501b84246e0be2fb6f48389f581c852b,test
+no_01404,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01404.png,No Tumor,2,0,2a213cb78d1b7e2a12859244f50ca4dd7f07df1e84b4277f683dd9dff6f5d4a3,test
+no_01405,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01405.png,No Tumor,2,0,43bc6720c9ffb81c2d0ad6d82f202fdb6e125ea28bcd21255cd407f1dac778b8,test
+no_01417,dataset/raw/Training/notumor,dataset/processed/No Tumor/no_01417.png,No Tumor,2,0,cc02b5e949d47655a20d5e375eb48e335102cf9bedbd012865974eacb182f0dd,test
+pi_00012,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00012.png,Pituitary,3,1,8a2d4467a6266a65f493a2cb4ac979c85757a8be37d10aa0c9ec703c50d44c7d,test
+pi_00019,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00019.png,Pituitary,3,1,f2447958bf169e9699c943701626c3c9b502d6624b38c1dedb0d209e4d4bcdcc,test
+pi_00021,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00021.png,Pituitary,3,1,6c2446d6f6f4418b459c2fa5588e004444bbbb163395250cadf820b5d57c7547,test
+pi_00024,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00024.png,Pituitary,3,1,5fe2fc057d57663508352c6c3c0c84664fcc62acd4c5f63590781c9b4387a375,test
+pi_00027,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00027.png,Pituitary,3,1,0c5bebc18e1fb6cd28a49bbfca1d7bf366b5df9c67865cd8792ca81e43bcc4d9,test
+pi_00030,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00030.png,Pituitary,3,1,2550ed6a24610997adb3142358f4169c26be792f6a5b8d6ec64dc278786df983,test
+pi_00031,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00031.png,Pituitary,3,1,6ba714c4c668b65a2b1b235b004e874338ece3c5b01e40003c06fe1b5f534e6e,test
+pi_00032,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00032.png,Pituitary,3,1,1da5c6eb260f71a61a570bae44291418a7e2907f6d42a5aae8985b0adba81137,test
+pi_00038,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00038.png,Pituitary,3,1,6ef8b22fb8108b1ecd1b7ab12390da2135df0471bd020229d5bfee7377ddb515,test
+pi_00041,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00041.png,Pituitary,3,1,18825dc716f60228e08b510f7c58a9f57dcb2e886fd834c63f62e15360ede3ad,test
+pi_00059,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00059.png,Pituitary,3,1,60aaf3f62f37dcd1ebcf29fb9a7130b4495398365bd97c3bfde1a77667740018,test
+pi_00066,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00066.png,Pituitary,3,1,316eb87a5cb91b92d509d190a87b4742cf0282af7424ed1c370936b287a0f062,test
+pi_00070,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00070.png,Pituitary,3,1,ad786b041721c27624f27d0c6c033a84d2a97cdfb33553c323f22c6a268f036d,test
+pi_00086,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00086.png,Pituitary,3,1,a306462d36a958b0ee58a61123f3904a0f1d30dc007cd3a177a4ad49f4da3227,test
+pi_00088,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00088.png,Pituitary,3,1,fe7e3d66156e9da2744395902266f0d2ff64d5bc0fcd1e0a5c4d6d200ff0c01d,test
+pi_00110,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00110.png,Pituitary,3,1,b8dcb63abbf33083f0eedc0fc28e9aa9f5ec0258a51bd9ca47eae855c44b2876,test
+pi_00116,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00116.png,Pituitary,3,1,1a4145153c53761aeb30b8c97402b08df72107fd8889d55a6ebd6b9f2a270d88,test
+pi_00127,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00127.png,Pituitary,3,1,194187a3cc8db3c42800ccf55bc84eb657ef6f0606ee7384677af929c13de2d8,test
+pi_00130,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00130.png,Pituitary,3,1,327f4fb5e61f9dd7e37e25a98e678f054658bef1517c2a7b928534e83932afef,test
+pi_00181,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00181.png,Pituitary,3,1,7ed34b1df5eab6263d09d095ed848debcb6022ee569bec0bc8db80d86acd8fe6,test
+pi_00195,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00195.png,Pituitary,3,1,874a5291a7fff8164ecffe71d0f088d768e10563fd89027a8ca7b71a590673a1,test
+pi_00230,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00230.png,Pituitary,3,1,bf602892d8dfcb9d905a4ae9769088f716a8a7d81ac252291f0e605f713f172b,test
+pi_00238,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00238.png,Pituitary,3,1,307b614cee4cc88b1ea755c460216f81bb4b9ebadd86da0301e36274918729fc,test
+pi_00248,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00248.png,Pituitary,3,1,8ced066db75ab4e438ca55d7ff6dcc7e0979551744412a35b2b69bdcc1fa0953,test
+pi_00253,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00253.png,Pituitary,3,1,130fc4fbab80bf384278e54458ea95ff28f365ce59fc8b889864a80decae4518,test
+pi_00254,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00254.png,Pituitary,3,1,392b8b8c55261cdf8137d5631effe62f2e293fe99675d35e72ec3209d969835f,test
+pi_00260,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00260.png,Pituitary,3,1,477c573725eb50ddba0d6680bb107e50588ffe7858d3ed2e531b7219c8cbbf57,test
+pi_00269,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00269.png,Pituitary,3,1,2bac425cb6e83f6a1eb51800de49dd94a2859ee3968c4ddec4467449a6ff85d6,test
+pi_00292,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00292.png,Pituitary,3,1,5096ee44e45f87cfd258a290a0c536aa31ee4cd3200f7c63c7a71265348c8b29,test
+pi_00296,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00296.png,Pituitary,3,1,7181108ba3b0c3ad7c775d931709c98c4221fd8bd88eb75072f431aa530d77eb,test
+pi_00298,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00298.png,Pituitary,3,1,18ffd467f20f21947a45e8172c0bbf3a0fdef446ea271faa6d567c5c5b6b6b71,test
+pi_00316,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00316.png,Pituitary,3,1,4a101be019f4966f8c931364095285684a6f98409d29c7a70be184ec5d23e7f3,test
+pi_00317,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00317.png,Pituitary,3,1,6278aa4e537a663a598fb85254183ac057bacdf0b18f834fc674e8e66b1156b0,test
+pi_00319,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00319.png,Pituitary,3,1,c3af6a31e63ca3d578c83cdff21425e93d0f2e180ec2851d9550a8eb9f5b65eb,test
+pi_00323,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00323.png,Pituitary,3,1,d77c15860f1f5ce0e41d831597cd76ae5e875a97662ff77d31b3f83a3e3d42af,test
+pi_00325,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00325.png,Pituitary,3,1,9dc0dea1bb9fc67313e49db936e5670249a632a782544f14cf91a03b0937ba34,test
+pi_00326,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00326.png,Pituitary,3,1,65145d1e1688ac6f1c62a0a3f0a876f721d88f590ae38058f8eda7489d2488ca,test
+pi_00329,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00329.png,Pituitary,3,1,25b3f724eeb3774fea1400a637ca6385a4349383d7810b727918c7e253712b2c,test
+pi_00334,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00334.png,Pituitary,3,1,60abab0236c2c3a1b9cdc716155fe18d29041c0b350bc39174eb2e4836c29b52,test
+pi_00341,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00341.png,Pituitary,3,1,b2d4af4360784bd35fedf5bf5214eef4399d27c4dd7569291cab802382f24ec5,test
+pi_00356,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00356.png,Pituitary,3,1,101dcdea4523a2d3cd5abc3d3e236abcc1544358ed27957788c170c5b8df5176,test
+pi_00367,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00367.png,Pituitary,3,1,ef1e274a9caed3f6b72e42c460e7b94722c8960171890cac5f9c491138dc0c30,test
+pi_00387,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00387.png,Pituitary,3,1,a3adbda0424dd4f690e0d042442b0d339c3f73a901c32304c41bce80cf79af99,test
+pi_00397,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00397.png,Pituitary,3,1,9a9c09258d3219ff5fb73f5f958a32a3628f3b9b7ca6250eb63e2942132a2b3a,test
+pi_00407,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00407.png,Pituitary,3,1,8071cbe7b0160869178d08037676f760a730c83e4e7c9762dd9d7e28cacdd160,test
+pi_00410,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00410.png,Pituitary,3,1,dbbe26ec2ec366b35ef7d49fae5c3f292710b4d8174fb9d9d1fb24fbcdb012c5,test
+pi_00414,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00414.png,Pituitary,3,1,91efd53440c9eff66a60c9b41599f570009bbe1eefa914d013ab75ae90022d2f,test
+pi_00421,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00421.png,Pituitary,3,1,ce183bce22fa5874c176b35f2d67ead7123e25937ea1d2749dc2bb664381518f,test
+pi_00424,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00424.png,Pituitary,3,1,8a14835dd2f99d7ca050e0b13695d532a30da80cf26a9a01c6fbc699dde00de1,test
+pi_00436,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00436.png,Pituitary,3,1,b238059ea65e9b99e444829827a2a86fbb16250facac2bc48794bde1be04281e,test
+pi_00446,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00446.png,Pituitary,3,1,abec5b8a887a2f97ed17622bdb601ec87e00d0cef98dba5a5e1ae491fedce122,test
+pi_00447,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00447.png,Pituitary,3,1,ab067b4119b493550df983e12457dad30dd56cfb0e30ea77683304ccb03d5e33,test
+pi_00449,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00449.png,Pituitary,3,1,7b55a4e5a18e610bca095103f4580d719e11cdf565a18dd3f706eaf7e0e272b0,test
+pi_00451,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00451.png,Pituitary,3,1,9c82d255440e8c57bbd8f3bab795c77f0790ff85a37085e4ba76cfb1c84e7533,test
+pi_00453,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00453.png,Pituitary,3,1,d48b6cc2c6909c0f04766436602007fe7f8b3e6ccf657a1c83474f70a6ea13f5,test
+pi_00469,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00469.png,Pituitary,3,1,a4d20b125a6063586c8b4bbc8ef436cc9cca7166b58c08910272373610151f1a,test
+pi_00475,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00475.png,Pituitary,3,1,a81d834f3d9b6868cc2e2536ce8619c1b84be46895b335ad267b6070b9b8b10c,test
+pi_00478,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00478.png,Pituitary,3,1,1291c036ca08ba20ae2cb64bb981a1f931d3054323763facb9a77bc67bf81be3,test
+pi_00481,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00481.png,Pituitary,3,1,6ac068f8b2ff95deb645b2e54cac54051d1ca9d9183a8837a689d62a6bbbdcd2,test
+pi_00495,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00495.png,Pituitary,3,1,3bf9f8653ee0d6a95d181370c116e53041f46a1b88330b7a346401827f9a22ce,test
+pi_00498,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00498.png,Pituitary,3,1,0c54ec9932c64f0a56bba0d127188d6aaa50274fb4a22ce7c447333547052566,test
+pi_00500,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00500.png,Pituitary,3,1,516d848ef233b56ae12845ae6ef49fd470018eb6f637bfebc1687d3c81a1b62a,test
+pi_00519,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00519.png,Pituitary,3,1,3dbe0b475681665c30113b90a46717c4ca094967a154b3f74d3f97fae1b0f934,test
+pi_00532,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00532.png,Pituitary,3,1,68acef817c0f74141b263481b5c8f510fb4813e78a426b8b71acd5a0c444c0bf,test
+pi_00538,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00538.png,Pituitary,3,1,11b80014262ba278c62f51d924d5de23431178b8ec631380d7a434787d479587,test
+pi_00541,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00541.png,Pituitary,3,1,708d6ee2441a189d188236de78a70831e873f72458f9e22d04eb3cb4cdaf2177,test
+pi_00542,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00542.png,Pituitary,3,1,9180c0145b21d243314329ab2c943ad9789a74f603f6633b676465e1039fe5df,test
+pi_00544,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00544.png,Pituitary,3,1,e88c2d4499d0708fe6c23dfa4f0bc43578fc8bf4e49d2f4c88403d983af5b8a4,test
+pi_00556,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00556.png,Pituitary,3,1,d02fcf2945a23a7aaa1243974b811f18dda89e62f88042e70004ec60daa67b53,test
+pi_00559,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00559.png,Pituitary,3,1,c0a08131bbce37722ef3b3a458b761cbaa99a15559308621c1e59bbc5d9c802c,test
+pi_00568,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00568.png,Pituitary,3,1,ac873c036772a8e9d4c561e2e2cccb69169d5c33556aa87109137b17f61a6ebe,test
+pi_00582,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00582.png,Pituitary,3,1,2e9f3e40de7d7a74af319d88d806ed014e6dac589802377591c74768ae465311,test
+pi_00584,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00584.png,Pituitary,3,1,c3c68f63ef76b568bef4527ac0641ea3ef61d9b98a8eaa3cfeab6e49cd31aa3c,test
+pi_00588,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00588.png,Pituitary,3,1,8a063f38c890da2722e6a39cc118fe7a555ca627fb119fef6874da259ada34cc,test
+pi_00597,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00597.png,Pituitary,3,1,762009e5b27006f2fdb44828fca49e6b897aadbce03da7ad7b626bb22cdd7fa4,test
+pi_00603,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00603.png,Pituitary,3,1,e92337cf288b8ba860fa2e078fc91e195b040f4e750f68c1f5f68f6093cd0dbb,test
+pi_00604,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00604.png,Pituitary,3,1,0368c16dad9933791cd1e72d6eeb186b9d7d98014a562ffc8ff2bf17d1aeb960,test
+pi_00605,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00605.png,Pituitary,3,1,757719a9f23def7dd6bb71c6c9e7504ff711e5f9e66fd4445d7fea0c28c36dfe,test
+pi_00606,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00606.png,Pituitary,3,1,3a2a33b6fa9008c82b0c97b2e8aa2429b59b57613e3e5e4d1b00bca26aeb3463,test
+pi_00619,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00619.png,Pituitary,3,1,4786a29b0d55a93f07abbff903f62b9a75a47d3d926f77c9de073996335fa889,test
+pi_00622,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00622.png,Pituitary,3,1,cbcd8914a779843699539ef772e028cc25e7b9277f5eb0e7888704bb472b51b6,test
+pi_00641,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00641.png,Pituitary,3,1,3ae60e26f76ce01a5a3d3d792f407608495cb5581fbb90b164e6e40cd9d094b6,test
+pi_00646,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00646.png,Pituitary,3,1,e94dccc765aad1e6e0239db6e277069741ca2856af961939781f72a1abbda24c,test
+pi_00648,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00648.png,Pituitary,3,1,ba40e455dd04331744c45a0fe851d76d74397b2ec8bf083bb1a474e45ad03edd,test
+pi_00651,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00651.png,Pituitary,3,1,ceb3a28c3a616cd398e5ad9b2bf0bb87e1a7da0010b88a888803d4a4d4e023fb,test
+pi_00652,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00652.png,Pituitary,3,1,b48e2d271df9ec7a1880d5611bc819ff03fe46a1ad3b06198a9fe5428adebe4d,test
+pi_00654,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00654.png,Pituitary,3,1,b8834f4f907fedca42d15c2f16572483559f1167cf99e776798558f0886db9e7,test
+pi_00657,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00657.png,Pituitary,3,1,6ee2fad0bd1841fe25d065d0cdd8c71d611852b7d66cedd8cc108f15d1b127be,test
+pi_00659,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00659.png,Pituitary,3,1,b6678024d1263dfdf65fe2f2187ea7bf81fe434dcaea6f40179d61debde96b42,test
+pi_00665,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00665.png,Pituitary,3,1,b065165171738c4d58f51e5d283ec57623699daa8fe014be5b94dea0a72ef6a2,test
+pi_00666,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00666.png,Pituitary,3,1,fcf52862072257eb6fc26c12db6be71ae1031b9a90d66ed9e65b11e1cb33fd7b,test
+pi_00672,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00672.png,Pituitary,3,1,b459812c24c6de4b9723ccc5429a61a5abd0b0c78b7e9db6cfa381536c173115,test
+pi_00673,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00673.png,Pituitary,3,1,aa530e43cd5586ddbeee4edbc0f58a5e2390f1eaa353d48985a7439fe118fa4d,test
+pi_00675,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00675.png,Pituitary,3,1,eb5aa88f4badb8d585b3b6b5aa1c8f9bcb221c9bb60c50d53c6f96d5f32155d8,test
+pi_00681,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00681.png,Pituitary,3,1,e0de3e6c6c71636dd5ab7af3ddb551baed8b6085de6a5437d511bfda4aade711,test
+pi_00687,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00687.png,Pituitary,3,1,87dcd6b4d1ad26aae801cf4dc03a0d67e93da63cb5f700932cb315b7c26c5e23,test
+pi_00692,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00692.png,Pituitary,3,1,d60b8dbc58a36acaeaee3799199af4d5fd9fb5b79f5f8eebb55f825ed9498878,test
+pi_00693,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00693.png,Pituitary,3,1,5e42a84c012c6e854a656fc5df6e3583915a99ede6fcd297e39d466013370f87,test
+pi_00698,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00698.png,Pituitary,3,1,7d0a3fb740115f848311caa27118dc1696d52c4bfc84ca068113edad6fc368ea,test
+pi_00714,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00714.png,Pituitary,3,1,389e335ed9ae493871363a92eff444cf831bc8c80383e473d3cbd0acb8a27ffe,test
+pi_00730,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00730.png,Pituitary,3,1,591b9f6369cb788489a293a8977b0612667185ff3dd3b9f8ad9dfaa33999d22a,test
+pi_00737,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00737.png,Pituitary,3,1,c67d515bb411b556273f78db2cd913541343527123051f1404066853b9465632,test
+pi_00747,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00747.png,Pituitary,3,1,62deb75d37fe0aec9b198243df265d963b11afb7414dbe29b48872b082ea9959,test
+pi_00749,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00749.png,Pituitary,3,1,ee46723f5ff69872f5e85984bb218eb84a47a57b26de739098fa4d2d4f689315,test
+pi_00755,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00755.png,Pituitary,3,1,9d08507e2ac05bfbaaafc42dbc1e95ed664d924ccc765a69572f52bcc90996d5,test
+pi_00762,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00762.png,Pituitary,3,1,a03282c02d283f2b1579d212339f381aa22952ee7ce3f14561473cd210678744,test
+pi_00769,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00769.png,Pituitary,3,1,1d128892815367b70d2e5969aa3eccec52e0d9c0ecb2c9b5dce6afed2070105f,test
+pi_00782,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00782.png,Pituitary,3,1,ea16d138a2b80a86d0f2202d2f64f94262d5e427823a8e2f47a88047a7c6e5ca,test
+pi_00792,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00792.png,Pituitary,3,1,37fc55a35d03efd49cd0839bb78b028f09551becae416592920a010096337d82,test
+pi_00794,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00794.png,Pituitary,3,1,9843a95e3e5c545a685d54658bfa29db3492f015f22ac17002f3570d1cc8e1b9,test
+pi_00798,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00798.png,Pituitary,3,1,1320ba9c57e5b8476ffecfd5b7d0198918ceafa532ddafe97f11c78a0d3a93d8,test
+pi_00801,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00801.png,Pituitary,3,1,d19e1bae217e726f847ee52dec8912ffc10282b36672b795e151e174d6f6d6da,test
+pi_00810,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00810.png,Pituitary,3,1,da2d992b5f8e7a1edb200adf19aadd8ce3d83fb6c55e4e7a92ab1b0fff261a82,test
+pi_00814,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00814.png,Pituitary,3,1,bcafb5f8d9bf3540dcba5f9bab65c5b9bc73c6c3451bc10b797c1cbfc3137f1f,test
+pi_00858,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00858.png,Pituitary,3,1,2a4749535f51bcfe0c95f43afe1873e2bcb653af3b7448dcd2e48bbaa86dfbe7,test
+pi_00870,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00870.png,Pituitary,3,1,84d677f6a84f21dbb75b3941e9b4674dc5d8207152375e0aa21ba3e514c09e65,test
+pi_00873,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00873.png,Pituitary,3,1,7d7915a72b10a633960468166e31eb338906f14f04ea24920be53d06d468ca26,test
+pi_00879,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00879.png,Pituitary,3,1,2b37b4f19e72643a586281fa0bcff8293a4db3b4336b74b199926bf839cd9ce4,test
+pi_00899,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00899.png,Pituitary,3,1,5979da9cd575b7fcece2cdb3a65aa2ea51ae44b078f73adcc380eea72a789139,test
+pi_00900,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00900.png,Pituitary,3,1,a2498a472d41fc14ee593cd73f6c8a0d6cfe327069c59f06f059f3144a5bb487,test
+pi_00915,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00915.png,Pituitary,3,1,593554f27200523e5b0726f66496d27ae6aa50438db36bf84b4bbe557d9e108d,test
+pi_00917,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00917.png,Pituitary,3,1,85698519f32febd172334ba145e97f3032b0dc88199f9b0f34d72cebdb7bd457,test
+pi_00925,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00925.png,Pituitary,3,1,1472c1fae6e0683dbc2e6742285c075ea3d69fb430b238e6937bed73076adbd4,test
+pi_00926,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00926.png,Pituitary,3,1,04e9865208f84b76ab53f7d246bce40ef5af5cca37fed6c215a8aa0ccabddb2b,test
+pi_00927,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00927.png,Pituitary,3,1,40c42c485dc2a5400a3ddeb609e2a86cb72bcf703897228b699c9504a84b1f07,test
+pi_00931,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00931.png,Pituitary,3,1,64814cf5ba8dff96c3dfe958eb325c3b8a91748c6ad4200e6c663909539af35d,test
+pi_00936,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00936.png,Pituitary,3,1,1f10b8676a41007dba28e46cbe02f8db914e6788e9c9a5c4cb3ad84c8dfecdb1,test
+pi_00944,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00944.png,Pituitary,3,1,749b2e445cc7d088a4452b3005461489352520de4969cda236012bf401e040ac,test
+pi_00949,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00949.png,Pituitary,3,1,344b50654b712465a973370f3884fb336b8480bcd9b4727ab3e3b835229cfbf2,test
+pi_00956,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00956.png,Pituitary,3,1,50a72931e0595c60f5bf744b7a4d7e6b2f8154dd58dae7d0e02854a14082d9cd,test
+pi_00961,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00961.png,Pituitary,3,1,3e338f7fa389d90a2bdff3ec90d8162a409f551211af0a1832a39e87e4780892,test
+pi_00962,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00962.png,Pituitary,3,1,7bd8b0f3305386ac1f1dcbef271b62081d1160320279c0123c389a7d97262a2c,test
+pi_00963,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00963.png,Pituitary,3,1,aba0ae40ae420e0cf319e3276f76f9825c745b313008595fa7c549a7216eea77,test
+pi_00965,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00965.png,Pituitary,3,1,0259b2c78d8f136d1b5ea2d95f8018cb74e711ee3b628c75a7d0b99cc5bf435b,test
+pi_00973,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00973.png,Pituitary,3,1,940920c3283a342771c82596cecd9dd6d62ecd9e56afd93ca9abc7edda943555,test
+pi_00974,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00974.png,Pituitary,3,1,ef554edf00169f3ef7006636c641c85f70fb137f09d550ec6acb838eccd9b309,test
+pi_00975,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00975.png,Pituitary,3,1,3a5ad282102698e1fd98f8e3d2259a307b4e91f39763486b410887750011744f,test
+pi_00993,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00993.png,Pituitary,3,1,4c2da73dbeec8c3cda615de670b96623b5a4fcaa4957e8c2337566fc21d42c1f,test
+pi_00996,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00996.png,Pituitary,3,1,75b5591cad56584fe227daf13ca86d07696ce0447a8518289e4e7505e5cd8cc3,test
+pi_00997,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00997.png,Pituitary,3,1,e4cfe006cd5a2639ed94769493dcf83dbca2d8d3ec6890c32a8df89e35e04f57,test
+pi_00999,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_00999.png,Pituitary,3,1,aaad4f863a0b3085d53c0d047c9e773d5bf2ee9e59a81e8a6612976ade31b958,test
+pi_01015,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01015.png,Pituitary,3,1,1d81f54999de8a3c7290721c2d91e38923a40386d6e7907304eeb0e8e1f09ee1,test
+pi_01016,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01016.png,Pituitary,3,1,0db1b9b14e3d31d3c1415f4d5cf1af8760d4b8b1f7e788613bc133442ac4c948,test
+pi_01017,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01017.png,Pituitary,3,1,7587fd368fcb6995afb8ae87576c49b02b4a5403d84d6275b566b1b1674b9da0,test
+pi_01018,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01018.png,Pituitary,3,1,24023dfa7900998b30a91869be010e12cfb894551e489bb4128dbc2c9c871d4e,test
+pi_01028,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01028.png,Pituitary,3,1,bad7171ae592b80f47003c63b810cc11040b3661929e49e6777f5b041b4b8d6a,test
+pi_01032,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01032.png,Pituitary,3,1,3e029014e75ffa7455e61a7a4d88a850d1a3f094bc0e1eb540cc6b241e0c069d,test
+pi_01035,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01035.png,Pituitary,3,1,dc788a8ce4030806917bb921840f8ed33fd6b6ea95d2d1d63c08671e488da825,test
+pi_01041,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01041.png,Pituitary,3,1,9b7a5c04f992f4c7b2de387203bff821592b95a77c5b510d906c2f0f6ba65efd,test
+pi_01043,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01043.png,Pituitary,3,1,8b0e3bc6e5dcbe94615c196464178ac7f61b9cf31f32d54d67fc5ff30637f635,test
+pi_01046,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01046.png,Pituitary,3,1,322fcc7729d9a976757af799bcfe9f253f347d633bb7ebe754fc89162a9a71d2,test
+pi_01047,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01047.png,Pituitary,3,1,e929608fce8775cd5c23e2416fdb8021506f73421afea3adb3f12db468bbff92,test
+pi_01056,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01056.png,Pituitary,3,1,efb1e5584613a9b9f5dbd4a00a4cac384877c27ab806f91616a544ab897185fc,test
+pi_01062,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01062.png,Pituitary,3,1,f2acd3e2e69c773392dd5cc0590f85cb4377f62bf3d30a8246fbce24c41df6eb,test
+pi_01072,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01072.png,Pituitary,3,1,519e3a34b35bda530353a8cedd6f3599bd975ebb9a611d95647d3334707f0e2c,test
+pi_01073,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01073.png,Pituitary,3,1,36e3b687d9deffa19597499be2f1c84787d6b97079006775e21c79a0c5ab8ec6,test
+pi_01086,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01086.png,Pituitary,3,1,8c5103f0b3fe10e9ee89d9d26decc614d8b0510ca3960e2043326fa418f38267,test
+pi_01102,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01102.png,Pituitary,3,1,fd42a21be1c1ce8f8128d3ab544bbb0dcd90e13b1008193f2d1ab9b493836065,test
+pi_01104,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01104.png,Pituitary,3,1,042b29611bd218bbcb70a27efc7d133dd1eb2fbb2797b1f6fd935c133b322ed2,test
+pi_01105,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01105.png,Pituitary,3,1,0f1b9d562678ef130966f3837efff47fe056fc409bb6abea8b60ac0bd5d85e5e,test
+pi_01110,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01110.png,Pituitary,3,1,53b238d172f78da09e64e4a1815227ece9d7a75243bfeae6df7beab24e9c2477,test
+pi_01111,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01111.png,Pituitary,3,1,fdfa705350bb2a2dfda67af6adeff84184082b34e7fbb0e25317b26a9fa74003,test
+pi_01118,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01118.png,Pituitary,3,1,a5998bd9ee0ba4fc4f96e1445d40fa8d6488a088b02e2c9003c03e9fd93b2535,test
+pi_01119,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01119.png,Pituitary,3,1,17f1f4e69ae3da1063e4a0cdac623c01e226ee847c016e3e90e993f0b4e1c62e,test
+pi_01122,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01122.png,Pituitary,3,1,3be404fea336d442c7fcf09d3bab1113bfbf5879dcf1f181a2fb29a07fb1d6b3,test
+pi_01125,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01125.png,Pituitary,3,1,c10cb7d2c5008a86eb902f14da198881ea0e3c4626cdcf0be39ea9da3c730f67,test
+pi_01128,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01128.png,Pituitary,3,1,6989ca73db0090ec577b6f1a8acb0ded8e28612e5bef61d03a7d1f0c1f26cf5e,test
+pi_01137,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01137.png,Pituitary,3,1,e63414226122500ace6cabccee273323186f2cd34ef60675abf414145b8b9fcb,test
+pi_01142,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01142.png,Pituitary,3,1,e77d378475adb973b0dac4db8bc95d366ccc778ac8e63ad38bc6a2c1b29c5972,test
+pi_01146,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01146.png,Pituitary,3,1,08f75bb2652ec295dd40c4611a9e39c66577b11e9d3cdf381fac68a220db3b38,test
+pi_01150,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01150.png,Pituitary,3,1,12dd328cf129c3e2a689d5f00743c325d59bc23033eb762190fd93e9b8672dce,test
+pi_01165,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01165.png,Pituitary,3,1,4307b579cd7b35079b2ac15de6157b6ed5b3dd1529ab44ae86097ec59a515575,test
+pi_01166,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01166.png,Pituitary,3,1,421de349f5851dbf6f10e241706b2ad6881a1d9612d46ae0e629a51e5da25e32,test
+pi_01174,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01174.png,Pituitary,3,1,5f9325b1946e527cbd83997e831c79d46d362682872a67e16a75cb6654455867,test
+pi_01181,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01181.png,Pituitary,3,1,39eea24ad74c0680b2bbb120b9b549c1b2169d487b2493d916d7a1cc14c5e23b,test
+pi_01189,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01189.png,Pituitary,3,1,4bb57a98f5d5e0cbba5fc4b3b643d7c1d6951bdfad6a4f3f6ba09afb6e76a4e6,test
+pi_01195,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01195.png,Pituitary,3,1,ef5fe6e1dbb4c3f16742164f7d4cc32f37c91f2aed96024ace8e99d70c128d60,test
+pi_01203,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01203.png,Pituitary,3,1,350b7e8baa3d87da9c388e88822d4bfd145667fd88ff4597ab35ac7e70e90375,test
+pi_01206,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01206.png,Pituitary,3,1,449e8a8c72fb894787ef4066ade03a84bd5c0827fcf30306c64d3fbac7d45057,test
+pi_01214,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01214.png,Pituitary,3,1,f16f833eb82770f6a591a2dd53a7ce065cc64d29e92a26b9b33b7c13c07faa00,test
+pi_01218,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01218.png,Pituitary,3,1,fc839fa99ce2860871abf0ad862bb609f0ba0a31ae47a2e7a5227a6a1b94670f,test
+pi_01222,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01222.png,Pituitary,3,1,26fafac8ddfb50f86f57faa9e497ff32854a5ca40f5b5e5a6e805f4a1d236ea5,test
+pi_01250,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01250.png,Pituitary,3,1,8a95008f15b09080d52a5edabdac351fa8f0ee0e139b075d82d936d5ed0817d7,test
+pi_01251,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01251.png,Pituitary,3,1,a4e4f1ca8a19542f38e33ec893482ae61b3f3db2bdf6b089ef97f7538a132427,test
+pi_01260,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01260.png,Pituitary,3,1,4906f48dcd10b7a89f3ed05634cb12dd174a01a87dd471021b18c1c456ecf6d6,test
+pi_01263,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01263.png,Pituitary,3,1,f3306da0ba507829336f32d5d46b8f8089ecc0f0ea61cd99bbbd4d179387bc00,test
+pi_01271,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01271.png,Pituitary,3,1,cf3bd0504ea30c72f8aabda9aadd1f59266db928c208365d7677d41bcfae5b34,test
+pi_01275,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01275.png,Pituitary,3,1,84ffdab0b1d78469bed4b24136d2b7eb5de2f75df5568d65aad0fe144c9432ca,test
+pi_01277,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01277.png,Pituitary,3,1,63192996bdb87359c88599af1dda66af02d87665180b9479d74eda9484573f9e,test
+pi_01278,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01278.png,Pituitary,3,1,3cdb593ee3c243c99b8e7282dc9e0e2ccd806628cdf792f7051bfb159baf781c,test
+pi_01280,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01280.png,Pituitary,3,1,d947f4d75b0cf9558e1cdf35035c2d8b4e6ba1985588de3216e4bab671e21b97,test
+pi_01290,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01290.png,Pituitary,3,1,c3e2f024e869c475894d685ed1e3e3261b22f83ea218c9580b003fada2ea6e78,test
+pi_01299,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01299.png,Pituitary,3,1,eecd81747e05506f2e1ace07cf899218f44331a7c0ceded2f1ed5aacaa071168,test
+pi_01302,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01302.png,Pituitary,3,1,9d0e3f269c782dcb58d2eca0ac1cfeada9fc4964dc54d69abd9ea9fd5987394f,test
+pi_01308,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01308.png,Pituitary,3,1,8da84d13d508a1c67bc6d3316bc8156dc83a6073445179ba6e61957b8166bd62,test
+pi_01309,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01309.png,Pituitary,3,1,f95c17d0648f4f5c29f717401c9f5a31e392b5a16bd65345814671f4f4b5a67d,test
+pi_01312,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01312.png,Pituitary,3,1,7816690d22b6914a3d0bcd798030ba4db664d310f1d2c91ae1a96a09379ed8f9,test
+pi_01323,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01323.png,Pituitary,3,1,5fa8d3ca55e3d0a8645df953cfbaa8d46cce7a76f18e25b7a03f84c942402a4e,test
+pi_01335,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01335.png,Pituitary,3,1,9e92e717cdd9b4a75d05ee41224a63d446fbbea88f5716d3f493066531c14f59,test
+pi_01350,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01350.png,Pituitary,3,1,49b3fc11c9c886b4a498891dcda5e96675a5d2f78b13a1d89f63dca055a51ef3,test
+pi_01353,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01353.png,Pituitary,3,1,88bdc75812bcd62edde68c4a1e851d647f8459b5a47d120af33da8a245102c87,test
+pi_01354,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01354.png,Pituitary,3,1,00b37cedfdf44345aadbc003fd29f51e7d183ac06cb5cb6280be4c4aeec1acb7,test
+pi_01360,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01360.png,Pituitary,3,1,6850624f778ee5d164a9aa2439bb3926f1cb95e25473dd077c56a38dcd40f983,test
+pi_01362,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01362.png,Pituitary,3,1,68d37d95e6a85c2793d7d4904e4bb76969392e7c13db9d5fd2899470657fedaa,test
+pi_01363,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01363.png,Pituitary,3,1,adda9a8d37e1eceadd6908914d552a246948b3970974cebf1cfe8801cd0978d0,test
+pi_01372,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01372.png,Pituitary,3,1,b8623466bab5c0b4f2db6546f1ed1105d4fa5de1271af470d1bc6ba46712a96d,test
+pi_01373,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01373.png,Pituitary,3,1,3d0da5127fc25d623ae9863739f46d00211a513aec4821e392f5b10f8e46cf85,test
+pi_01388,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01388.png,Pituitary,3,1,c8efa375eaed2653ffdc7045f936e390c1de44284da24cd5a53593ba63169a16,test
+pi_01390,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01390.png,Pituitary,3,1,e076df57ddbb7713020e2ef101f4c1a5a4bee4a69fe1a97fb296ed160ea78b0e,test
+pi_01395,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01395.png,Pituitary,3,1,4b00d3ed8c03076097837240e770a23c23e5ab9977479220a5eb73b57e9621c6,test
+pi_01396,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01396.png,Pituitary,3,1,5ab7416b1c6ae73022dacbf2a23252e62751c08c0306c0f864a1a03c5484fa3e,test
+pi_01399,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01399.png,Pituitary,3,1,c4f0c87fb052c7e4e74dc9e02c65f835485de7f2ecda0c98951620997ecd5454,test
+pi_01409,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01409.png,Pituitary,3,1,b43041b40aca40bb0b739c40cb43ea2540272ff37307712aa6bc6c7481983bd8,test
+pi_01425,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01425.png,Pituitary,3,1,2186f86f42c7827c41f641f7275ad2b241f2ebc46c1d6b862941b7cb3a53093a,test
+pi_01434,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01434.png,Pituitary,3,1,e30b21b2e36be1d76c98fc379a14f2a0fe03d2708f1d4113f7a29b3ae514b8fe,test
+pi_01442,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01442.png,Pituitary,3,1,668c9edce64fc06b91fcf110ad9f9abb19f47f62d6d1e6472ad407e0218959f7,test
+pi_01445,dataset/raw/Training/pituitary,dataset/processed/Pituitary/pi_01445.png,Pituitary,3,1,47fefabd4bd1af1fd4c19f29c192574ef38840f2820fdb9d34ce80bac875fd9f,test

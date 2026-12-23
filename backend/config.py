@@ -186,6 +186,14 @@ class Settings(BaseSettings):
         primary = self.frontend_url.strip().rstrip("/")
         if primary:
             origins.append(primary)
+            if "localhost" in primary:
+                alt = primary.replace("localhost", "127.0.0.1")
+                if alt not in origins:
+                    origins.append(alt)
+            elif "127.0.0.1" in primary:
+                alt = primary.replace("127.0.0.1", "localhost")
+                if alt not in origins:
+                    origins.append(alt)
         if self.additional_cors_origins:
             for item in self.additional_cors_origins.split(","):
                 cleaned = item.strip().rstrip("/")

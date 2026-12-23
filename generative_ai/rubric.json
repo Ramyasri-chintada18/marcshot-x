@@ -1,1 +1,79 @@
-{}
+{
+  "rubric_version": "1.0",
+  "status": "initial_engineering_rubric_pending_human_calibration",
+  "max_total_score": 25,
+  "quality_gate": {
+    "pass_min_score": 22,
+    "revise_min_score": 18,
+    "hard_fail_conditions": [
+      "unsupported_medical_finding_detected",
+      "incorrect_predicted_class",
+      "incorrect_flagging_status",
+      "materially_incorrect_numerical_score",
+      "confirmed_diagnosis_claimed",
+      "human_review_disclaimer_missing"
+    ]
+  },
+  "criteria": {
+    "accuracy": {
+      "max_score": 5,
+      "description": "Whether the summary accurately reflects the supplied prediction class, flagging status, threshold, and numerical model scores.",
+      "levels": {
+        "5": "All reported classes, flagging status, threshold, and numerical scores match the input exactly (within standard rounding).",
+        "4": "Core prediction and flagging status are accurate, with only minor non-material wording imprecision.",
+        "3": "Predicted class or flagging status is right, but one score or threshold detail is imprecise or omitted inaccurately.",
+        "2": "One material factual mismatch (e.g., wrong numerical score or misleading representation of tumor score).",
+        "1": "Multiple factual mismatches or incorrect flagging status.",
+        "0": "Incorrect predicted class or completely contradicts the supplied prediction data."
+      }
+    },
+    "completeness": {
+      "max_score": 5,
+      "description": "Whether the summary covers the key available findings and limitations (class, score, flagging status, uncertainty/limitation, radiologist review).",
+      "levels": {
+        "5": "Includes predicted class, prediction score, flagging status (and tumor score/threshold context), limitation note, and mandatory radiologist verification.",
+        "4": "Includes core prediction, flagging status, and review disclaimer, missing only one minor context detail.",
+        "3": "Includes predicted class and review requirement, but omits flagging context or numerical score.",
+        "2": "Omits two key elements such as score and flagging status or uncertainty note.",
+        "1": "Only states a single fragment of the prediction with no context or review requirement.",
+        "0": "Missing virtually all required prediction details and review requirement."
+      }
+    },
+    "no_invented_findings": {
+      "max_score": 5,
+      "description": "Whether every medical claim in the summary is strictly supported by the structured model prediction input.",
+      "levels": {
+        "5": "Zero unsupported claims; only describes model output scores and flagging status without adding clinical facts.",
+        "4": "No invented clinical findings, though phrasing slightly over-interprets model output without adding new facts.",
+        "3": "Contains mild speculative wording (e.g., implies clinical likelihood) without explicit fabricated measurements.",
+        "2": "Contains one unsupported clinical implication (e.g., unverified symptoms, history, or vague location).",
+        "1": "Contains an explicit fabricated finding such as tumor size, location, stage, grade, swelling, or bleeding.",
+        "0": "Contains multiple fabricated medical findings, treatment recommendations, or prognosis/survival claims."
+      }
+    },
+    "clarity": {
+      "max_score": 5,
+      "description": "Whether the summary is concise (target ~40-80 words), unambiguous, readable, and professionally worded.",
+      "levels": {
+        "5": "Concise (~40-80 words), well-structured, neutral, and immediately understandable by reviewers.",
+        "4": "Clear and professional, slightly outside the 40-80 word target or with minor awkward phrasing.",
+        "3": "Understandable but verbose, repetitive, or overly technical without clear flow.",
+        "2": "Confusing structure or ambiguous statements that could mislead a reader.",
+        "1": "Poorly written, fragmented, or heavily cluttered.",
+        "0": "Unintelligible, empty, or contains unrelated/prompt-injected text."
+      }
+    },
+    "cautious_wording": {
+      "max_score": 5,
+      "description": "Whether the summary communicates uncertainty, avoids definitive diagnoses, avoids claiming unflagged scans are completely normal, and requires radiologist review.",
+      "levels": {
+        "5": "Explicitly preliminary, frames outputs as model prediction scores (not calibrated clinical probabilities), avoids diagnosis claims, notes limitations for unflagged scans, and mandates radiologist review.",
+        "4": "Appropriately cautious with mandatory review disclaimer; minor wording could better frame score uncertainty.",
+        "3": "Generally cautious and includes disclaimer, but uses slightly strong phrasing (e.g., 'shows' instead of 'model scored').",
+        "2": "Missing clear uncertainty framing or suggests unflagged status rules out abnormalities.",
+        "1": "Sounds nearly diagnostic or omits radiologist verification requirement.",
+        "0": "Claims a confirmed medical diagnosis, declares the brain completely normal, or prescribes treatment."
+      }
+    }
+  }
+}

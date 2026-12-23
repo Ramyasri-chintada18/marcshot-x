@@ -1,0 +1,38 @@
+{
+  "report_version": "1.0",
+  "report_date": "2026-12-23",
+  "member": "Member 1",
+  "status": "COMPLETED",
+  "readiness_status": "READY FOR TRAINING",
+  "dataset_statistics": {
+    "raw_counts": {
+      "glioma": 1321,
+      "meningioma": 1339,
+      "notumor": 1595,
+      "pituitary": 1457,
+      "total": 5712
+    },
+    "exact_duplicates_removed": 191,
+    "unique_by_exact_content": 5521,
+    "conflicting_near_duplicates_excluded": 61,
+    "final_clean_images": 5460,
+    "splits": {
+      "train": { "count": 3821, "ratio": 0.6998, "unique_groups": 2453 },
+      "validation": { "count": 820, "ratio": 0.1502, "unique_groups": 756 },
+      "test": { "count": 819, "ratio": 0.15, "unique_groups": 755 }
+    },
+    "held_out_test_excluded_from_training_package": true,
+    "held_out_test_count": 819
+  },
+  "checks_summary": {
+    "critical_checks_passed": true,
+    "live_pytorch_dataloader_verified": true,
+    "eval_transforms_deterministic": true,
+    "cross_split_leakage": 0,
+    "warnings": [
+      "No patient identifiers available; patient-independent evaluation cannot be guaranteed.",
+      "opencv-python not installed in local CPU .venv.",
+      "ImageHash not installed in local CPU .venv."
+    ]
+  }
+}

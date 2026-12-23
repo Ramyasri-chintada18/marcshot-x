@@ -1,0 +1,90 @@
+{
+  "total_images_scanned": 5712,
+  "readable_images": 5712,
+  "unreadable_images": 0,
+  "non_image_files_ignored": 0,
+  "class_counts": {
+    "Glioma": 1321,
+    "Meningioma": 1339,
+    "No Tumor": 1595,
+    "Pituitary": 1457
+  },
+  "class_percentages": {
+    "Glioma": 23.13,
+    "Meningioma": 23.44,
+    "No Tumor": 27.92,
+    "Pituitary": 25.51
+  },
+  "four_class_imbalance_ratio": 1.2074,
+  "binary_counts": {
+    "Normal (0 - No Tumor)": 1595,
+    "Abnormal (1 - Tumor)": 4117
+  },
+  "binary_imbalance_ratio": 2.5812,
+  "extensions": {
+    ".jpg": 5712
+  },
+  "formats": {
+    "JPEG": 5707,
+    "PNG": 5
+  },
+  "modes": {
+    "RGB": 3236,
+    "L": 2472,
+    "RGBA": 3,
+    "P": 1
+  },
+  "channel_counts": {
+    "3": 3236,
+    "1": 2473,
+    "4": 3
+  },
+  "width_stats": {
+    "min": 150,
+    "median": 512.0,
+    "mean": 451.56,
+    "max": 1920
+  },
+  "height_stats": {
+    "min": 168,
+    "median": 512.0,
+    "mean": 453.88,
+    "max": 1446
+  },
+  "aspect_ratio_stats": {
+    "min": 0.6448,
+    "median": 1.0,
+    "mean": 0.9942,
+    "max": 1.7857
+  },
+  "unique_resolutions": 382,
+  "top_10_resolutions": {
+    "512x512": 3955,
+    "225x225": 268,
+    "630x630": 77,
+    "236x236": 53,
+    "201x251": 43,
+    "228x221": 38,
+    "300x168": 38,
+    "442x442": 37,
+    "150x198": 36,
+    "232x217": 35
+  },
+  "exif_present_count": 22,
+  "filename_patterns": {
+    "Tr-no_<NUM>.jpg": 1585,
+    "Tr-pi_<NUM>.jpg": 1447,
+    "Tr-me_<NUM>.jpg": 1329,
+    "Tr-gl_<NUM>.jpg": 1311,
+    "Tr-glTr_<NUM>.jpg": 10,
+    "Tr-meTr_<NUM>.jpg": 10,
+    "Tr-noTr_<NUM>.jpg": 10,
+    "Tr-piTr_<NUM>.jpg": 10
+  },
+  "patient_ids_available": false,
+  "artifacts": {
+    "class_distribution_plot": "reports/class_distribution.png",
+    "dimension_distribution_plot": "reports/dimension_distribution.png",
+    "sample_mri_images_plot": "reports/sample_mri_images.png"
+  }
+}

@@ -1,1 +1,14 @@
-# Generative AI dependencies (e.g., openai, pydantic, python-dotenv, pytest)
+# Member 3 — Generative AI, Prompt Engineering, LLM-as-Judge & Evaluation
+google-genai>=1.0.0
+groq>=0.11.0
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+pandas>=2.1.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+tenacity>=8.2.3
+httpx>=0.27.0
+pytest>=8.0.0
+tqdm>=4.66.0
+matplotlib>=3.8.0
+seaborn>=0.13.0

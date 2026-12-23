@@ -1,0 +1,143 @@
+{
+  "_warning": "ILLUSTRATIVE MOCK PREDICTIONS ONLY — NOT actual model outputs from trained weights.",
+  "valid_examples": [
+    {
+      "image_id": "MOCK_MRI_001",
+      "predicted_class": "glioma",
+      "prediction_score": 0.92,
+      "tumor_score": 0.99,
+      "flagged": true,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.92,
+        "meningioma": 0.04,
+        "notumor": 0.01,
+        "pituitary": 0.03
+      },
+      "model_version": "mock-1.0",
+      "review_status": "pending",
+      "mock": true
+    },
+    {
+      "image_id": "MOCK_MRI_002",
+      "predicted_class": "meningioma",
+      "prediction_score": 0.58,
+      "tumor_score": 0.82,
+      "flagged": true,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.14,
+        "meningioma": 0.58,
+        "notumor": 0.18,
+        "pituitary": 0.10
+      },
+      "model_version": "mock-1.0",
+      "review_status": "pending",
+      "mock": true
+    },
+    {
+      "image_id": "MOCK_MRI_003",
+      "predicted_class": "pituitary",
+      "prediction_score": 0.88,
+      "tumor_score": 0.95,
+      "flagged": true,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.03,
+        "meningioma": 0.04,
+        "notumor": 0.05,
+        "pituitary": 0.88
+      },
+      "model_version": "mock-1.0",
+      "review_status": "pending",
+      "mock": true
+    },
+    {
+      "image_id": "MOCK_MRI_004",
+      "predicted_class": "notumor",
+      "prediction_score": 0.94,
+      "tumor_score": 0.06,
+      "flagged": false,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.02,
+        "meningioma": 0.02,
+        "notumor": 0.94,
+        "pituitary": 0.02
+      },
+      "model_version": "mock-1.0",
+      "review_status": "pending",
+      "mock": true
+    },
+    {
+      "image_id": "MOCK_MRI_005",
+      "predicted_class": "notumor",
+      "prediction_score": 0.54,
+      "tumor_score": 0.46,
+      "flagged": false,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.20,
+        "meningioma": 0.16,
+        "notumor": 0.54,
+        "pituitary": 0.10
+      },
+      "model_version": "mock-1.0",
+      "review_status": "pending",
+      "mock": true
+    }
+  ],
+  "invalid_examples": [
+    {
+      "_case": "invalid_scores_do_not_sum_to_one",
+      "image_id": "MOCK_BAD_001",
+      "predicted_class": "glioma",
+      "prediction_score": 0.92,
+      "tumor_score": 0.99,
+      "flagged": true,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.92,
+        "meningioma": 0.40,
+        "notumor": 0.40,
+        "pituitary": 0.30
+      },
+      "model_version": "mock-1.0",
+      "mock": true
+    },
+    {
+      "_case": "contradictory_flagging_status",
+      "image_id": "MOCK_BAD_002",
+      "predicted_class": "glioma",
+      "prediction_score": 0.90,
+      "tumor_score": 0.95,
+      "flagged": false,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.90,
+        "meningioma": 0.03,
+        "notumor": 0.05,
+        "pituitary": 0.02
+      },
+      "model_version": "mock-1.0",
+      "mock": true
+    },
+    {
+      "_case": "contradictory_predicted_class",
+      "image_id": "MOCK_BAD_003",
+      "predicted_class": "notumor",
+      "prediction_score": 0.90,
+      "tumor_score": 0.95,
+      "flagged": true,
+      "threshold": 0.5,
+      "class_scores": {
+        "glioma": 0.90,
+        "meningioma": 0.03,
+        "notumor": 0.05,
+        "pituitary": 0.02
+      },
+      "model_version": "mock-1.0",
+      "mock": true
+    }
+  ]
+}

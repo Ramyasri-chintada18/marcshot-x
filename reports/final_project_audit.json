@@ -1,0 +1,33 @@
+{
+  "report_version": "2.0",
+  "audit_date": "2026-12-23",
+  "members": {
+    "member1": { "status": "COMPLETED", "readiness": "READY FOR TRAINING" },
+    "member2": { "status": "PARTIALLY COMPLETED", "blocker": "Trained .pth weights pending Colab/Kaggle execution" },
+    "member3": { "status": "PARTIALLY COMPLETED", "blocker": "Real Member 2 predictions & human review ratings pending" },
+    "member4_backend": { "status": "NOT STARTED" },
+    "member5_frontend": { "status": "NOT STARTED" }
+  },
+  "dependency_verification": {
+    "member1_verify_dataset": "READY FOR TRAINING",
+    "member3_verify_dependencies": "READY FOR MOCK DEVELOPMENT ONLY",
+    "counts": { "PASS": 28, "WARNING": 1, "MISSING": 5, "FAIL": 0 }
+  },
+  "pytest": {
+    "command": "python -m pytest project_audit/test_ai_integration.py generative_ai/tests/ ml_model/tests/ -v -rs",
+    "passed": 41,
+    "skipped": 1,
+    "failed": 0,
+    "duration_sec": 10.7,
+    "only_skipped": "project_audit/test_ai_integration.py::test_real_trained_checkpoint_smoke (brain_mri_model.pth not yet extracted)"
+  },
+  "security_audit": {
+    "status": "PASS",
+    "env_gitignored": true,
+    "hardcoded_keys_outside_env": 0,
+    "zip_env_entries": 0,
+    "git_history_leaks": 0
+  },
+  "human_evaluation_status": "PENDING_HUMAN_EVALUATION",
+  "held_out_test_split_preserved": true
+}

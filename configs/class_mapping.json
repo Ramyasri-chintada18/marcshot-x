@@ -1,6 +1,42 @@
 {
-  "0": "glioma",
-  "1": "meningioma",
-  "2": "notumor",
-  "3": "pituitary"
+  "class_to_idx": {
+    "Glioma": 0,
+    "Meningioma": 1,
+    "No Tumor": 2,
+    "Pituitary": 3
+  },
+  "idx_to_class": {
+    "0": "Glioma",
+    "1": "Meningioma",
+    "2": "No Tumor",
+    "3": "Pituitary"
+  },
+  "idx_to_api_key": {
+    "0": "glioma",
+    "1": "meningioma",
+    "2": "notumor",
+    "3": "pituitary"
+  },
+  "binary_mapping": {
+    "Glioma": 1,
+    "Meningioma": 1,
+    "No Tumor": 0,
+    "Pituitary": 1
+  },
+  "binary_idx_to_label": {
+    "0": "Normal (No Tumor)",
+    "1": "Potentially Abnormal (Tumor)"
+  },
+  "folder_aliases": {
+    "glioma": "Glioma",
+    "glioma_tumor": "Glioma",
+    "meningioma": "Meningioma",
+    "meningioma_tumor": "Meningioma",
+    "notumor": "No Tumor",
+    "no_tumor": "No Tumor",
+    "no tumor": "No Tumor",
+    "normal": "No Tumor",
+    "pituitary": "Pituitary",
+    "pituitary_tumor": "Pituitary"
+  }
 }

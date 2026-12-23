@@ -1,0 +1,56 @@
+{
+  "report_version": "1.0",
+  "report_date": "2026-12-23",
+  "status": "PARTIALLY COMPLETED",
+  "dataset_verification_status": "READY FOR TRAINING (static checks passed; live PyTorch DataLoader pending PyTorch env)",
+  "gpu_hardware_detected": "NVIDIA GeForce RTX 3050 4GB Laptop GPU (4096 MiB, Driver 566.07)",
+  "local_pytorch_installed": false,
+  "local_pytorch_blocker": "Measured download speed 1.02 MB/s (~40.2 min for 2.4 GiB torch-2.6.0+cu124 wheel).",
+  "training_package": {
+    "path": "NeuroAssist_Training_Package.zip",
+    "size_mb": 156.95,
+    "file_count": 4680,
+    "train_val_images_included": 4641,
+    "held_out_test_images_excluded": 819,
+    "forbidden_files_detected": 0,
+    "security_audit_passed": true
+  },
+  "notebook_ready": "ml_model/notebooks/resnet_training.ipynb",
+  "baseline_cnn_training": {
+    "status": "PENDING",
+    "weights_path": "ml_model/weights/baseline_cnn.pth",
+    "epochs_completed": 0,
+    "val_accuracy": null,
+    "val_macro_f1": null
+  },
+  "resnet18_training": {
+    "status": "PENDING",
+    "pretrained": false,
+    "weights_path": "ml_model/weights/best_model.pth",
+    "epochs_completed": 0,
+    "val_accuracy": null,
+    "val_macro_f1": null
+  },
+  "selected_model": null,
+  "selected_threshold": null,
+  "production_weights_available": false,
+  "validation_predictions_available": false,
+  "gradcam_verified_on_trained_model": false,
+  "automated_tests": {
+    "command": "python -m pytest ml_model/tests/ -v",
+    "passed": 9,
+    "skipped": 9,
+    "failed": 0,
+    "skip_reason": "torch not installed locally"
+  },
+  "member3_schema_compatible": true,
+  "backend_integration_guide": "documentation/model_integration.md",
+  "held_out_test_split_preserved": true,
+  "limitations": [
+    "Individual 2D MRI slices only; no 3D volumes or sequence metadata.",
+    "No patient identifiers available; patient-independent evaluation cannot be guaranteed.",
+    "Supports only glioma, meningioma, notumor, and pituitary classes.",
+    "Grad-CAM visualizes model attention only, not verified tumor segmentation.",
+    "Research prototype only; requires qualified radiologist verification."
+  ]
+}

@@ -1,1 +1,54 @@
-{}
+{
+  "target_backbone": "ResNet18",
+  "image_size": [224, 224],
+  "input_channels": 3,
+  "channel_conversion": "Convert to grayscale (L) then replicate to 3-channel RGB so all MRI slices share a uniform intensity representation compatible with ResNet18 pretrained weights.",
+  "resize_strategy": "aspect_ratio_preserving_letterbox",
+  "padding_fill_value": 0,
+  "interpolation": "bilinear",
+  "scale_to_unit_range": true,
+  "normalization": {
+    "method": "imagenet_standardization",
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "rationale": "Matches torchvision pretrained ResNet18 input statistics while scaling uint8 MRI intensities [0, 255] to [0.0, 1.0] prior to channel-wise standardization."
+  },
+  "training_augmentation": {
+    "enabled_for": ["train"],
+    "rotation_degrees": 10.0,
+    "translate": [0.05, 0.05],
+    "brightness": 0.1,
+    "contrast": 0.1,
+    "horizontal_flip": false,
+    "vertical_flip": false,
+    "random_crop": false,
+    "rationale": "Conservative geometric and photometric perturbations simulate slight positioning and scanner intensity variations without distorting brain anatomy, laterality, or lesion boundaries."
+  },
+  "cleaning": {
+    "supported_extensions": [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"],
+    "exact_hash_algorithm": "sha256",
+    "perceptual_hash_algorithm": "phash",
+    "perceptual_hash_size": 8,
+    "near_duplicate_hamming_threshold": 4,
+    "exclude_corrupted": true,
+    "exclude_exact_duplicate_extras": true,
+    "exclude_conflicting_label_duplicates": true,
+    "keep_near_duplicate_groups_together": true
+  },
+  "splitting": {
+    "ratios": {
+      "train": 0.70,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "random_seed": 42,
+    "strategy": "stratified_group_split_by_near_duplicate_cluster",
+    "patient_id_available": false
+  },
+  "dataloader": {
+    "default_batch_size": 32,
+    "default_num_workers": 0,
+    "pin_memory": false,
+    "windows_note": "num_workers defaults to 0 for reliable Windows execution and notebook compatibility; can be raised safely inside `if __name__ == \"__main__\":`."
+  }
+}

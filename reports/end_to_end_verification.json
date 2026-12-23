@@ -1,0 +1,22 @@
+{
+  "report_version": "1.0",
+  "verification_date": "2026-12-23",
+  "overall_status": "PAUSED_AWAITING_TRAINED_WEIGHTS",
+  "stages": {
+    "prepared_mri_dataset": "PASS",
+    "preprocessing_config": "PASS",
+    "trained_model_weights": "BLOCKED_PENDING_COLAB_KAGGLE_TRAINING",
+    "actual_mri_predictions": "PAUSED",
+    "abnormality_flagging_logic": "PASS_UNIT_TESTS",
+    "gradcam_visualization": "PAUSED",
+    "member2_to_member3_schema_contract": "PASS",
+    "groq_summary_generation": "PASS_LIVE_ON_MOCK_INPUT",
+    "factual_consistency_checks": "PASS",
+    "hallucination_detection": "PASS",
+    "llm_as_judge": "PASS_LIVE_ON_MOCK_INPUT",
+    "human_evaluation": "PENDING_HUMAN_EVALUATION"
+  },
+  "training_package_ready": true,
+  "training_package_crc_ok": true,
+  "next_action": "Execute ml_model/notebooks/resnet_training.ipynb with NeuroAssist_Training_Package.zip on Colab or Kaggle T4 GPU and extract NeuroAssist_Member2_Results.zip locally."
+}

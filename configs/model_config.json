@@ -1,1 +1,49 @@
-{}
+{
+  "model_name": "resnet18",
+  "model_version": "1.0",
+  "status": "untrained_pending_execution",
+  "selected_architecture": null,
+  "pretrained_weights_allowed": false,
+  "pretrained": false,
+  "num_classes": 4,
+  "input_size": [224, 224],
+  "input_channels": 3,
+  "class_mapping_path": "configs/class_mapping.json",
+  "preprocessing_config_path": "configs/preprocessing_config.json",
+  "weights_path": "ml_model/weights/brain_mri_model.pth",
+  "disclaimer": "AI prediction requires qualified radiologist verification. Research prototype only; not a confirmed medical diagnosis.",
+  "hyperparameters": {
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "CrossEntropyLoss",
+    "scheduler": "ReduceLROnPlateau",
+    "scheduler_patience": 2,
+    "scheduler_factor": 0.5,
+    "early_stopping_patience": 5,
+    "random_seed": 42,
+    "use_class_weights": false,
+    "mixed_precision": true,
+    "gradcam_target_layer": {
+      "baseline_cnn": "block4.0",
+      "resnet18": "backbone.layer4.1.conv2"
+    }
+  },
+  "flagging": {
+    "strategy": "combined_tumor_probability",
+    "tumor_classes": ["glioma", "meningioma", "pituitary"],
+    "normal_class": "notumor",
+    "default_threshold_before_tuning": 0.5,
+    "selected_threshold": null,
+    "threshold_selection_split": "validation",
+    "candidate_thresholds": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]
+  },
+  "validation_metrics": null,
+  "notes": [
+    "Pretrained ImageNet weights are disabled (pretrained=false) to strictly use the organizer-provided dataset only.",
+    "validation_metrics and selected_threshold remain null until actual training and validation are executed.",
+    "Held-out test split (dataset/splits/test.csv) is strictly excluded from training, tuning, and model selection."
+  ]
+}

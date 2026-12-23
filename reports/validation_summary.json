@@ -1,0 +1,164 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "split_sizes_match_manifest": {
+      "passed": true,
+      "manifest_count": 5460,
+      "train_count": 3821,
+      "validation_count": 820,
+      "test_count": 819,
+      "ratios": {
+        "train": 0.6998,
+        "validation": 0.1502,
+        "test": 0.15
+      }
+    },
+    "no_cross_split_leakage": {
+      "passed": true,
+      "exact_sha256_overlap": 0,
+      "near_dup_group_overlap": 0,
+      "image_id_overlap": 0,
+      "cross_split_phash_pairs_le_threshold": 0,
+      "phash_threshold_checked": 4
+    },
+    "label_encoding_valid": {
+      "passed": true,
+      "bad_class_labels": 0,
+      "bad_binary_labels": 0,
+      "unique_class_labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "unique_binary_labels": [
+        0,
+        1
+      ]
+    },
+    "images_readable_and_consistent": {
+      "passed": true,
+      "processed_files_present": true,
+      "corrupted_raw_count": 0,
+      "corrupted_processed_count": 0,
+      "wrong_size_processed_count": 0,
+      "wrong_mode_processed_count": 0,
+      "expected_size": [
+        224,
+        224
+      ],
+      "expected_mode": "RGB"
+    },
+    "raw_vs_processed_eval_consistency": {
+      "passed": true,
+      "max_abs_tensor_diff_on_sample": 0.0,
+      "samples_checked": 20
+    },
+    "dataloader_execution_and_tensors": {
+      "passed": true,
+      "batch_size_default": 32,
+      "train_num_batches": 120,
+      "val_num_batches": 26,
+      "test_num_batches": 26,
+      "train_batch": {
+        "shape": [
+          32,
+          3,
+          224,
+          224
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "min": -2.1179,
+        "max": 2.64,
+        "channel_means": [
+          -1.4033,
+          -1.3052,
+          -1.0771
+        ],
+        "channel_stds": [
+          0.829,
+          0.8475,
+          0.8437
+        ],
+        "label_dtype": "torch.int64",
+        "binary_label_dtype": "torch.int64",
+        "sample_ids": [
+          "no_00338",
+          "no_00340",
+          "me_00673",
+          "no_00944"
+        ]
+      },
+      "validation_batch": {
+        "shape": [
+          32,
+          3,
+          224,
+          224
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "min": -2.1179,
+        "max": 2.4308,
+        "channel_means": [
+          -1.595,
+          -1.5011,
+          -1.2723
+        ],
+        "channel_stds": [
+          0.6625,
+          0.6773,
+          0.6743
+        ],
+        "label_dtype": "torch.int64",
+        "binary_label_dtype": "torch.int64",
+        "sample_ids": [
+          "gl_00001",
+          "gl_00011",
+          "gl_00020",
+          "gl_00024"
+        ]
+      },
+      "test_batch": {
+        "shape": [
+          32,
+          3,
+          224,
+          224
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "min": -2.1179,
+        "max": 2.396,
+        "channel_means": [
+          -1.6009,
+          -1.5072,
+          -1.2783
+        ],
+        "channel_stds": [
+          0.6491,
+          0.6636,
+          0.6607
+        ],
+        "label_dtype": "torch.int64",
+        "binary_label_dtype": "torch.int64",
+        "sample_ids": [
+          "gl_00002",
+          "gl_00006",
+          "gl_00014",
+          "gl_00018"
+        ]
+      },
+      "expected_normalized_bounds": [
+        -2.1279,
+        2.65
+      ]
+    },
+    "eval_transforms_deterministic": {
+      "passed": true,
+      "note": "Validation/test transforms produce byte-identical tensors across repeated calls."
+    }
+  },
+  "sample_batch_preview": "reports/sample_batch_preview.png"
+}

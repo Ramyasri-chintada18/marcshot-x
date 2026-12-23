@@ -1,0 +1,41 @@
+{
+  "total_raw_scanned": 5712,
+  "status_counts": {
+    "kept": 5460,
+    "excluded_conflicting_near_duplicate": 61,
+    "excluded_exact_duplicate": 191
+  },
+  "corrupted_excluded": 0,
+  "exif_present_count": 22,
+  "constant_pixel_count": 0,
+  "exact_duplicate_same_class_groups": 148,
+  "exact_duplicate_extras_excluded": 191,
+  "exact_duplicate_conflict_groups": 0,
+  "exact_duplicate_conflict_images_excluded": 0,
+  "phash_hamming_threshold": 4,
+  "phash_pair_distance_histogram": {
+    "0": 806,
+    "2": 1100,
+    "4": 1292,
+    "6": 1818,
+    "8": 3945
+  },
+  "near_duplicate_same_class_pairs": 3176,
+  "near_duplicate_same_class_groups_gt1": 709,
+  "near_duplicate_conflict_pairs": 22,
+  "near_duplicate_conflict_groups": 13,
+  "near_duplicate_conflict_images_excluded": 61,
+  "total_kept_images": 5460,
+  "kept_unique_near_dup_groups": 3964,
+  "kept_class_counts": {
+    "Glioma": 1284,
+    "Meningioma": 1313,
+    "No Tumor": 1418,
+    "Pituitary": 1445
+  },
+  "kept_binary_counts": {
+    "0": 1418,
+    "1": 4042
+  },
+  "largest_near_dup_group_size": 18
+}

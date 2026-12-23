@@ -1,0 +1,29 @@
+{
+  "report_version": "1.0",
+  "report_date": "2026-12-23",
+  "status": "PARTIALLY COMPLETED",
+  "dependency_readiness_status": "READY FOR MOCK DEVELOPMENT ONLY",
+  "dependency_counts": {
+    "PASS": 28,
+    "WARNING": 1,
+    "MISSING": 5,
+    "FAIL": 0
+  },
+  "groq_api_verified": true,
+  "groq_model": "openai/gpt-oss-120b",
+  "automated_tests": {
+    "suite": "generative_ai/tests/",
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "live_groq_mock_input_smoke_test": "PASS (marked mock=true; not real MRI predictions)",
+  "real_prediction_summaries_generated": false,
+  "real_prediction_judge_completed": false,
+  "human_evaluation_status": "PENDING_HUMAN_EVALUATION",
+  "blockers": [
+    "Member 2 trained weights (ml_model/weights/brain_mri_model.pth) and validation_predictions.json are not yet available.",
+    "Manual human ratings in evaluation/manual_review.csv have not yet been completed.",
+    "Add LLM_PROVIDER=groq and MOCK_MODE=false to .env before live real-prediction batch evaluation."
+  ]
+}

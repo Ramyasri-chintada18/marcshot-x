@@ -1,1 +1,101 @@
-{}
+{
+  "baseline_cnn": {
+    "model_name": "baseline_cnn",
+    "checkpoint_path": "ml_model/weights/baseline_cnn.pth",
+    "best_epoch": 9,
+    "best_val_macro_f1": 0.830212,
+    "best_val_loss": 0.432381,
+    "training_time_sec": 3469.55,
+    "device_info": {
+      "device": "cpu",
+      "cuda_available": false,
+      "amp_supported": false,
+      "torch_version": "2.16.0+cpu"
+    },
+    "hyperparameters": {
+      "batch_size": 32,
+      "epochs_requested": 10,
+      "epochs_run": 10,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.3,
+      "seed": 42,
+      "pretrained": false
+    },
+    "curves_plot": "outputs/training_graphs/baseline_cnn_training_curves.png",
+    "history": {
+      "train_loss": [
+        0.845782,
+        0.707795,
+        0.658743,
+        0.618891,
+        0.542518,
+        0.52185,
+        0.454002,
+        0.487482,
+        0.472987,
+        0.446567
+      ],
+      "val_loss": [
+        0.812304,
+        0.838461,
+        2.132176,
+        0.848844,
+        0.787831,
+        0.741301,
+        1.756006,
+        0.531524,
+        0.432381,
+        0.701837
+      ],
+      "train_acc": [
+        0.66056,
+        0.72023,
+        0.740906,
+        0.750589,
+        0.795865,
+        0.792724,
+        0.829887,
+        0.815755,
+        0.818372,
+        0.836954
+      ],
+      "val_acc": [
+        0.671951,
+        0.670732,
+        0.476829,
+        0.634146,
+        0.676829,
+        0.745122,
+        0.539024,
+        0.804878,
+        0.831707,
+        0.740244
+      ],
+      "val_macro_f1": [
+        0.678467,
+        0.671157,
+        0.340497,
+        0.63685,
+        0.684888,
+        0.739921,
+        0.456179,
+        0.808356,
+        0.830212,
+        0.731143
+      ],
+      "learning_rate": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005
+      ]
+    }
+  }
+}
