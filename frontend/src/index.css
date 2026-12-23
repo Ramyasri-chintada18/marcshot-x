@@ -1,10 +1,7 @@
-/* Global styles for NeuroAssist-AI */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  @apply bg-slate-50 text-slate-900 antialiased;
 }
