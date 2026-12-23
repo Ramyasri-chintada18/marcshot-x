@@ -1,15 +1,51 @@
 import { useEffect, useState } from "react";
 import { ZoomIn, ZoomOut, RotateCcw, SunMedium, Contrast } from "lucide-react";
+import api from "../services/api";
+
+function useAuthenticatedImageUrl(rawUrl) {
+  const [resolved, setResolved] = useState(null);
+
+  useEffect(() => {
+    if (!rawUrl) {
+      setResolved(null);
+      return;
+    }
+    const isProtectedApi =
+      rawUrl.includes("/api/v1/images/") ||
+      rawUrl.includes("/api/v1/heatmaps/") ||
+      rawUrl.includes("/api/v1/patients/uploads/");
+
+    if (!isProtectedApi) {
+      setResolved(rawUrl);
+      return;
+    }
+
+    let active = true;
+    let objUrl = null;
+    api
+      .get(rawUrl, { responseType: "blob", baseURL: "" })
+      .then((res) => {
+        objUrl = window.URL.createObjectURL(new Blob([res.data]));
+        if (active) setResolved(objUrl);
+      })
+      .catch(() => {
+        if (active) setResolved(null);
+      });
+
+    return () => {
+      active = false;
+      if (objUrl) window.URL.revokeObjectURL(objUrl);
+    };
+  }, [rawUrl]);
+
+  return resolved;
+}
 
 export default function MRIViewer({ imageUrl, title = "Original MRI" }) {
   const [zoom, setZoom] = useState(1);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [imageUrl]);
+  const safeSrc = useAuthenticatedImageUrl(imageUrl);
 
   const reset = () => {
     setZoom(1);
@@ -47,11 +83,10 @@ export default function MRIViewer({ imageUrl, title = "Original MRI" }) {
       </div>
 
       <div className="bg-slate-950 h-80 flex items-center justify-center overflow-hidden">
-        {imageUrl && !imgError ? (
+        {safeSrc ? (
           <img
-            src={imageUrl}
+            src={safeSrc}
             alt={title}
-            onError={() => setImgError(true)}
             className="max-h-full max-w-full object-contain transition-transform duration-150 select-none"
             style={{
               transform: `scale(${zoom})`,
@@ -59,9 +94,7 @@ export default function MRIViewer({ imageUrl, title = "Original MRI" }) {
             }}
           />
         ) : (
-          <p className="text-xs text-slate-400 px-6 text-center">
-            Original MRI image file is not available in the dataset directory yet.
-          </p>
+          <span className="text-xs text-slate-400">No MRI image preview available</span>
         )}
       </div>
 

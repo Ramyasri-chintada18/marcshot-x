@@ -125,3 +125,57 @@ class ExternalServiceError(AppException):
             error_code=error_code,
             details=details,
         )
+
+
+class AuthenticationError(AppException):
+    """Raised when credentials or authentication tokens are missing or invalid."""
+
+    def __init__(
+        self,
+        message: str = "Authentication required.",
+        *,
+        error_code: str = "authentication_failed",
+        details: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        super().__init__(
+            message,
+            status_code=401,
+            error_code=error_code,
+            details=details,
+        )
+
+
+class AuthorizationError(AppException):
+    """Raised when an authenticated user lacks permission for a resource or action."""
+
+    def __init__(
+        self,
+        message: str = "You do not have permission to perform this action.",
+        *,
+        error_code: str = "forbidden",
+        details: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        super().__init__(
+            message,
+            status_code=403,
+            error_code=error_code,
+            details=details,
+        )
+
+
+class ConflictError(AppException):
+    """Raised when creating or updating a resource conflicts with existing data."""
+
+    def __init__(
+        self,
+        message: str = "A resource with the same unique identifier already exists.",
+        *,
+        error_code: str = "conflict",
+        details: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        super().__init__(
+            message,
+            status_code=409,
+            error_code=error_code,
+            details=details,
+        )

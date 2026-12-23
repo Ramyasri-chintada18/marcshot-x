@@ -15,7 +15,12 @@ from backend.schemas import (
 )
 from backend.services.evaluation_service import EvaluationService
 
-router = APIRouter(tags=["Evaluation"])
+from backend.utils.permissions import require_doctor_or_admin_if_enforced
+
+router = APIRouter(
+    tags=["Evaluation"],
+    dependencies=[Depends(require_doctor_or_admin_if_enforced)],
+)
 
 
 @router.get("/evaluation/model", response_model=ModelEvaluationResponse)

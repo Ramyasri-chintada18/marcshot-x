@@ -16,6 +16,14 @@ from backend.schemas import (
 )
 from backend.services.review_service import ReviewService
 
+from backend.utils.permissions import (
+    AuthContext,
+    record_audit_log,
+    require_verified_doctor_if_enforced,
+    verify_analysis_access_for_doctor,
+)
+from backend.database import crud
+
 router = APIRouter(tags=["Human Reviews"])
 
 
@@ -26,14 +34,18 @@ router = APIRouter(tags=["Human Reviews"])
 )
 def submit_review(
     payload: ReviewCreateRequest,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     review_service: ReviewService = Depends(get_review_service),
 ) -> ReviewResponse:
     """Submit a radiologist review (accepted, rejected, or corrected).
 
-    Preserves the original AI summary when edited. Prototype functionality only
-    without production authentication/authorization.
+    Preserves the original AI summary when edited.
     """
+    if auth:
+        analysis = crud.get_analysis_result(db, payload.analysis_id)
+        if analysis:
+            verify_analysis_access_for_doctor(db, auth, analysis)
     record = review_service.submit_review(
         db,
         analysis_id=payload.analysis_id,
@@ -41,6 +53,20 @@ def submit_review(
         corrected_summary=payload.corrected_summary,
         reviewer_comments=payload.reviewer_comments,
     )
+    if auth:
+        record.reviewer_user_id = auth.user.id
+        record.hospital_id = auth.active_hospital_id
+        db.commit()
+        db.refresh(record)
+        record_audit_log(
+            db,
+            action="review_submitted",
+            resource_type="human_review",
+            resource_id=record.review_id,
+            user_id=auth.user.id,
+            hospital_id=auth.active_hospital_id,
+            details={"analysis_id": payload.analysis_id, "review_status": payload.review_status},
+        )
     return serialize_review(record)
 
 
@@ -50,6 +76,7 @@ def list_reviews(
     review_status: Optional[str] = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     review_service: ReviewService = Depends(get_review_service),
 ) -> PaginatedReviewsResponse:
@@ -73,6 +100,7 @@ def list_reviews(
 @router.get("/reviews/{review_id}", response_model=ReviewResponse)
 def get_review(
     review_id: str,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     review_service: ReviewService = Depends(get_review_service),
 ) -> ReviewResponse:

@@ -19,14 +19,21 @@ from backend import __version__
 from backend.config import Settings, get_settings
 from backend.database.connection import SessionLocal, init_db
 from backend.routes import (
+    admin_routes,
+    auth_routes,
     dashboard_routes,
+    doctor_routes,
     evaluation_routes,
     frontend_compat_routes,
+    hospital_routes,
     image_routes,
+    patient_routes,
     prediction_routes,
     review_routes,
     summary_routes,
 )
+from backend.services.hospital_service import seed_demo_hospitals
+from backend.services.user_service import ensure_initial_super_admin
 from backend.schemas import HealthResponse, ModuleStatus
 from backend.services.evaluation_service import EvaluationService
 from backend.services.gradcam_service import GradCAMService
@@ -66,6 +73,15 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         )
         settings.ensure_output_dirs()
         init_db()
+
+        # Idempotently seed fictional demo hospitals and initial Super Admin
+        try:
+            with SessionLocal() as db:
+                if settings.seed_demo_hospitals:
+                    seed_demo_hospitals(db)
+                ensure_initial_super_admin(db, settings)
+        except Exception as exc:
+            logger.warning("Auth startup seeding skipped: %s", exc)
 
         # Sync organizer dataset manifest if populated (never crashes if empty)
         try:
@@ -128,7 +144,14 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Authorization", "Accept", "X-Request-ID"],
+        allow_headers=[
+            "Content-Type",
+            "Authorization",
+            "Accept",
+            "X-Request-ID",
+            "X-CSRF-Token",
+            "X-Hospital-Id",
+        ],
     )
 
     @application.middleware("http")
@@ -233,6 +256,11 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             llm_judge=judge_status,
         )
 
+    api_router.include_router(auth_routes.router)
+    api_router.include_router(hospital_routes.router)
+    api_router.include_router(doctor_routes.router)
+    api_router.include_router(patient_routes.router)
+    api_router.include_router(admin_routes.router)
     api_router.include_router(image_routes.router)
     api_router.include_router(prediction_routes.router)
     api_router.include_router(summary_routes.router)

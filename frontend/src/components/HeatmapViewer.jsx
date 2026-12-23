@@ -1,5 +1,44 @@
 import { useEffect, useState } from "react";
 import { Layers } from "lucide-react";
+import api from "../services/api";
+
+function useAuthImage(rawUrl) {
+  const [resolved, setResolved] = useState(null);
+
+  useEffect(() => {
+    if (!rawUrl) {
+      setResolved(null);
+      return;
+    }
+    const isProtected =
+      rawUrl.includes("/api/v1/images/") ||
+      rawUrl.includes("/api/v1/heatmaps/") ||
+      rawUrl.includes("/api/v1/patients/uploads/");
+    if (!isProtected) {
+      setResolved(rawUrl);
+      return;
+    }
+
+    let active = true;
+    let objUrl = null;
+    api
+      .get(rawUrl, { responseType: "blob", baseURL: "" })
+      .then((res) => {
+        objUrl = window.URL.createObjectURL(new Blob([res.data]));
+        if (active) setResolved(objUrl);
+      })
+      .catch(() => {
+        if (active) setResolved(null);
+      });
+
+    return () => {
+      active = false;
+      if (objUrl) window.URL.revokeObjectURL(objUrl);
+    };
+  }, [rawUrl]);
+
+  return resolved;
+}
 
 export default function HeatmapViewer({
   imageUrl,
@@ -7,16 +46,8 @@ export default function HeatmapViewer({
   mode = "overlay",
 }) {
   const [opacity, setOpacity] = useState(55);
-  const [baseError, setBaseError] = useState(false);
-  const [heatmapError, setHeatmapError] = useState(false);
-
-  useEffect(() => {
-    setBaseError(false);
-  }, [imageUrl]);
-
-  useEffect(() => {
-    setHeatmapError(false);
-  }, [heatmapUrl]);
+  const safeBase = useAuthImage(mode === "overlay" ? imageUrl : null);
+  const safeHeat = useAuthImage(heatmapUrl);
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col">
@@ -30,30 +61,24 @@ export default function HeatmapViewer({
       </div>
 
       <div className="bg-slate-950 h-80 relative flex items-center justify-center overflow-hidden">
-        {mode === "overlay" && imageUrl && !baseError && (
+        {mode === "overlay" && safeBase && (
           <img
-            src={imageUrl}
+            src={safeBase}
             alt="Base MRI"
-            onError={() => setBaseError(true)}
             className="max-h-full max-w-full object-contain"
           />
         )}
-        {heatmapUrl && !heatmapError ? (
+        {safeHeat ? (
           <img
-            src={heatmapUrl}
+            src={safeHeat}
             alt="Grad-CAM Heatmap"
-            onError={() => setHeatmapError(true)}
             className={`max-h-full max-w-full object-contain ${
-              mode === "overlay" && imageUrl && !baseError
-                ? "absolute inset-0 m-auto mix-blend-screen"
-                : ""
+              mode === "overlay" && safeBase ? "absolute inset-0 m-auto mix-blend-screen" : ""
             }`}
-            style={{ opacity: mode === "overlay" ? opacity / 100 : 1 }}
+            style={{ opacity: mode === "overlay" && safeBase ? opacity / 100 : 1 }}
           />
         ) : (
-          <p className="text-xs text-slate-400 px-6 text-center">
-            Grad-CAM attention heatmap is not available for this analysis yet.
-          </p>
+          <span className="text-xs text-slate-400">No heatmap available</span>
         )}
       </div>
 

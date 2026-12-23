@@ -82,10 +82,12 @@ class DatasetStatisticsResponse(BaseModel):
 
 class PredictRequest(BaseModel):
     image_id: str = Field(..., min_length=1, max_length=128, examples=["MRI_001"])
+    patient_id: Optional[int] = Field(default=None)
 
 
 class AnalyzeRequest(BaseModel):
     image_id: str = Field(..., min_length=1, max_length=128, examples=["MRI_001"])
+    patient_id: Optional[int] = Field(default=None)
     include_heatmap: bool = Field(default=True)
     include_summary: bool = Field(default=True)
     include_evaluation: bool = Field(default=True)

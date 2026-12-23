@@ -107,7 +107,25 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = Field(default="")
     gemini_model: str = Field(default="")
+    groq_api_key: str = Field(default="")
+    groq_model: str = Field(default="openai/gpt-oss-120b")
     llm_timeout_seconds: float = Field(default=30.0, gt=0.0, le=120.0)
+
+    # Authentication & Multi-Hospital settings
+    jwt_secret_key: str = Field(default="")
+    jwt_algorithm: str = Field(default="HS256")
+    access_token_expire_minutes: int = Field(default=15, ge=1, le=1440)
+    refresh_token_expire_days: int = Field(default=7, ge=1, le=90)
+    password_reset_expire_minutes: int = Field(default=30, ge=5, le=240)
+    refresh_cookie_name: str = Field(default="neuroassist_refresh_token")
+    csrf_cookie_name: str = Field(default="neuroassist_csrf_token")
+    cookie_secure: bool = Field(default=False)
+    cookie_samesite: str = Field(default="lax")
+    admin_email: str = Field(default="")
+    admin_password: str = Field(default="")
+    admin_full_name: str = Field(default="Platform Super Admin")
+    seed_demo_hospitals: bool = Field(default=True)
+    enforce_auth_on_mri_routes: bool = Field(default=True)
 
     mock_mode: bool = Field(default=True)
     log_level: str = Field(default="INFO")
@@ -219,11 +237,26 @@ class Settings(BaseSettings):
             return dict(default)
 
     def get_class_mapping(self) -> Dict[str, str]:
-        """Return index-string -> class-label mapping from shared config."""
+        """Return index-string -> class-label mapping from shared config.
+
+        Supports both the legacy flat mapping (``{"0": "glioma", ...}``) and
+        the nested schema containing ``idx_to_api_key`` / ``idx_to_class``.
+        """
         loaded = self.load_json_config(
             self.class_mapping_file, DEFAULT_CLASS_MAPPING
         )
-        return {str(k): str(v) for k, v in loaded.items()}
+        if "idx_to_api_key" in loaded and isinstance(loaded["idx_to_api_key"], dict):
+            nested = loaded["idx_to_api_key"]
+            return {str(k): str(v) for k, v in nested.items()}
+        if "idx_to_class" in loaded and isinstance(loaded["idx_to_class"], dict):
+            nested = loaded["idx_to_class"]
+            return {
+                str(k): str(v).lower().replace(" ", "")
+                for k, v in nested.items()
+            }
+        # Only keep numeric index keys if present; fall back to defaults otherwise
+        numeric = {str(k): str(v) for k, v in loaded.items() if str(k).isdigit()}
+        return numeric if numeric else dict(DEFAULT_CLASS_MAPPING)
 
     def get_preprocessing_config(self) -> Dict[str, Any]:
         """Return preprocessing parameters from shared config."""

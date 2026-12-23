@@ -35,7 +35,7 @@ from backend.config import (
 )
 from backend.database import crud
 from backend.database.connection import get_db
-from backend.database.models import AnalysisResult
+from backend.database.models import AnalysisResult, Patient, User
 from backend.routes import (
     get_app_settings,
     get_evaluation_service,
@@ -44,6 +44,13 @@ from backend.routes import (
 from backend.services.evaluation_service import EvaluationService
 from backend.services.review_service import ReviewService
 from backend.utils.exceptions import ResourceNotFoundError
+from backend.utils.permissions import (
+    AuthContext,
+    record_audit_log,
+    require_doctor_or_admin_if_enforced,
+    require_verified_doctor_if_enforced,
+    verify_analysis_access_for_doctor,
+)
 from backend.utils.validators import validate_identifier
 
 router = APIRouter(tags=["Frontend Compatibility (/api)"])
@@ -149,6 +156,7 @@ def _serialize_frontend_scan(
     record: AnalysisResult,
     request: Request,
     settings: Settings,
+    db: Optional[Session] = None,
 ) -> FrontendScanResponse:
     origin = _base_origin(request)
     latest_summary = record.summaries[0] if record.summaries else None
@@ -197,10 +205,21 @@ def _serialize_frontend_scan(
     updated_dt = latest_review.reviewed_at if latest_review else record.created_at
     status_label = _STATUS_TO_FRONTEND.get(record.review_status, record.review_status)
 
+    patient_code = "N/A"
+    patient_name = "Unidentified (research dataset)"
+    if record.patient_id is not None and db is not None:
+        pat = db.get(Patient, record.patient_id)
+        if pat:
+            patient_code = pat.patient_id
+            pat_user = db.get(User, pat.user_id)
+            patient_name = pat_user.full_name if pat_user else pat.patient_id
+
     return FrontendScanResponse(
         id=record.analysis_id,
         imageId=record.image_id,
         analysisId=record.analysis_id,
+        patientId=patient_code,
+        patientName=patient_name,
         date=record.created_at.date().isoformat(),
         predictedClass=display_class,
         confidence=confidence,
@@ -254,14 +273,17 @@ def list_scans_compat(
     include_mock: Optional[bool] = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=50, ge=1, le=100),
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> List[FrontendScanResponse]:
-    """List analyzed MRI scans in the shape expected by ``frontend/src/services/api.js``."""
+    """List analyzed MRI scans scoped to the doctor's active hospital."""
     allow_mock = settings.mock_mode if include_mock is None else include_mock
     offset = (page - 1) * page_size
+    scoped_hid = auth.active_hospital_id if auth else None
     items, _ = crud.list_analysis_results(
         db,
+        hospital_id=scoped_hid,
         include_mock=allow_mock,
         offset=offset,
         limit=page_size,
@@ -269,7 +291,7 @@ def list_scans_compat(
     results: List[FrontendScanResponse] = []
     for item in items:
         full = crud.get_analysis_result(db, item.analysis_id) or item
-        results.append(_serialize_frontend_scan(full, request, settings))
+        results.append(_serialize_frontend_scan(full, request, settings, db=db))
     return results
 
 
@@ -278,13 +300,16 @@ def get_scan_compat(
     scan_id: str,
     request: Request,
     include_mock: Optional[bool] = Query(default=None),
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> FrontendScanResponse:
     """Retrieve a single analyzed scan in the frontend-compatible shape."""
     allow_mock = settings.mock_mode if include_mock is None else include_mock
     record = _find_analysis_by_scan_id(db, scan_id, allow_mock)
-    return _serialize_frontend_scan(record, request, settings)
+    if auth:
+        verify_analysis_access_for_doctor(db, auth, record)
+    return _serialize_frontend_scan(record, request, settings, db=db)
 
 
 @router.patch("/scans/{scan_id}/review", response_model=FrontendScanResponse)
@@ -292,6 +317,7 @@ def update_scan_review_compat(
     scan_id: str,
     payload: FrontendReviewPayload,
     request: Request,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     review_service: ReviewService = Depends(get_review_service),
@@ -301,6 +327,8 @@ def update_scan_review_compat(
     Always preserves the original AI-generated summary in ``human_reviews``.
     """
     record = _find_analysis_by_scan_id(db, scan_id, include_mock=settings.mock_mode)
+    if auth:
+        verify_analysis_access_for_doctor(db, auth, record)
     latest_summary = record.summaries[0] if record.summaries else None
     orig_text = latest_summary.generated_summary if latest_summary else None
 
@@ -356,13 +384,24 @@ def update_scan_review_compat(
 
     db.expire_all()
     refreshed = crud.get_analysis_result(db, record.analysis_id) or record
-    return _serialize_frontend_scan(refreshed, request, settings)
+    if auth:
+        record_audit_log(
+            db,
+            action="compat_review_submitted",
+            resource_type="analysis_result",
+            resource_id=record.analysis_id,
+            user_id=auth.user.id,
+            hospital_id=auth.active_hospital_id,
+            details={"review_status": refreshed.review_status},
+        )
+    return _serialize_frontend_scan(refreshed, request, settings, db=db)
 
 
 @router.get("/evaluation", response_model=FrontendEvaluationResponse)
 def get_evaluation_compat(
     request: Request,
     include_mock: bool = Query(default=False),
+    _auth: Optional[AuthContext] = Depends(require_doctor_or_admin_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     evaluation_service: EvaluationService = Depends(get_evaluation_service),

@@ -125,11 +125,17 @@ def create_analysis_result(
     inference_time: float,
     is_mock: bool = False,
     review_status: str = "pending",
+    hospital_id: Optional[int] = None,
+    patient_id: Optional[int] = None,
+    doctor_id: Optional[int] = None,
 ) -> AnalysisResult:
     """Persist a new analysis result record."""
     record = AnalysisResult(
         analysis_id=analysis_id,
         image_id=image_id,
+        hospital_id=hospital_id,
+        patient_id=patient_id,
+        doctor_id=doctor_id,
         predicted_class=predicted_class,
         prediction_score=prediction_score,
         tumor_score=tumor_score,
@@ -181,6 +187,8 @@ def list_analysis_results(
     db: Session,
     *,
     image_id: Optional[str] = None,
+    hospital_id: Optional[int] = None,
+    patient_id: Optional[int] = None,
     flagged: Optional[bool] = None,
     review_status: Optional[str] = None,
     include_mock: bool = True,
@@ -194,6 +202,12 @@ def list_analysis_results(
     if image_id:
         stmt = stmt.where(AnalysisResult.image_id == image_id)
         count_stmt = count_stmt.where(AnalysisResult.image_id == image_id)
+    if hospital_id is not None:
+        stmt = stmt.where(AnalysisResult.hospital_id == hospital_id)
+        count_stmt = count_stmt.where(AnalysisResult.hospital_id == hospital_id)
+    if patient_id is not None:
+        stmt = stmt.where(AnalysisResult.patient_id == patient_id)
+        count_stmt = count_stmt.where(AnalysisResult.patient_id == patient_id)
     if flagged is not None:
         stmt = stmt.where(AnalysisResult.flagged == flagged)
         count_stmt = count_stmt.where(AnalysisResult.flagged == flagged)
@@ -372,11 +386,15 @@ def create_human_review(
     corrected_summary: Optional[str],
     reviewer_comments: Optional[str],
     review_status: str,
+    reviewer_user_id: Optional[int] = None,
+    hospital_id: Optional[int] = None,
 ) -> HumanReview:
     """Persist a human review action and update the analysis review_status."""
     review = HumanReview(
         review_id=review_id,
         analysis_id=analysis_id,
+        reviewer_user_id=reviewer_user_id,
+        hospital_id=hospital_id,
         original_summary=original_summary,
         corrected_summary=corrected_summary,
         reviewer_comments=reviewer_comments,

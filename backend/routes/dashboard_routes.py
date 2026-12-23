@@ -18,6 +18,9 @@ from backend.schemas import AverageSummaryScores, DashboardStatisticsResponse
 from backend.services.evaluation_service import EvaluationService
 from backend.services.image_service import ImageService
 
+from typing import Optional
+from backend.utils.permissions import AuthContext, require_doctor_or_admin_if_enforced
+
 router = APIRouter(tags=["Dashboard"])
 
 
@@ -27,6 +30,7 @@ def get_dashboard_statistics(
         default=False,
         description="Defaults to false so mock development records do not pollute real metrics.",
     ),
+    auth: Optional[AuthContext] = Depends(require_doctor_or_admin_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     image_service: ImageService = Depends(get_image_service),
@@ -46,6 +50,13 @@ def get_dashboard_statistics(
             "evaluated_images": model_eval["evaluated_images"],
         }
 
+    # Super Admin receives aggregate metrics only (no private patient MRI analyses)
+    recent_analyses = (
+        []
+        if (auth and auth.role == "super_admin")
+        else [serialize_analysis(rec, settings) for rec in agg["recent_analyses"]]
+    )
+
     return DashboardStatisticsResponse(
         total_dataset_images=int(dataset_stats["total_images"]),
         total_analyzed_images=agg["total_analyzed_images"],
@@ -58,9 +69,7 @@ def get_dashboard_statistics(
         prediction_distribution=agg["prediction_distribution"],
         model_evaluation_metrics=eval_metrics_payload,
         average_summary_scores=AverageSummaryScores(**summary_avgs),
-        recent_analyses=[
-            serialize_analysis(rec, settings) for rec in agg["recent_analyses"]
-        ],
+        recent_analyses=recent_analyses,
         includes_mock_records=include_mock,
         mock_mode=settings.mock_mode,
     )

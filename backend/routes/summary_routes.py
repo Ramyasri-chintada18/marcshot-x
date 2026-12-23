@@ -16,9 +16,13 @@ from backend.schemas import (
 )
 from backend.services.summary_service import SummaryService
 from backend.utils.exceptions import ResourceNotFoundError
+from backend.utils.permissions import require_verified_doctor_if_enforced
 from backend.utils.validators import validate_identifier
 
-router = APIRouter(tags=["Summaries & LLM Judge"])
+router = APIRouter(
+    tags=["Summaries & LLM Judge"],
+    dependencies=[Depends(require_verified_doctor_if_enforced)],
+)
 
 
 @router.post(

@@ -39,6 +39,12 @@ from backend.services.image_service import ImageService
 from backend.services.model_service import ModelService
 from backend.services.summary_service import SummaryService
 from backend.utils.exceptions import AppException, ResourceNotFoundError
+from backend.utils.permissions import (
+    AuthContext,
+    record_audit_log,
+    require_verified_doctor_if_enforced,
+    verify_analysis_access_for_doctor,
+)
 from backend.utils.response_handler import write_json_artifact
 from backend.utils.validators import validate_identifier, validate_review_status
 
@@ -83,6 +89,7 @@ def _resolve_image_for_inference(
 @router.post("/predict", response_model=PredictionResponse, status_code=status.HTTP_200_OK)
 def predict_mri(
     payload: PredictRequest,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     image_service: ImageService = Depends(get_image_service),
@@ -95,10 +102,15 @@ def predict_mri(
     output = model_service.predict_image(safe_id, image_path)
 
     analysis_id = f"ANL_{uuid.uuid4().hex[:12].upper()}"
+    hospital_id = auth.active_hospital_id if auth else None
+    doctor_id = auth.doctor.id if (auth and auth.doctor) else None
     record = crud.create_analysis_result(
         db,
         analysis_id=analysis_id,
         image_id=safe_id,
+        hospital_id=hospital_id,
+        patient_id=payload.patient_id,
+        doctor_id=doctor_id,
         predicted_class=output.predicted_class,
         prediction_score=output.prediction_score,
         tumor_score=output.tumor_score,
@@ -110,6 +122,16 @@ def predict_mri(
         is_mock=output.is_mock,
         review_status="pending",
     )
+    if auth:
+        record_audit_log(
+            db,
+            action="mri_prediction_created",
+            resource_type="analysis_result",
+            resource_id=analysis_id,
+            user_id=auth.user.id,
+            hospital_id=hospital_id,
+            details={"image_id": safe_id, "mock": output.is_mock},
+        )
     response_payload = serialize_analysis(
         record, settings, flagging_threshold=output.flagging_threshold
     )
@@ -124,6 +146,7 @@ def predict_mri(
 @router.post("/analyze", response_model=AnalysisDetailResponse, status_code=status.HTTP_201_CREATED)
 def analyze_mri(
     payload: AnalyzeRequest,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     image_service: ImageService = Depends(get_image_service),
@@ -162,10 +185,15 @@ def analyze_mri(
             logger.warning("Grad-CAM stage error for %s: %s", analysis_id, exc)
             stage_failures.append(StageFailure(stage="gradcam", message=str(exc)))
 
+    hospital_id = auth.active_hospital_id if auth else None
+    doctor_id = auth.doctor.id if (auth and auth.doctor) else None
     record = crud.create_analysis_result(
         db,
         analysis_id=analysis_id,
         image_id=safe_id,
+        hospital_id=hospital_id,
+        patient_id=payload.patient_id,
+        doctor_id=doctor_id,
         predicted_class=output.predicted_class,
         prediction_score=output.prediction_score,
         tumor_score=output.tumor_score,
@@ -177,6 +205,16 @@ def analyze_mri(
         is_mock=output.is_mock,
         review_status="pending",
     )
+    if auth:
+        record_audit_log(
+            db,
+            action="mri_analysis_created",
+            resource_type="analysis_result",
+            resource_id=analysis_id,
+            user_id=auth.user.id,
+            hospital_id=hospital_id,
+            details={"image_id": safe_id, "patient_id": payload.patient_id, "mock": output.is_mock},
+        )
 
     summary_resp = None
     eval_resp = None
@@ -238,17 +276,20 @@ def list_analyses(
     ),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> PaginatedAnalysesResponse:
-    """List persisted analysis results with optional filters and pagination."""
+    """List persisted analysis results scoped to the authenticated doctor's active hospital."""
     safe_image = validate_identifier(image_id, "image_id") if image_id else None
     norm_status = validate_review_status(review_status) if review_status else None
     offset = (page - 1) * page_size
+    scoped_hospital_id = auth.active_hospital_id if auth else None
 
     items, total = crud.list_analysis_results(
         db,
         image_id=safe_image,
+        hospital_id=scoped_hospital_id,
         flagged=flagged,
         review_status=norm_status,
         include_mock=include_mock,
@@ -267,6 +308,7 @@ def list_analyses(
 @router.get("/analyses/{analysis_id}", response_model=AnalysisDetailResponse)
 def get_analysis_detail(
     analysis_id: str,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> AnalysisDetailResponse:
@@ -275,6 +317,16 @@ def get_analysis_detail(
     record = crud.get_analysis_result(db, safe_id)
     if not record:
         raise ResourceNotFoundError(f"Analysis '{safe_id}' was not found.")
+    if auth:
+        verify_analysis_access_for_doctor(db, auth, record)
+        record_audit_log(
+            db,
+            action="analysis_viewed",
+            resource_type="analysis_result",
+            resource_id=safe_id,
+            user_id=auth.user.id,
+            hospital_id=auth.active_hospital_id,
+        )
 
     latest_summary = record.summaries[0] if record.summaries else None
     latest_eval = (
@@ -295,6 +347,7 @@ def get_analysis_detail(
 @router.get("/heatmaps/{analysis_id}")
 def get_heatmap(
     analysis_id: str,
+    auth: Optional[AuthContext] = Depends(require_verified_doctor_if_enforced),
     db: Session = Depends(get_db),
     gradcam_service: GradCAMService = Depends(get_gradcam_service),
 ) -> FileResponse:
@@ -303,6 +356,8 @@ def get_heatmap(
     record = crud.get_analysis_result(db, safe_id)
     if not record:
         raise ResourceNotFoundError(f"Analysis '{safe_id}' was not found.")
+    if auth:
+        verify_analysis_access_for_doctor(db, auth, record)
 
     heatmap_file = gradcam_service.get_heatmap_file_path(
         safe_id, record.heatmap_path

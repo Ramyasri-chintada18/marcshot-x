@@ -1,11 +1,11 @@
-"""SQLAlchemy database connection and session lifecycle management."""
+"""SQLAlchemy database connection, session lifecycle, and safe SQLite migrations."""
 
 from __future__ import annotations
 
 import logging
-from typing import Generator
+from typing import Dict, Generator, List, Tuple
 
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import Engine, create_engine, event, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -51,13 +51,79 @@ SessionLocal = sessionmaker(
 )
 
 
+def _apply_sqlite_migrations(target_engine: Engine) -> None:
+    """Safely add newly introduced nullable columns to existing SQLite tables.
+
+    Never drops tables or deletes existing rows.
+    """
+    if not str(target_engine.url).startswith("sqlite"):
+        return
+
+    additive_columns: Dict[str, List[Tuple[str, str]]] = {
+        "analysis_results": [
+            ("hospital_id", "INTEGER REFERENCES hospitals(id) ON DELETE SET NULL"),
+            ("patient_id", "INTEGER REFERENCES patients(id) ON DELETE SET NULL"),
+            ("doctor_id", "INTEGER REFERENCES doctors(id) ON DELETE SET NULL"),
+        ],
+        "human_reviews": [
+            ("reviewer_user_id", "INTEGER REFERENCES users(id) ON DELETE SET NULL"),
+            ("hospital_id", "INTEGER REFERENCES hospitals(id) ON DELETE SET NULL"),
+        ],
+        "doctors": [
+            ("hospital_name", "VARCHAR(200)"),
+            ("hospital_address", "TEXT"),
+        ],
+        "patients": [
+            ("hospital_name", "VARCHAR(200)"),
+            ("hospital_address", "TEXT"),
+        ],
+        "patient_uploads": [
+            ("analysis_status", "VARCHAR(32) NOT NULL DEFAULT 'not_analyzed'"),
+            ("predicted_class", "VARCHAR(64)"),
+            ("confidence_score", "FLOAT"),
+            ("tumor_score", "FLOAT"),
+            ("flagged", "BOOLEAN"),
+            ("class_scores", "JSON"),
+            ("ai_summary", "TEXT"),
+            ("is_mock", "BOOLEAN NOT NULL DEFAULT 0"),
+            ("heatmap_path", "VARCHAR(512)"),
+            ("analysis_id", "VARCHAR(64) REFERENCES analysis_results(analysis_id) ON DELETE SET NULL"),
+            ("sent_to_hospital_id", "INTEGER REFERENCES hospitals(id) ON DELETE SET NULL"),
+            ("analyzed_at", "DATETIME"),
+        ],
+    }
+
+    with target_engine.begin() as conn:
+        for table_name, columns in additive_columns.items():
+            table_exists = conn.execute(
+                text("SELECT name FROM sqlite_master WHERE type='table' AND name=:name"),
+                {"name": table_name},
+            ).fetchone()
+            if not table_exists:
+                continue
+            existing_cols = {
+                row[1]
+                for row in conn.execute(text(f"PRAGMA table_info({table_name})")).fetchall()
+            }
+            for col_name, col_def in columns:
+                if col_name not in existing_cols:
+                    logger.info(
+                        "Migrating SQLite table %s: adding column %s",
+                        table_name,
+                        col_name,
+                    )
+                    conn.execute(
+                        text(f"ALTER TABLE {table_name} ADD COLUMN {col_name} {col_def}")
+                    )
+
+
 def init_db(target_engine: Engine | None = None) -> None:
-    """Create database tables if they do not already exist."""
-    # Ensure ORM models are imported and registered on Base.metadata
+    """Create missing database tables and apply safe additive migrations."""
     from backend.database import models  # noqa: F401
 
     active_engine = target_engine or engine
     Base.metadata.create_all(bind=active_engine)
+    _apply_sqlite_migrations(active_engine)
     logger.info("Database schema initialized successfully.")
 
 

@@ -82,7 +82,14 @@ def test_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         finally:
             db.close()
 
-    def _make_client(*, mock_mode: bool = True) -> TestClient:
+    def _make_client(
+        *,
+        mock_mode: bool = True,
+        enforce_auth_on_mri_routes: bool = False,
+        admin_email: str = "admin@neuroassist.test",
+        admin_password: str = "AdminPass@123!",
+        jwt_secret_key: str = "test-secret-key-for-pytest-jwt-signing-only-123456",
+    ) -> TestClient:
         cfg = Settings(
             app_env="testing",
             database_url=test_db_url,
@@ -94,6 +101,11 @@ def test_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             summaries_output_dir=str(summaries_dir),
             evaluation_results_dir=str(eval_dir),
             mock_mode=mock_mode,
+            enforce_auth_on_mri_routes=enforce_auth_on_mri_routes,
+            admin_email=admin_email,
+            admin_password=admin_password,
+            jwt_secret_key=jwt_secret_key,
+            seed_demo_hospitals=True,
             gemini_api_key="",
             gemini_model="",
         )
