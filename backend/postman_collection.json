@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "NeuroAssist AI API (v1)",
+    "description": "Manual API testing collection for NeuroAssist AI – Brain MRI Review Assistant backend (Member 4). Research prototype only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "imageId", "value": "MRI_001" },
+    { "key": "analysisId", "value": "" },
+    { "key": "summaryId", "value": "" },
+    { "key": "reviewId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/health" }
+        }
+      ]
+    },
+    {
+      "name": "Images & Dataset",
+      "item": [
+        {
+          "name": "GET List Images",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/images?dataset_split=test&page=1&page_size=20"
+          }
+        },
+        {
+          "name": "GET Image Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/images/{{imageId}}"
+          }
+        },
+        {
+          "name": "GET Image File",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/images/{{imageId}}/file"
+          }
+        },
+        {
+          "name": "GET Dataset Statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/dataset/statistics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Predictions & Analyses",
+      "item": [
+        {
+          "name": "POST Predict",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"image_id\": \"{{imageId}}\"\n}" },
+            "url": "{{baseUrl}}/api/v1/predict"
+          }
+        },
+        {
+          "name": "POST Analyze (Full Pipeline)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image_id\": \"{{imageId}}\",\n  \"include_heatmap\": true,\n  \"include_summary\": true,\n  \"include_evaluation\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/analyze"
+          }
+        },
+        {
+          "name": "GET List Analyses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/analyses?include_mock=true&page=1&page_size=20"
+          }
+        },
+        {
+          "name": "GET Analysis Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/analyses/{{analysisId}}"
+          }
+        },
+        {
+          "name": "GET Grad-CAM Heatmap",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/heatmaps/{{analysisId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summaries & LLM Judge",
+      "item": [
+        {
+          "name": "POST Generate Summary",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"analysis_id\": \"{{analysisId}}\"\n}" },
+            "url": "{{baseUrl}}/api/v1/summaries/generate"
+          }
+        },
+        {
+          "name": "GET Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/summaries/{{summaryId}}"
+          }
+        },
+        {
+          "name": "POST Evaluate Summary",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"summary_id\": \"{{summaryId}}\"\n}" },
+            "url": "{{baseUrl}}/api/v1/summaries/evaluate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evaluation",
+      "item": [
+        {
+          "name": "GET Model Evaluation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/evaluation/model"
+          }
+        },
+        {
+          "name": "GET Confusion Matrix PNG",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/evaluation/confusion-matrix"
+          }
+        },
+        {
+          "name": "GET Summary Evaluations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/evaluation/summaries?include_mock=false"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Reviews",
+      "item": [
+        {
+          "name": "POST Submit Review",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analysis_id\": \"{{analysisId}}\",\n  \"review_status\": \"corrected\",\n  \"corrected_summary\": \"Preliminary observation edited by reviewer pending verification.\",\n  \"reviewer_comments\": \"Clarified wording.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/reviews"
+          }
+        },
+        {
+          "name": "GET List Reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/reviews?page=1&page_size=20"
+          }
+        },
+        {
+          "name": "GET Review Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/reviews/{{reviewId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/dashboard/statistics?include_mock=false"
+          }
+        }
+      ]
+    }
+  ]
+}
