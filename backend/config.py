@@ -109,6 +109,9 @@ class Settings(BaseSettings):
     gemini_model: str = Field(default="")
     groq_api_key: str = Field(default="")
     groq_model: str = Field(default="openai/gpt-oss-120b")
+    llm_provider: str = Field(default="")
+    llm_api_key: str = Field(default="")
+    llm_model: str = Field(default="")
     llm_timeout_seconds: float = Field(default=30.0, gt=0.0, le=120.0)
 
     # Authentication & Multi-Hospital settings
@@ -259,10 +262,22 @@ class Settings(BaseSettings):
         return numeric if numeric else dict(DEFAULT_CLASS_MAPPING)
 
     def get_preprocessing_config(self) -> Dict[str, Any]:
-        """Return preprocessing parameters from shared config."""
+        """Return preprocessing parameters from shared config.
+
+        Supports both flat keys (``normalize_mean``/``normalize_std``/``channels``)
+        and Member 1's nested schema (``normalization.mean``/``std``, ``input_channels``).
+        """
         merged = dict(DEFAULT_PREPROCESSING_CONFIG)
         loaded = self.load_json_config(self.preprocessing_config_file, {})
         merged.update(loaded)
+        if "input_channels" in loaded and "channels" not in loaded:
+            merged["channels"] = loaded["input_channels"]
+        norm = loaded.get("normalization")
+        if isinstance(norm, dict):
+            if "mean" in norm and "normalize_mean" not in loaded:
+                merged["normalize_mean"] = norm["mean"]
+            if "std" in norm and "normalize_std" not in loaded:
+                merged["normalize_std"] = norm["std"]
         return merged
 
     def get_model_config(self) -> Dict[str, Any]:
@@ -313,3 +328,23 @@ def has_gemini_credentials(settings: Settings | None = None) -> bool:
     cfg = settings or get_settings()
     api_key = cfg.gemini_api_key or os.getenv("GEMINI_API_KEY", "")
     return bool(api_key.strip())
+
+
+def has_groq_credentials(settings: Settings | None = None) -> bool:
+    cfg = settings or get_settings()
+    provider = (cfg.llm_provider or os.getenv("LLM_PROVIDER", "")).strip().lower()
+    api_key = (
+        cfg.groq_api_key
+        or cfg.llm_api_key
+        or os.getenv("GROQ_API_KEY", "")
+        or os.getenv("LLM_API_KEY", "")
+    )
+    return bool(api_key.strip()) and (
+        provider == "groq"
+        or bool(cfg.groq_api_key.strip())
+        or api_key.strip().startswith("gsk_")
+    )
+
+
+def has_llm_credentials(settings: Settings | None = None) -> bool:
+    return has_gemini_credentials(settings) or has_groq_credentials(settings)

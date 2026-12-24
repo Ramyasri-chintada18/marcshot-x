@@ -1,1 +1,69 @@
-{}
+{
+  "evaluated_images": 819,
+  "accuracy": 0.7411,
+  "macro_precision": 0.7621,
+  "macro_recall": 0.738,
+  "macro_f1": 0.7416,
+  "roc_auc_macro_ovr": null,
+  "per_class": {
+    "glioma": {
+      "precision": 0.7892,
+      "recall": 0.6823,
+      "f1_score": 0.7318,
+      "support": 192
+    },
+    "meningioma": {
+      "precision": 0.6109,
+      "recall": 0.6853,
+      "f1_score": 0.6459,
+      "support": 197
+    },
+    "notumor": {
+      "precision": 0.956,
+      "recall": 0.7136,
+      "f1_score": 0.8172,
+      "support": 213
+    },
+    "pituitary": {
+      "precision": 0.6923,
+      "recall": 0.871,
+      "f1_score": 0.7714,
+      "support": 217
+    }
+  },
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "confusion_matrix": [
+    [
+      131,
+      37,
+      0,
+      24
+    ],
+    [
+      17,
+      135,
+      7,
+      38
+    ],
+    [
+      9,
+      30,
+      152,
+      22
+    ],
+    [
+      9,
+      19,
+      0,
+      189
+    ]
+  ],
+  "patient_level_split_warning": "Individual MRI images lack patient-level identifiers; potential patient-overlap leakage cannot be ruled out.",
+  "skipped_images": 0,
+  "model_version": "1.0"
+}

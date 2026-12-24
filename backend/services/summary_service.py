@@ -27,6 +27,7 @@ from backend.config import (
     Settings,
     get_settings,
     has_gemini_credentials,
+    has_groq_credentials,
 )
 from backend.database import crud
 from backend.database.models import AISummary, AnalysisResult, SummaryEvaluation
@@ -100,6 +101,13 @@ class SummaryService:
     def get_summary_status(self) -> Dict[str, Any]:
         if self._summary_fn is not None:
             return {"available": True, "detail": "Member 3 summary_generator integrated."}
+        if has_groq_credentials(self.settings) and (
+            self.settings.llm_model or self.settings.groq_model
+        ):
+            return {
+                "available": True,
+                "detail": f"Groq SDK ready (model={self.settings.llm_model or self.settings.groq_model}).",
+            }
         if has_gemini_credentials(self.settings) and self.settings.gemini_model:
             return {
                 "available": True,
@@ -112,12 +120,19 @@ class SummaryService:
             }
         return {
             "available": False,
-            "detail": "generative_ai/summary_generator.py or GEMINI_API_KEY not configured.",
+            "detail": "generative_ai/summary_generator.py or LLM API key not configured.",
         }
 
     def get_judge_status(self) -> Dict[str, Any]:
         if self._judge_fn is not None:
             return {"available": True, "detail": "Member 3 llm_judge integrated."}
+        if has_groq_credentials(self.settings) and (
+            self.settings.llm_model or self.settings.groq_model
+        ):
+            return {
+                "available": True,
+                "detail": f"Groq SDK judge ready (model={self.settings.llm_model or self.settings.groq_model}).",
+            }
         if has_gemini_credentials(self.settings) and self.settings.gemini_model:
             return {
                 "available": True,
@@ -130,7 +145,7 @@ class SummaryService:
             }
         return {
             "available": False,
-            "detail": "generative_ai/llm_judge.py or GEMINI_API_KEY not configured.",
+            "detail": "generative_ai/llm_judge.py or LLM API key not configured.",
         }
 
     @staticmethod

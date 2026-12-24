@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import io
 import json
 import mimetypes
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
+
+import numpy as np
+from PIL import Image
 
 from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile, status
 from fastapi.responses import FileResponse, Response
@@ -452,6 +456,62 @@ _CLASS_EXPLANATIONS = {
 }
 
 
+def _validate_mri_image_content(raw_bytes: bytes) -> None:
+    """Reject corrupted, tiny, colorful, or QR/document images uploaded as MRI scans.
+
+    This lightweight sanity check blocks obvious non-MRI uploads (screenshots,
+    photos, QR codes, icons) before running inference. It is NOT a clinical
+    modality classifier.
+    """
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            width, height = img.size
+            if width < 64 or height < 64:
+                raise InvalidInputError(
+                    "Uploaded image is too small to be a brain MRI scan (minimum 64x64 pixels)."
+                )
+            rgb = np.asarray(
+                img.convert("RGB").resize((128, 128), Image.Resampling.NEAREST),
+                dtype=np.float32,
+            )
+    except InvalidInputError:
+        raise
+    except Exception as exc:
+        raise InvalidInputError(
+            "Uploaded file is not a valid or readable image."
+        ) from exc
+
+    # 1. Colorfulness check: brain MRIs are grayscale / near-grayscale
+    lum = rgb.mean(axis=2)
+    channel_spread = rgb.max(axis=2) - rgb.min(axis=2)
+    colorful_fraction = float((channel_spread > 25.0).mean())
+    fg_mask = lum > 15.0
+    fg_colorful_fraction = (
+        float((channel_spread[fg_mask] > 25.0).mean()) if fg_mask.any() else 0.0
+    )
+    if colorful_fraction > 0.05 or fg_colorful_fraction > 0.015:
+        raise InvalidInputError(
+            "This image contains color or pre-drawn heatmap overlays rather than a raw "
+            "grayscale brain MRI scan. Please upload a raw single-slice grayscale brain MRI."
+        )
+
+    # 2. Bright white background / binary QR-code or document check
+    mean_lum = float(lum.mean())
+    white_fraction = float((lum >= 245.0).mean())
+    midtone_fraction = float(((lum > 20.0) & (lum < 235.0)).mean())
+
+    if white_fraction > 0.45 and mean_lum > 170.0:
+        raise InvalidInputError(
+            "This image looks like a bright document, screenshot, or QR code rather than "
+            "a brain MRI scan. Please upload a valid brain MRI image."
+        )
+    if midtone_fraction < 0.10:
+        raise InvalidInputError(
+            "This image lacks continuous grayscale brain-tissue intensity tones (looks "
+            "binary/synthetic such as a QR code or logo). Please upload a valid brain MRI image."
+        )
+
+
 def _build_patient_ai_text(output, summary_service: Optional[SummaryService] = None) -> str:
     """Create a cautious, plain-English text explanation of the AI screening output."""
     pred_key = str(output.predicted_class).lower()
@@ -783,6 +843,9 @@ async def upload_patient_file(
         raise InvalidInputError("Uploaded file is empty.")
     if len(raw_bytes) > _MAX_UPLOAD_BYTES:
         raise InvalidInputError("File exceeds maximum allowed size of 20 MB.")
+
+    if norm_type == "mri_scan" and ext in _IMAGE_UPLOAD_EXTS:
+        _validate_mri_image_content(raw_bytes)
 
     patient_dir = (_PATIENT_UPLOADS_ROOT / auth.patient.patient_id).resolve()
     if _PATIENT_UPLOADS_ROOT not in patient_dir.parents:

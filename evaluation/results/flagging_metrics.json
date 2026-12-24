@@ -1,1 +1,23 @@
-{}
+{
+  "evaluated_images": 819,
+  "threshold": 0.5,
+  "precision": 0.8994,
+  "recall_sensitivity": 0.9884,
+  "specificity": 0.6854,
+  "true_positives": 599,
+  "true_negatives": 146,
+  "false_positives": 67,
+  "false_negatives": 7,
+  "roc_auc": 0.9543,
+  "confusion_matrix": [
+    [
+      146,
+      67
+    ],
+    [
+      7,
+      599
+    ]
+  ],
+  "model_version": "1.0"
+}
