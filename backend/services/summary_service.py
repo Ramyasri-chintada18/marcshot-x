@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib
 import json
 import logging
+import os
 import re
 import uuid
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
@@ -97,9 +98,42 @@ class SummaryService:
                 return fn
         return None
 
+    def _has_groq_credentials(self) -> bool:
+        from backend.config import has_groq_credentials as _has_key
+
+        return _has_key(self.settings)
+
+    def _has_groq_sdk(self) -> bool:
+        try:
+            import groq  # noqa: F401
+
+            return True
+        except ImportError:
+            return False
+
+    def _effective_groq_model(self) -> str:
+        from backend.config import get_effective_generator_model
+
+        return get_effective_generator_model(self.settings)
+
+    def _effective_judge_model(self) -> str:
+        from backend.config import get_effective_judge_model
+
+        return get_effective_judge_model(self.settings)
+
     def get_summary_status(self) -> Dict[str, Any]:
-        if self._summary_fn is not None:
-            return {"available": True, "detail": "Member 3 summary_generator integrated."}
+        if self._has_groq_credentials() and self._has_groq_sdk():
+            gen_model = self._effective_groq_model()
+            jdg_model = self._effective_judge_model()
+            if gen_model.lower() == jdg_model.lower():
+                return {
+                    "available": False,
+                    "detail": f"Generator and judge models must differ (both '{gen_model}').",
+                }
+            return {
+                "available": True,
+                "detail": f"Groq API ready (generator={gen_model}).",
+            }
         if has_gemini_credentials(self.settings) and self.settings.gemini_model:
             return {
                 "available": True,
@@ -108,16 +142,26 @@ class SummaryService:
         if self.settings.mock_mode:
             return {
                 "available": False,
-                "detail": "Real summary generator unavailable; development MOCK_MODE enabled.",
+                "detail": "Groq SDK or GROQ_API_KEY not configured locally; MOCK_MODE=true.",
             }
         return {
             "available": False,
-            "detail": "generative_ai/summary_generator.py or GEMINI_API_KEY not configured.",
+            "detail": "Groq SDK or GROQ_API_KEY not configured.",
         }
 
     def get_judge_status(self) -> Dict[str, Any]:
-        if self._judge_fn is not None:
-            return {"available": True, "detail": "Member 3 llm_judge integrated."}
+        if self._has_groq_credentials() and self._has_groq_sdk():
+            gen_model = self._effective_groq_model()
+            jdg_model = self._effective_judge_model()
+            if gen_model.lower() == jdg_model.lower():
+                return {
+                    "available": False,
+                    "detail": f"Judge and generator models must differ (both '{jdg_model}').",
+                }
+            return {
+                "available": True,
+                "detail": f"Groq API judge ready (judge={jdg_model}).",
+            }
         if has_gemini_credentials(self.settings) and self.settings.gemini_model:
             return {
                 "available": True,
@@ -130,7 +174,7 @@ class SummaryService:
             }
         return {
             "available": False,
-            "detail": "generative_ai/llm_judge.py or GEMINI_API_KEY not configured.",
+            "detail": "GROQ_API_KEY, GEMINI_API_KEY, or generative_ai/llm_judge.py not configured.",
         }
 
     @staticmethod
@@ -164,6 +208,68 @@ class SummaryService:
             ) from exc
         finally:
             executor.shutdown(wait=False, cancel_futures=True)
+
+    def _call_groq_text(self, prompt: str) -> Tuple[str, str]:
+        """Call Groq API strictly with structured non-identifying text only."""
+        api_key = (self.settings.groq_api_key or os.getenv("GROQ_API_KEY", "")).strip()
+        model_name = self._effective_groq_model()
+        if not api_key:
+            raise ExternalServiceError(
+                "GROQ_API_KEY must be configured for Groq LLM calls.",
+                status_code=503,
+                error_code="llm_not_configured",
+            )
+        try:
+            from groq import Groq  # type: ignore
+        except ImportError as exc:
+            raise ExternalServiceError(
+                "Groq Python SDK ('groq') is not installed in .venv.",
+                status_code=503,
+                error_code="llm_sdk_missing",
+            ) from exc
+
+        def _invoke() -> str:
+            client = Groq(api_key=api_key, timeout=self.settings.llm_timeout_seconds)
+            response = client.chat.completions.create(
+                model=model_name,
+                temperature=0.1,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a cautious medical research assistant summarizing structured "
+                            "4-class brain MRI model outputs. Never invent tumor size, location, "
+                            "stage, definitive diagnosis, or treatment recommendations. Always state "
+                            "that certified radiologist verification is required."
+                        ),
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+            )
+            content = response.choices[0].message.content
+            if not content or not str(content).strip():
+                raise ValueError("Empty response received from Groq API.")
+            return str(content).strip()
+
+        try:
+            text = self._run_with_timeout(_invoke, stage="Groq API call")
+            return text, model_name
+        except ExternalServiceError:
+            raise
+        except Exception as exc:
+            msg = str(exc)
+            lowered = msg.lower()
+            if "429" in lowered or "rate limit" in lowered or "quota" in lowered:
+                raise ExternalServiceError(
+                    "Groq API rate limit or quota exceeded. Please retry later.",
+                    status_code=429,
+                    error_code="llm_rate_limited",
+                ) from exc
+            raise ExternalServiceError(
+                f"Groq API request failed: {msg}",
+                status_code=502,
+                error_code="llm_api_error",
+            ) from exc
 
     def _call_gemini_text(self, prompt: str) -> Tuple[str, str]:
         """Call Google Gen AI SDK (``google-genai``) strictly with text only."""
@@ -296,7 +402,10 @@ class SummaryService:
                 "Explicitly state that mandatory radiologist verification is required.\n\n"
                 f"Prediction JSON:\n{json.dumps(payload, indent=2)}"
             )
-            summary_text, model_name = self._call_gemini_text(prompt)
+            if self._has_groq_credentials():
+                summary_text, model_name = self._call_groq_text(prompt)
+            else:
+                summary_text, model_name = self._call_gemini_text(prompt)
             is_mock = bool(analysis.is_mock)
 
         summary_text = self._ensure_disclaimer(summary_text)
@@ -498,7 +607,10 @@ class SummaryService:
                 f"Prediction JSON:\n{json.dumps(payload, indent=2)}\n\n"
                 f"Summary:\n{summary.generated_summary}"
             )
-            raw_text, evaluator_name = self._call_gemini_text(judge_prompt)
+            if self._has_groq_credentials():
+                raw_text, evaluator_name = self._call_groq_text(judge_prompt)
+            else:
+                raw_text, evaluator_name = self._call_gemini_text(judge_prompt)
             try:
                 parsed = self._parse_judge_json(raw_text)
             except (json.JSONDecodeError, ValueError) as exc:

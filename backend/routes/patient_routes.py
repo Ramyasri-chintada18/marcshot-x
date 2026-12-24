@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import io
 import json
 import mimetypes
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
+
+import numpy as np
+from PIL import Image
 
 from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile, status
 from fastapi.responses import FileResponse, Response
@@ -25,6 +29,7 @@ from backend.database.models import (
     MRIImage,
     PatientConsent,
     PatientUpload,
+    PublishedReport,
 )
 from backend.routes import get_gradcam_service, get_model_service, get_summary_service
 from backend.services.gradcam_service import GradCAMService
@@ -177,15 +182,77 @@ def list_patient_reports(
     items = []
     for rec in analyses:
         hosp = db.get(Hospital, rec.hospital_id) if rec.hospital_id else None
-        is_approved = rec.review_status in ("accepted", "corrected")
+        is_mock_or_rereview = (
+            bool(rec.is_mock)
+            or bool(rec.re_review_required)
+            or rec.review_status == "re_review_required"
+            or rec.workflow_status == "RE_REVIEW_REQUIRED"
+        )
+        published = db.scalar(
+            select(PublishedReport)
+            .where(
+                PublishedReport.analysis_id == rec.analysis_id,
+                PublishedReport.is_active.is_(True),
+            )
+            .order_by(PublishedReport.report_version.desc())
+        )
         latest_review = rec.reviews[0] if rec.reviews else None
-        latest_summary = rec.summaries[0] if rec.summaries else None
 
-        if is_approved:
-            approved_summary = (
-                latest_review.corrected_summary
-                if (latest_review and latest_review.corrected_summary)
-                else (latest_summary.generated_summary if latest_summary else "")
+        if is_mock_or_rereview:
+            items.append(
+                {
+                    "analysis_id": rec.analysis_id,
+                    "image_id": rec.image_id,
+                    "hospital_id": rec.hospital_id,
+                    "hospital_name": hosp.hospital_name if hosp else "Research Demo Hospital",
+                    "exam_date": rec.created_at.date().isoformat(),
+                    "report_status": "Re-review Required",
+                    "workflow_status": "RE_REVIEW_REQUIRED",
+                    "is_approved": False,
+                    "re_review_required": True,
+                    "approved_summary": None,
+                    "reviewed_findings": None,
+                    "impression": None,
+                    "doctor_recommendations": None,
+                    "follow_up_info": (
+                        "A previous draft relied on prototype mock output and cannot be published "
+                        "as a verified real-model report. Fresh radiologist review is required."
+                    ),
+                    "reviewed_at": None,
+                    "disclaimer": SUMMARY_DISCLAIMER,
+                }
+            )
+        elif published is not None:
+            content = dict(published.approved_report_content or {})
+            items.append(
+                {
+                    "analysis_id": rec.analysis_id,
+                    "report_id": published.report_id,
+                    "image_id": rec.image_id,
+                    "hospital_id": rec.hospital_id,
+                    "hospital_name": content.get("hospital_name") or (hosp.hospital_name if hosp else "Research Demo Hospital"),
+                    "radiologist_name": content.get("radiologist_name"),
+                    "exam_date": content.get("exam_date") or rec.created_at.date().isoformat(),
+                    "approval_date": content.get("approval_date"),
+                    "report_status": "Report available",
+                    "workflow_status": "REPORT_PUBLISHED",
+                    "is_approved": True,
+                    "re_review_required": False,
+                    "approved_summary": content.get("reviewed_findings") or "",
+                    "reviewed_findings": content.get("reviewed_findings") or "",
+                    "impression": content.get("impression") or "",
+                    "doctor_recommendations": content.get("recommendations") or "",
+                    "follow_up_info": content.get("follow_up_instructions") or "Please follow up with your reviewing physician for clinical guidance.",
+                    "reviewed_at": published.published_at.isoformat() if published.published_at else None,
+                    "disclaimer": SUMMARY_DISCLAIMER,
+                }
+            )
+        elif rec.review_status in ("accepted", "corrected") and not rec.is_mock:
+            latest_summary = rec.summaries[0] if rec.summaries else None
+            approved_text = (
+                (latest_review.corrected_summary if latest_review else None)
+                or (latest_summary.generated_summary if latest_summary else None)
+                or ""
             )
             items.append(
                 {
@@ -194,16 +261,17 @@ def list_patient_reports(
                     "hospital_id": rec.hospital_id,
                     "hospital_name": hosp.hospital_name if hosp else "Research Demo Hospital",
                     "exam_date": rec.created_at.date().isoformat(),
-                    "report_status": "Doctor Approved",
+                    "report_status": "Report approved",
+                    "workflow_status": "DOCTOR_APPROVED",
                     "is_approved": True,
-                    "approved_summary": approved_summary,
-                    "doctor_recommendations": (
-                        latest_review.reviewer_comments if latest_review else ""
-                    ),
-                    "follow_up_info": "Please follow up with your reviewing physician for clinical guidance.",
-                    "reviewed_at": (
-                        latest_review.reviewed_at.isoformat() if latest_review else None
-                    ),
+                    "re_review_required": False,
+                    "approved_summary": approved_text,
+                    "reviewed_findings": approved_text,
+                    "ai_summary": latest_summary.generated_summary if latest_summary else None,
+                    "impression": (latest_review.impression if latest_review else "") or "",
+                    "doctor_recommendations": (latest_review.recommendations or latest_review.reviewer_comments if latest_review else "") or "",
+                    "follow_up_info": (latest_review.follow_up_instructions if latest_review else "") or "Please follow up with your reviewing physician for clinical guidance.",
+                    "reviewed_at": latest_review.reviewed_at.isoformat() if latest_review else None,
                     "disclaimer": SUMMARY_DISCLAIMER,
                 }
             )
@@ -215,9 +283,13 @@ def list_patient_reports(
                     "hospital_id": rec.hospital_id,
                     "hospital_name": hosp.hospital_name if hosp else "Research Demo Hospital",
                     "exam_date": rec.created_at.date().isoformat(),
-                    "report_status": "Pending Doctor Review",
+                    "report_status": "Awaiting radiologist review",
+                    "workflow_status": rec.workflow_status or "AWAITING_RADIOLOGIST_REVIEW",
                     "is_approved": False,
+                    "re_review_required": False,
                     "approved_summary": None,
+                    "reviewed_findings": None,
+                    "impression": None,
                     "doctor_recommendations": None,
                     "follow_up_info": (
                         "Your MRI examination is awaiting verification by a certified radiologist. "
@@ -252,32 +324,49 @@ def download_approved_patient_report(
         raise ResourceNotFoundError(f"Report '{analysis_id}' was not found.")
     if rec.patient_id != auth.patient.id:
         raise AuthorizationError("You can only download your own approved reports.")
+    if rec.is_mock or rec.re_review_required or rec.review_status == "re_review_required":
+        raise AuthorizationError(
+            "This report relied on prototype mock output and is marked RE_REVIEW_REQUIRED. "
+            "It cannot be downloaded as a verified real-model report."
+        )
     if rec.review_status not in ("accepted", "corrected"):
         raise AuthorizationError(
             "This report has not yet been approved by a doctor and cannot be downloaded."
         )
 
     hosp = db.get(Hospital, rec.hospital_id) if rec.hospital_id else None
-    latest_review = rec.reviews[0] if rec.reviews else None
-    latest_summary = rec.summaries[0] if rec.summaries else None
-    approved_summary = (
-        latest_review.corrected_summary
-        if (latest_review and latest_review.corrected_summary)
-        else (latest_summary.generated_summary if latest_summary else "")
+    published = db.scalar(
+        select(PublishedReport)
+        .where(PublishedReport.analysis_id == rec.analysis_id, PublishedReport.is_active.is_(True))
+        .order_by(PublishedReport.report_version.desc())
     )
-    report_payload = {
-        "platform": "NeuroAssist AI (Research Prototype)",
-        "patient_id": auth.patient.patient_id,
-        "patient_name": auth.user.full_name,
-        "report_id": rec.analysis_id,
-        "hospital": hosp.hospital_name if hosp else "Research Demo Hospital",
-        "exam_date": rec.created_at.date().isoformat(),
-        "status": "Doctor Approved",
-        "approved_summary": approved_summary,
-        "doctor_recommendations": latest_review.reviewer_comments if latest_review else "",
-        "reviewed_at": latest_review.reviewed_at.isoformat() if latest_review else None,
-        "disclaimer": SUMMARY_DISCLAIMER,
-    }
+    latest_review = rec.reviews[0] if rec.reviews else None
+    if published is not None:
+        report_payload = {
+            "platform": "NeuroAssist AI (Research Prototype)",
+            "patient_id": auth.patient.patient_id,
+            "patient_name": auth.user.full_name,
+            **dict(published.approved_report_content or {}),
+            "report_source": published.report_source,
+            "status": "Report available",
+            "disclaimer": SUMMARY_DISCLAIMER,
+        }
+    else:
+        report_payload = {
+            "platform": "NeuroAssist AI (Research Prototype)",
+            "patient_id": auth.patient.patient_id,
+            "patient_name": auth.user.full_name,
+            "report_id": rec.analysis_id,
+            "hospital": hosp.hospital_name if hosp else "Research Demo Hospital",
+            "exam_date": rec.created_at.date().isoformat(),
+            "status": "Doctor Approved",
+            "reviewed_findings": (latest_review.corrected_summary if latest_review else "") or "",
+            "impression": (latest_review.impression if latest_review else "") or "",
+            "doctor_recommendations": (latest_review.recommendations or latest_review.reviewer_comments if latest_review else "") or "",
+            "follow_up_instructions": (latest_review.follow_up_instructions if latest_review else "") or "",
+            "reviewed_at": latest_review.reviewed_at.isoformat() if latest_review else None,
+            "disclaimer": SUMMARY_DISCLAIMER,
+        }
     record_audit_log(
         db,
         action="patient_downloaded_report",
@@ -450,6 +539,57 @@ _CLASS_EXPLANATIONS = {
         "cannot rule out subtle conditions, so routine doctor review is still recommended."
     ),
 }
+
+
+def _validate_mri_image_content(raw_bytes: bytes) -> None:
+    """Reject corrupted, tiny, colorful, or QR/document images uploaded as MRI scans.
+
+    Lightweight sanity check blocking obvious non-MRI uploads before inference.
+    """
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            width, height = img.size
+            if width < 64 or height < 64:
+                raise InvalidInputError(
+                    "Uploaded image is too small to be a brain MRI scan (minimum 64x64 pixels)."
+                )
+            rgb = np.asarray(
+                img.convert("RGB").resize((128, 128), Image.Resampling.NEAREST),
+                dtype=np.float32,
+            )
+    except InvalidInputError:
+        raise
+    except Exception as exc:
+        raise InvalidInputError(
+            "Uploaded file is not a valid or readable image."
+        ) from exc
+
+    lum = rgb.mean(axis=2)
+    channel_spread = rgb.max(axis=2) - rgb.min(axis=2)
+    colorful_fraction = float((channel_spread > 25.0).mean())
+    fg_mask = lum > 15.0
+    fg_colorful_fraction = (
+        float((channel_spread[fg_mask] > 25.0).mean()) if fg_mask.any() else 0.0
+    )
+    if colorful_fraction > 0.05 or fg_colorful_fraction > 0.015:
+        raise InvalidInputError(
+            "This image contains color or pre-drawn heatmap overlays rather than a raw "
+            "grayscale brain MRI scan. Please upload a raw single-slice grayscale brain MRI."
+        )
+
+    mean_lum = float(lum.mean())
+    white_fraction = float((lum >= 245.0).mean())
+    midtone_fraction = float(((lum > 20.0) & (lum < 235.0)).mean())
+    if white_fraction > 0.45 and mean_lum > 170.0:
+        raise InvalidInputError(
+            "This image looks like a bright document, screenshot, or QR code rather than "
+            "a brain MRI scan. Please upload a valid brain MRI image."
+        )
+    if midtone_fraction < 0.10:
+        raise InvalidInputError(
+            "This image lacks continuous grayscale brain-tissue intensity tones (looks "
+            "binary/synthetic such as a QR code or logo). Please upload a valid brain MRI image."
+        )
 
 
 def _build_patient_ai_text(output, summary_service: Optional[SummaryService] = None) -> str:
@@ -656,17 +796,48 @@ def _sync_upload_to_analysis(
     return analysis
 
 
+def _derive_exam_status(u: PatientUpload, review_status: Optional[str]) -> str:
+    """Return patient-safe examination status label for strict Section 18 tracking."""
+    if review_status in ("accepted", "corrected"):
+        return "Report published" if not u.is_mock else "Report published (requires re-review: mock AI)"
+    if review_status == "rejected":
+        return "Awaiting radiologist review"
+    if u.is_mock and u.analysis_status == "completed":
+        return "Flagged for re-review (simulated mock output)"
+    if u.analysis_status == "completed":
+        if u.sent_to_hospital_id:
+            return "Awaiting radiologist review"
+        return "AI analysis completed"
+    if u.analysis_status == "in_progress":
+        return "AI analysis in progress"
+    if u.sent_to_hospital_id:
+        return "Doctor assigned"
+    return "Submitted"
+
+
 def _serialize_upload(u: PatientUpload, db: Optional[Session] = None) -> dict:
     sent_hospital_name = None
     review_status = None
+    assigned_doctor_name = None
+    is_approved = False
     if db is not None:
         if u.sent_to_hospital_id is not None:
             hosp = db.get(Hospital, u.sent_to_hospital_id)
             sent_hospital_name = hosp.hospital_name if hosp else None
         if u.analysis_id:
             anl = db.get(AnalysisResult, u.analysis_id)
-            review_status = anl.review_status if anl else None
+            if anl:
+                review_status = anl.review_status
+                is_approved = review_status in ("accepted", "corrected")
+                if anl.doctor_id:
+                    doc = db.get(Doctor, anl.doctor_id)
+                    if doc:
+                        from backend.database.models import User as _User
+                        du = db.get(_User, doc.user_id)
+                        assigned_doctor_name = du.full_name if du else doc.doctor_id
 
+    # Clinical safety: NEVER expose raw unapproved AI diagnoses, tumor scores,
+    # unapproved summaries, or internal Grad-CAM heatmaps to patients.
     return {
         "id": u.id,
         "upload_type": u.upload_type,
@@ -677,23 +848,17 @@ def _serialize_upload(u: PatientUpload, db: Optional[Session] = None) -> dict:
         "size_bytes": u.size_bytes,
         "uploaded_at": u.uploaded_at.isoformat() if u.uploaded_at else None,
         "download_url": f"/api/v1/patients/uploads/{u.id}/file",
+        "examination_status": _derive_exam_status(u, review_status),
         "analysis_status": u.analysis_status,
-        "predicted_class": u.predicted_class,
-        "confidence_score": u.confidence_score,
-        "tumor_score": u.tumor_score,
-        "flagged": u.flagged,
-        "class_scores": u.class_scores or {},
-        "ai_summary": u.ai_summary,
         "is_mock": bool(u.is_mock),
-        "heatmap_url": (
-            f"/api/v1/patients/uploads/{u.id}/heatmap" if u.heatmap_path else None
-        ),
-        "heatmap_disclaimer": HEATMAP_DISCLAIMER if u.heatmap_path else None,
+        "needs_rereview_mock": bool(u.is_mock and u.analysis_status == "completed"),
         "analyzed_at": u.analyzed_at.isoformat() if u.analyzed_at else None,
         "analysis_id": u.analysis_id,
         "sent_to_hospital_id": u.sent_to_hospital_id,
         "sent_to_hospital_name": sent_hospital_name,
-        "review_status": review_status,
+        "assigned_radiologist": assigned_doctor_name,
+        "review_status": review_status or "submitted",
+        "is_approved": is_approved,
         "disclaimer": SUMMARY_DISCLAIMER,
     }
 
@@ -763,8 +928,8 @@ async def upload_patient_file(
 ):
     """Upload a patient's MRI scan image or past medical report document.
 
-    For MRI scan images, automatically runs AI preliminary screening and generates
-    a plain-English text finding summary (plus Grad-CAM attention overlay).
+    Uploaded MRI scans are stored securely and queued for authorized doctor
+    review. Raw unapproved AI outputs are never exposed to the patient portal.
     """
     assert auth.patient is not None
     norm_type = (upload_type or "mri_scan").strip().lower()
@@ -783,6 +948,9 @@ async def upload_patient_file(
         raise InvalidInputError("Uploaded file is empty.")
     if len(raw_bytes) > _MAX_UPLOAD_BYTES:
         raise InvalidInputError("File exceeds maximum allowed size of 20 MB.")
+
+    if norm_type == "mri_scan" and ext in _IMAGE_UPLOAD_EXTS:
+        _validate_mri_image_content(raw_bytes)
 
     patient_dir = (_PATIENT_UPLOADS_ROOT / auth.patient.patient_id).resolve()
     if _PATIENT_UPLOADS_ROOT not in patient_dir.parents:
@@ -840,9 +1008,9 @@ async def upload_patient_file(
         },
     )
     msg = (
-        "MRI scan uploaded, AI summary generated, and sent to Doctor Dashboard for review."
+        "MRI examination submitted and routed to your hospital for doctor review."
         if (upload_row.analysis_status == "completed" and upload_row.sent_to_hospital_id)
-        else "MRI scan uploaded and preliminary AI text summary generated. Select a hospital to send it to a doctor for approval."
+        else "MRI examination submitted. Select a verified hospital to request radiologist review."
         if upload_row.analysis_status == "completed"
         else "File uploaded successfully."
     )
@@ -906,62 +1074,25 @@ def send_patient_upload_for_review(
 def analyze_patient_upload(
     upload_id: int,
     auth: AuthContext = Depends(require_patient),
-    db: Session = Depends(get_db),
-    model_service: ModelService = Depends(get_model_service),
-    gradcam_service: GradCAMService = Depends(get_gradcam_service),
-    summary_service: SummaryService = Depends(get_summary_service),
 ):
-    """Trigger (or re-run) AI screening and text summary generation for an uploaded MRI scan."""
-    assert auth.patient is not None
-    row = db.get(PatientUpload, upload_id)
-    if not row:
-        raise ResourceNotFoundError(f"Upload #{upload_id} was not found.")
-    if row.patient_id != auth.patient.id:
-        raise AuthorizationError("You can only analyze your own uploaded scans.")
-
-    row = _run_upload_ai_analysis(db, row, model_service, gradcam_service, summary_service)
-    if row.analysis_status == "completed":
-        resolved_hid = _resolve_hospital_for_patient(
-            db, auth.patient, row.sent_to_hospital_id
-        )
-        _sync_upload_to_analysis(db, row, resolved_hid)
-    record_audit_log(
-        db,
-        action="patient_upload_analyzed",
-        resource_type="patient_upload",
-        resource_id=str(row.id),
-        user_id=auth.user.id,
-        details={"analysis_status": row.analysis_status, "is_mock": row.is_mock},
+    """Clinical AI analysis is restricted to authorized doctors only."""
+    raise AuthorizationError(
+        "Clinical AI analysis can only be initiated or re-run by an authorized doctor. "
+        "Please click 'Send to Doctor' to request radiologist review.",
+        error_code="doctor_only_analysis",
     )
-    return {
-        "message": "AI analysis completed."
-        if row.analysis_status == "completed"
-        else "AI analysis status updated.",
-        "upload": _serialize_upload(row, db),
-    }
 
 
 @router.get("/uploads/{upload_id}/heatmap")
 def get_patient_upload_heatmap(
     upload_id: int,
     auth: AuthContext = Depends(require_patient),
-    db: Session = Depends(get_db),
-    gradcam_service: GradCAMService = Depends(get_gradcam_service),
 ):
-    """Serve the Grad-CAM attention heatmap PNG for the patient's own uploaded MRI."""
-    assert auth.patient is not None
-    row = db.get(PatientUpload, upload_id)
-    if not row:
-        raise ResourceNotFoundError(f"Upload #{upload_id} was not found.")
-    if row.patient_id != auth.patient.id:
-        raise AuthorizationError("You can only view heatmaps for your own uploaded scans.")
-    if not row.heatmap_path:
-        raise ResourceNotFoundError("No heatmap has been generated for this upload yet.")
-
-    heatmap_file = gradcam_service.get_heatmap_file_path(
-        f"UP_{row.id}_{row.patient_id}", row.heatmap_path
+    """Internal Grad-CAM attention heatmaps are restricted to authorized doctors."""
+    raise AuthorizationError(
+        "Internal Grad-CAM attention visualizations are only available to authorized doctors.",
+        error_code="doctor_only_heatmap",
     )
-    return FileResponse(path=str(heatmap_file), media_type="image/png")
 
 
 @router.get("/uploads/{upload_id}/file")

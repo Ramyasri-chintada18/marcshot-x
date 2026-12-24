@@ -67,7 +67,7 @@ def run_held_out_evaluation() -> int:
 
     skipped = 0
     for entry in entries:
-        gt_label = (entry._ground_truth_label or "").lower()
+        gt_label = (entry._ground_truth_label or "").lower().replace(" ", "").replace("_", "")
         if gt_label not in label_to_idx or not entry.image_path.is_file():
             skipped += 1
             continue

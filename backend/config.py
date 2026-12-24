@@ -109,7 +109,14 @@ class Settings(BaseSettings):
     gemini_model: str = Field(default="")
     groq_api_key: str = Field(default="")
     groq_model: str = Field(default="openai/gpt-oss-120b")
-    llm_timeout_seconds: float = Field(default=30.0, gt=0.0, le=120.0)
+    llm_provider: str = Field(default="groq")
+    llm_api_key: str = Field(default="")
+    llm_model: str = Field(default="openai/gpt-oss-120b")
+    llm_generator_model: str = Field(default="openai/gpt-oss-120b")
+    llm_judge_model: str = Field(default="openai/gpt-oss-20b")
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
+    llm_max_retries: int = Field(default=3, ge=0, le=10)
+    llm_timeout_seconds: float = Field(default=60.0, gt=0.0, le=120.0)
 
     # Authentication & Multi-Hospital settings
     jwt_secret_key: str = Field(default="")
@@ -272,6 +279,11 @@ class Settings(BaseSettings):
     def get_effective_flagging_threshold(self) -> float:
         """Prefer validation-selected threshold from model_config.json when present."""
         model_cfg = self.get_model_config()
+        flag_cfg = model_cfg.get("flagging")
+        if isinstance(flag_cfg, dict):
+            sel = flag_cfg.get("selected_threshold")
+            if isinstance(sel, (int, float)) and 0.0 <= float(sel) <= 1.0:
+                return float(sel)
         for key in ("flagging_threshold", "abnormality_threshold", "threshold"):
             val = model_cfg.get(key)
             if isinstance(val, (int, float)) and 0.0 <= float(val) <= 1.0:
@@ -313,3 +325,64 @@ def has_gemini_credentials(settings: Settings | None = None) -> bool:
     cfg = settings or get_settings()
     api_key = cfg.gemini_api_key or os.getenv("GEMINI_API_KEY", "")
     return bool(api_key.strip())
+
+
+def has_groq_credentials(settings: Settings | None = None) -> bool:
+    cfg = settings or get_settings()
+    candidates = (
+        cfg.groq_api_key,
+        cfg.llm_api_key,
+        os.getenv("GROQ_API_KEY", ""),
+        os.getenv("LLM_API_KEY", ""),
+    )
+    for raw in candidates:
+        val = (raw or "").strip()
+        if val and val.lower() not in {
+            "your_api_key_here",
+            "your_groq_api_key_here",
+            "existing_groq_api_key",
+            "replace_me",
+        }:
+            return True
+    return False
+
+
+def get_effective_groq_api_key(settings: Settings | None = None) -> str:
+    cfg = settings or get_settings()
+    for raw in (
+        cfg.groq_api_key,
+        cfg.llm_api_key,
+        os.getenv("GROQ_API_KEY", ""),
+        os.getenv("LLM_API_KEY", ""),
+    ):
+        val = (raw or "").strip()
+        if val and val.lower() not in {
+            "your_api_key_here",
+            "your_groq_api_key_here",
+            "existing_groq_api_key",
+            "replace_me",
+        }:
+            return val
+    return ""
+
+
+def get_effective_generator_model(settings: Settings | None = None) -> str:
+    cfg = settings or get_settings()
+    return (
+        os.getenv("LLM_GENERATOR_MODEL")
+        or cfg.llm_generator_model
+        or os.getenv("LLM_MODEL")
+        or cfg.llm_model
+        or os.getenv("GROQ_MODEL")
+        or cfg.groq_model
+        or "openai/gpt-oss-120b"
+    ).strip()
+
+
+def get_effective_judge_model(settings: Settings | None = None) -> str:
+    cfg = settings or get_settings()
+    return (
+        os.getenv("LLM_JUDGE_MODEL")
+        or cfg.llm_judge_model
+        or "openai/gpt-oss-20b"
+    ).strip()

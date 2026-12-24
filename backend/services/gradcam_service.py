@@ -12,7 +12,6 @@ import logging
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional
 
-import cv2
 import numpy as np
 from PIL import Image
 
@@ -78,6 +77,8 @@ class GradCAMService:
         self, analysis_id: str, image_path: Optional[Path]
     ) -> Path:
         """Create a clearly marked synthetic attention overlay for MOCK_MODE UI testing."""
+        import cv2
+
         out_path = self._heatmap_output_path(analysis_id)
         size = 224
         if image_path and image_path.is_file():
@@ -152,12 +153,17 @@ class GradCAMService:
                     target_idx = int(idx_str)
                     break
 
+            ordered_classes = [
+                self.model_service.class_mapping[str(i)]
+                for i in sorted(int(k) for k in self.model_service.class_mapping.keys())
+            ]
             result = self._gradcam_fn(
                 model=self.model_service.model,
                 image_path=str(image_path),
                 output_path=str(out_path),
                 target_class=target_idx,
                 device=self.model_service.device,
+                api_classes=ordered_classes,
             )
 
             # Support functions that return a numpy array or PIL image instead of writing file

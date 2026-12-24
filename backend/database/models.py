@@ -112,6 +112,13 @@ class AnalysisResult(Base):
     review_status: Mapped[str] = mapped_column(
         String(32), default="pending", nullable=False, index=True
     )
+    workflow_status: Mapped[str] = mapped_column(
+        String(64), default="MRI_SUBMITTED", nullable=False, index=True
+    )
+    re_review_required: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, index=True
+    )
+    last_error: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
@@ -146,6 +153,15 @@ class AISummary(Base):
     )
     generated_summary: Mapped[str] = mapped_column(Text, nullable=False)
     model_name: Mapped[str] = mapped_column(String(128), nullable=False)
+    provider: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    summary_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    output_source: Mapped[str] = mapped_column(String(32), default="MOCK", nullable=False)
+    generation_status: Mapped[str] = mapped_column(
+        String(32), default="completed", nullable=False
+    )
+    processing_duration_ms: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    request_ref: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     is_mock: Mapped[bool] = mapped_column(
         Boolean, default=False, nullable=False, index=True
     )
@@ -180,6 +196,12 @@ class SummaryEvaluation(Base):
     cautious_wording_score: Mapped[int] = mapped_column(Integer, nullable=False)
     total_score: Mapped[int] = mapped_column(Integer, nullable=False)
     evaluation_details: Mapped[Dict[str, Any]] = mapped_column(JSON, nullable=False)
+    judge_provider: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    judge_model: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    evaluation_explanation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    factual_errors: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    hallucination_warnings: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    quality_gate_status: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     is_mock: Mapped[bool] = mapped_column(
         Boolean, default=False, nullable=False, index=True
     )
@@ -217,12 +239,61 @@ class HumanReview(Base):
     original_summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     corrected_summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     reviewer_comments: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    summary_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    evaluation_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    observations: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    impression: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    recommendations: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    follow_up_instructions: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    approved_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     review_status: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
     reviewed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
 
     analysis: Mapped["AnalysisResult"] = relationship(back_populates="reviews")
+
+
+class PublishedReport(Base):
+    """Radiologist-approved final patient-facing report stored separately from AI drafts."""
+
+    __tablename__ = "published_reports"
+
+    report_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    analysis_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("analysis_results.analysis_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    patient_id: Mapped[Optional[int]] = mapped_column(
+        Integer,
+        ForeignKey("patients.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    hospital_id: Mapped[Optional[int]] = mapped_column(
+        Integer,
+        ForeignKey("hospitals.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    approving_doctor_id: Mapped[Optional[int]] = mapped_column(
+        Integer,
+        ForeignKey("doctors.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    approved_report_content: Mapped[Dict[str, Any]] = mapped_column(JSON, nullable=False)
+    report_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    report_source: Mapped[str] = mapped_column(String(64), nullable=False)
+    provenance: Mapped[Dict[str, Any]] = mapped_column(JSON, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    published_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
 
 # ---------------------------------------------------------------------------

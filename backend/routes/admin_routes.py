@@ -8,23 +8,27 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.database.connection import get_db
 from backend.database.models import (
+    AISummary,
     AnalysisResult,
     AuditLog,
     Doctor,
     DoctorHospital,
     Hospital,
     Patient,
+    PublishedReport,
+    SummaryEvaluation,
     User,
 )
 from backend.routes import get_evaluation_service
 from backend.services.evaluation_service import EvaluationService
+from backend.services.examination_service import ExaminationService
 from backend.services.hospital_service import (
     get_doctor_affiliations,
     get_hospital_by_id,
@@ -253,11 +257,12 @@ def admin_update_user_status(
 
 @router.get("/statistics")
 def admin_statistics(
+    request: Request,
     _admin: AuthContext = Depends(require_super_admin),
     db: Session = Depends(get_db),
     evaluation_service: EvaluationService = Depends(get_evaluation_service),
 ):
-    """Return aggregate platform metrics (no private patient MRI images or reports)."""
+    """Return aggregate platform metrics and live service statuses (no private patient MRI images or reports)."""
     total_hospitals = db.scalar(select(func.count()).select_from(Hospital)) or 0
     pending_hospitals = (
         db.scalar(
@@ -290,7 +295,71 @@ def admin_statistics(
         or 0
     )
     total_analyses = db.scalar(select(func.count()).select_from(AnalysisResult)) or 0
+    real_predictions = (
+        db.scalar(
+            select(func.count()).select_from(AnalysisResult).where(AnalysisResult.is_mock.is_(False))
+        )
+        or 0
+    )
+    mock_re_review = (
+        db.scalar(
+            select(func.count()).select_from(AnalysisResult).where(AnalysisResult.re_review_required.is_(True))
+        )
+        or 0
+    )
+    real_llm_summaries = (
+        db.scalar(
+            select(func.count())
+            .select_from(AISummary)
+            .where(AISummary.output_source == "REAL_LLM", AISummary.generation_status == "completed")
+        )
+        or 0
+    )
+    failed_llm_requests = (
+        db.scalar(
+            select(func.count())
+            .select_from(AISummary)
+            .where(AISummary.generation_status == "failed")
+        )
+        or 0
+    )
+    evaluated_summaries = (
+        db.scalar(
+            select(func.count())
+            .select_from(SummaryEvaluation)
+            .where(SummaryEvaluation.is_mock.is_(False))
+        )
+        or 0
+    )
+    summaries_needing_revision = (
+        db.scalar(
+            select(func.count())
+            .select_from(SummaryEvaluation)
+            .where(SummaryEvaluation.quality_gate_status.in_(["REVISION_REQUIRED", "REJECTED"]))
+        )
+        or 0
+    )
+    pending_radiologist_reviews = (
+        db.scalar(
+            select(func.count())
+            .select_from(AnalysisResult)
+            .where(AnalysisResult.review_status.in_(["pending", "re_review_required"]))
+        )
+        or 0
+    )
+    published_reports = (
+        db.scalar(
+            select(func.count())
+            .select_from(PublishedReport)
+            .where(PublishedReport.is_active.is_(True))
+        )
+        or 0
+    )
     model_eval = evaluation_service.get_model_evaluation()
+    service_status = ExaminationService(settings=request.app.state.settings).get_pipeline_service_status(
+        request.app.state.model_service,
+        request.app.state.gradcam_service,
+    )
 
     return {
         "total_hospitals": int(total_hospitals),
@@ -301,6 +370,17 @@ def admin_statistics(
         "active_users": int(active_users),
         "inactive_users": int(inactive_users),
         "total_analyses": int(total_analyses),
+        "pipeline_statistics": {
+            "real_model_predictions": int(real_predictions),
+            "real_llm_summaries": int(real_llm_summaries),
+            "evaluated_summaries": int(evaluated_summaries),
+            "summaries_requiring_revision": int(summaries_needing_revision),
+            "failed_llm_requests": int(failed_llm_requests),
+            "pending_radiologist_reviews": int(pending_radiologist_reviews),
+            "published_reports": int(published_reports),
+            "mock_reports_flagged_re_review": int(mock_re_review),
+        },
+        "service_status": service_status,
         "aggregate_ai_metrics": {
             "available": bool(model_eval.get("available")),
             "classification_metrics": model_eval.get("classification_metrics"),

@@ -34,6 +34,13 @@ class HealthResponse(BaseModel):
     version: str
     environment: str
     mock_mode: bool
+    dataset_available: bool = False
+    model_loaded: bool = False
+    selected_model: Optional[str] = None
+    model_version: str = "unconfigured"
+    checkpoint_available: bool = False
+    inference_available: bool = False
+    gradcam_available: bool = False
     database: ModuleStatus
     model: ModuleStatus
     gradcam: ModuleStatus

@@ -67,6 +67,7 @@ _STATUS_TO_FRONTEND: Dict[str, str] = {
     "accepted": "Approved",
     "rejected": "Rejected",
     "corrected": "Corrected",
+    "re_review_required": "Re-review Required",
 }
 
 _STATUS_TO_BACKEND: Dict[str, str] = {
@@ -277,8 +278,14 @@ def list_scans_compat(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> List[FrontendScanResponse]:
-    """List analyzed MRI scans scoped to the doctor's active hospital."""
-    allow_mock = settings.mock_mode if include_mock is None else include_mock
+    """List analyzed MRI scans scoped to the doctor's active hospital.
+
+    When called by an authenticated doctor with ``include_mock`` unset,
+    historical ``RE_REVIEW_REQUIRED`` / mock records belonging to that hospital
+    remain visible (explicitly labeled ``mock=true``) so doctors can inspect
+    audit provenance and reprocess them.
+    """
+    allow_mock = (True if auth is not None else settings.mock_mode) if include_mock is None else include_mock
     offset = (page - 1) * page_size
     scoped_hid = auth.active_hospital_id if auth else None
     items, _ = crud.list_analysis_results(
@@ -288,6 +295,23 @@ def list_scans_compat(
         offset=offset,
         limit=page_size,
     )
+    # Also include shared patient-queue reports (hospital_id IS NULL) so every verified
+    # doctor can see them; once any one doctor accepts/approves, it is marked completed.
+    if auth is not None and scoped_hid is not None:
+        from sqlalchemy import select as _select
+        shared_stmt = _select(AnalysisResult).where(
+            AnalysisResult.hospital_id.is_(None)
+        )
+        if not allow_mock:
+            shared_stmt = shared_stmt.where(AnalysisResult.is_mock.is_(False))
+        shared_items = db.scalars(
+            shared_stmt.order_by(AnalysisResult.created_at.desc()).limit(page_size)
+        ).all()
+        seen_ids = {it.analysis_id for it in items}
+        for s_it in shared_items:
+            if s_it.analysis_id not in seen_ids:
+                items.append(s_it)
+                seen_ids.add(s_it.analysis_id)
     results: List[FrontendScanResponse] = []
     for item in items:
         full = crud.get_analysis_result(db, item.analysis_id) or item
@@ -305,7 +329,7 @@ def get_scan_compat(
     settings: Settings = Depends(get_app_settings),
 ) -> FrontendScanResponse:
     """Retrieve a single analyzed scan in the frontend-compatible shape."""
-    allow_mock = settings.mock_mode if include_mock is None else include_mock
+    allow_mock = (True if auth is not None else settings.mock_mode) if include_mock is None else include_mock
     record = _find_analysis_by_scan_id(db, scan_id, allow_mock)
     if auth:
         verify_analysis_access_for_doctor(db, auth, record)

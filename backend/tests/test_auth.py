@@ -277,19 +277,21 @@ def test_patient_phone_login_and_file_uploads(test_env):
         upload_obj = up.json()["upload"]
         uid = upload_obj["id"]
         assert upload_obj["analysis_status"] == "completed"
-        assert upload_obj["ai_summary"]
-        assert "Preliminary Screening Result" in upload_obj["ai_summary"]
-        assert upload_obj["heatmap_url"] is not None
+        # Section 18 clinical safety: patients MUST NOT receive raw unapproved AI text,
+        # tumor scores, or internal Grad-CAM heatmaps directly.
+        assert "ai_summary" not in upload_obj
+        assert "predicted_class" not in upload_obj
+        assert "heatmap_url" not in upload_obj
+        assert upload_obj["needs_rereview_mock"] is True
+        assert upload_obj["examination_status"]
 
-        # Listed, file downloadable & heatmap accessible by Patient 1
+        # Listed & own file downloadable by Patient 1, while doctor-only /analyze & /heatmap are blocked (403)
         listed = client.get("/api/v1/patients/uploads", headers=h1).json()["items"]
         assert len(listed) == 1
         assert listed[0]["title"] == "Prior Brain MRI"
         assert client.get(f"/api/v1/patients/uploads/{uid}/file", headers=h1).status_code == 200
-        assert client.get(f"/api/v1/patients/uploads/{uid}/heatmap", headers=h1).status_code == 200
-        re_anl = client.post(f"/api/v1/patients/uploads/{uid}/analyze", headers=h1)
-        assert re_anl.status_code == 200
-        assert re_anl.json()["upload"]["analysis_status"] == "completed"
+        assert client.get(f"/api/v1/patients/uploads/{uid}/heatmap", headers=h1).status_code == 403
+        assert client.post(f"/api/v1/patients/uploads/{uid}/analyze", headers=h1).status_code == 403
 
         # Patient 2 CANNOT access heatmap, file, re-analyze, or delete Patient 1's upload
         l2 = client.post(

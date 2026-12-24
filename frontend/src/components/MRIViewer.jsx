@@ -20,10 +20,20 @@ function useAuthenticatedImageUrl(rawUrl) {
       return;
     }
 
+    let reqUrl = rawUrl;
+    try {
+      if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
+        const parsed = new URL(rawUrl);
+        reqUrl = `${parsed.pathname}${parsed.search}`;
+      }
+    } catch {
+      reqUrl = rawUrl;
+    }
+
     let active = true;
     let objUrl = null;
     api
-      .get(rawUrl, { responseType: "blob", baseURL: "" })
+      .get(reqUrl, { responseType: "blob", baseURL: "" })
       .then((res) => {
         objUrl = window.URL.createObjectURL(new Blob([res.data]));
         if (active) setResolved(objUrl);
@@ -98,32 +108,32 @@ export default function MRIViewer({ imageUrl, title = "Original MRI" }) {
         )}
       </div>
 
-      <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
-        <label className="flex items-center gap-2">
+      <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 space-y-2 text-xs text-slate-600">
+        <label className="flex items-center gap-2 min-w-0">
           <SunMedium className="w-3.5 h-3.5 shrink-0" />
-          <span className="w-16">Brightness</span>
+          <span className="w-16 shrink-0">Brightness</span>
           <input
             type="range"
             min="50"
             max="180"
             value={brightness}
             onChange={(e) => setBrightness(Number(e.target.value))}
-            className="flex-1 accent-clinical-600"
+            className="flex-1 min-w-0 accent-clinical-600"
           />
-          <span className="w-9 text-right">{brightness}%</span>
+          <span className="w-10 text-right shrink-0">{brightness}%</span>
         </label>
-        <label className="flex items-center gap-2">
+        <label className="flex items-center gap-2 min-w-0">
           <Contrast className="w-3.5 h-3.5 shrink-0" />
-          <span className="w-16">Contrast</span>
+          <span className="w-16 shrink-0">Contrast</span>
           <input
             type="range"
             min="50"
             max="180"
             value={contrast}
             onChange={(e) => setContrast(Number(e.target.value))}
-            className="flex-1 accent-clinical-600"
+            className="flex-1 min-w-0 accent-clinical-600"
           />
-          <span className="w-9 text-right">{contrast}%</span>
+          <span className="w-10 text-right shrink-0">{contrast}%</span>
         </label>
       </div>
     </div>

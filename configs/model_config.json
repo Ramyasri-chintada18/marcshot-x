@@ -1,12 +1,15 @@
 {
-  "model_name": "resnet18",
-  "model_version": "1.0",
-  "status": "untrained_pending_execution",
-  "selected_architecture": null,
+  "model_name": "baseline_cnn",
+  "model_version": "baseline_cnn-v1.0",
+  "status": "trained_verified",
+  "selected_architecture": "baseline_cnn",
   "pretrained_weights_allowed": false,
   "pretrained": false,
   "num_classes": 4,
-  "input_size": [224, 224],
+  "input_size": [
+    224,
+    224
+  ],
   "input_channels": 3,
   "class_mapping_path": "configs/class_mapping.json",
   "preprocessing_config_path": "configs/preprocessing_config.json",
@@ -33,17 +36,53 @@
   },
   "flagging": {
     "strategy": "combined_tumor_probability",
-    "tumor_classes": ["glioma", "meningioma", "pituitary"],
+    "tumor_classes": [
+      "glioma",
+      "meningioma",
+      "pituitary"
+    ],
     "normal_class": "notumor",
     "default_threshold_before_tuning": 0.5,
-    "selected_threshold": null,
+    "selected_threshold": 0.8,
     "threshold_selection_split": "validation",
-    "candidate_thresholds": [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]
+    "candidate_thresholds": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ]
   },
-  "validation_metrics": null,
+  "validation_metrics": {
+    "accuracy": 0.8461,
+    "macro_precision": 0.8734,
+    "macro_recall": 0.8424,
+    "macro_f1": 0.8418,
+    "sensitivity": 0.9952,
+    "specificity": 0.9289,
+    "roc_auc": 0.996
+  },
   "notes": [
     "Pretrained ImageNet weights are disabled (pretrained=false) to strictly use the organizer-provided dataset only.",
     "validation_metrics and selected_threshold remain null until actual training and validation are executed.",
     "Held-out test split (dataset/splits/test.csv) is strictly excluded from training, tuning, and model selection."
-  ]
+  ],
+  "architecture": "baseline_cnn",
+  "completed_epochs": 10,
+  "best_epoch": 7,
+  "test_metrics": {
+    "accuracy": 0.6719,
+    "macro_f1": 0.6571,
+    "sensitivity": 0.9789,
+    "specificity": 0.8389,
+    "roc_auc": 0.9897
+  }
 }

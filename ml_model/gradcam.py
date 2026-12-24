@@ -27,7 +27,6 @@ from PIL import Image
 
 from ml_model.config import HEATMAPS_DIR
 from ml_model.models import get_gradcam_target_layers
-from ml_model.predict import load_model, validate_and_load_image
 
 GRADCAM_DISCLAIMER = (
     "Model attention visualization (Grad-CAM) — NOT a confirmed tumor boundary, "
@@ -113,6 +112,14 @@ def _apply_jet_colormap(cam_01: np.ndarray) -> np.ndarray:
     return cmap(np.clip(cam_01, 0.0, 1.0))[:, :, :3].astype(np.float32)
 
 
+def _fallback_validate_and_load_image(image_path: Path) -> Image.Image:
+    from PIL import ImageOps
+
+    with Image.open(image_path) as img:
+        img = ImageOps.exif_transpose(img)
+        return img.convert("L").convert("RGB")
+
+
 def generate_gradcam(
     image_path: str | Path,
     output_path: str | Path | None = None,
@@ -121,32 +128,51 @@ def generate_gradcam(
     device: str = "auto",
     target_class: int | None = None,
     alpha: float = 0.42,
+    model: torch.nn.Module | None = None,
+    api_classes: list[str] | None = None,
+    transform: Any | None = None,
 ) -> dict[str, Any]:
     """Generate and save a 3-panel Grad-CAM visualization for a brain MRI image.
 
-    Args:
-        image_path: Path to the MRI image file (original file is never modified).
-        output_path: Destination PNG path (defaults to ``outputs/heatmaps/<stem>_gradcam.png``).
-        bundle: Optional pre-loaded bundle from ``ml_model.predict.load_model()``.
-        weights_path: Used only when ``bundle`` is None.
-        device: ``"auto"``, ``"cuda"``, ``"mps"``, or ``"cpu"``.
-        target_class: Optional class index; defaults to the predicted class.
-        alpha: Overlay opacity for the heatmap blended onto the MRI image.
-
-    Returns:
-        Dict with ``heatmap_path``, ``predicted_class``, ``prediction_score``,
-        ``target_class_explained``, and ``disclaimer``.
+    Supports either a pre-loaded ``bundle`` dict or direct ``model`` + ``device``.
     """
-    if bundle is None:
+    if bundle is None and model is not None:
+        exec_device = torch.device(device) if not isinstance(device, torch.device) else device
+        classes = api_classes or ["glioma", "meningioma", "notumor", "pituitary"]
+        if transform is None:
+            mean = np.asarray([0.485, 0.456, 0.406], dtype=np.float32)
+            std = np.asarray([0.229, 0.224, 0.225], dtype=np.float32)
+
+            def _default_transform(pil_img: Image.Image) -> torch.Tensor:
+                resized = pil_img.convert("RGB").resize((224, 224), resample=Image.Resampling.BILINEAR)
+                arr = np.asarray(resized, dtype=np.float32) / 255.0
+                arr = (arr - mean) / std
+                return torch.from_numpy(arr).permute(2, 0, 1).contiguous()
+
+            transform = _default_transform
+        bundle = {
+            "model": model,
+            "device": exec_device,
+            "api_classes": classes,
+            "transform": transform,
+        }
+    elif bundle is None:
+        from ml_model.predict import load_model
+
         bundle = load_model(weights_path=weights_path, device=device)
 
-    model: torch.nn.Module = bundle["model"]
-    exec_device: torch.device = bundle["device"]
-    api_classes: list[str] = bundle["api_classes"]
+    model = bundle["model"]
+    exec_device = bundle["device"]
+    api_classes = bundle["api_classes"]
     transform = bundle["transform"]
 
     src_path = Path(image_path)
-    orig_rgb = validate_and_load_image(src_path)
+    try:
+        from ml_model.predict import validate_and_load_image
+
+        orig_rgb = validate_and_load_image(src_path)
+    except ImportError:
+        orig_rgb = _fallback_validate_and_load_image(src_path)
     orig_w, orig_h = orig_rgb.size
     orig_np = np.asarray(orig_rgb, dtype=np.float32) / 255.0
 

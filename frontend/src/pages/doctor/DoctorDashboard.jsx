@@ -16,6 +16,7 @@ import MRIAnalysis from "../MRIAnalysis";
 import SummaryReview from "../SummaryReview";
 import Evaluation from "../Evaluation";
 import HospitalDropdown from "../../components/auth/HospitalDropdown";
+import ExaminationWorkspace from "../../components/doctor/ExaminationWorkspace";
 import { useAuth } from "../../context/AuthContext";
 import { analyzeImage, getHealth, getScans } from "../../services/api";
 import {
@@ -330,7 +331,10 @@ export default function DoctorDashboard() {
             <MRIAnalysis scan={selectedScan} />
           )}
           {activeTab === "review" && isVerified && hasActiveHospital && (
-            <SummaryReview scan={selectedScan} onUpdateScan={handleUpdateScan} />
+            <div className="space-y-6">
+              <ExaminationWorkspace scanId={selectedScan?.id} onRefreshList={loadClinicalData} />
+              <SummaryReview scan={selectedScan} onUpdateScan={handleUpdateScan} />
+            </div>
           )}
           {activeTab === "evaluation" && isVerified && <Evaluation />}
 

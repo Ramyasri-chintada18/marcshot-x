@@ -24,6 +24,7 @@ from backend.routes import (
     dashboard_routes,
     doctor_routes,
     evaluation_routes,
+    examination_routes,
     frontend_compat_routes,
     hospital_routes,
     image_routes,
@@ -33,6 +34,7 @@ from backend.routes import (
     summary_routes,
 )
 from backend.services.hospital_service import seed_demo_hospitals
+from backend.services.examination_service import flag_mock_approved_reports
 from backend.services.user_service import ensure_initial_super_admin
 from backend.schemas import HealthResponse, ModuleStatus
 from backend.services.evaluation_service import EvaluationService
@@ -74,12 +76,19 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         settings.ensure_output_dirs()
         init_db()
 
-        # Idempotently seed fictional demo hospitals and initial Super Admin
+        # Idempotently seed fictional demo hospitals, initial Super Admin, and flag mock-approved reports
         try:
             with SessionLocal() as db:
                 if settings.seed_demo_hospitals:
                     seed_demo_hospitals(db)
                 ensure_initial_super_admin(db, settings)
+                remediation = flag_mock_approved_reports(db)
+                if remediation["count_flagged"]:
+                    logger.warning(
+                        "Flagged %d mock-approved report(s) as RE_REVIEW_REQUIRED: %s",
+                        remediation["count_flagged"],
+                        remediation["flagged_analysis_ids"],
+                    )
         except Exception as exc:
             logger.warning("Auth startup seeding skipped: %s", exc)
 
@@ -234,7 +243,9 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     @api_router.get("/health", response_model=HealthResponse, tags=["Health"])
     def health_check(request: Request) -> HealthResponse:
         db_status = _check_database_health()
-        model_status = ModuleStatus(**request.app.state.model_service.get_status())
+        model_svc = request.app.state.model_service
+        model_cfg = settings.get_model_config()
+        model_status = ModuleStatus(**model_svc.get_status())
         gradcam_status = ModuleStatus(**request.app.state.gradcam_service.get_status())
         summary_status = ModuleStatus(
             **request.app.state.summary_service.get_summary_status()
@@ -242,6 +253,17 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         judge_status = ModuleStatus(
             **request.app.state.summary_service.get_judge_status()
         )
+        checkpoint_available = model_svc._has_valid_weights_file()
+        selected_model = (
+            model_cfg.get("selected_architecture")
+            or model_cfg.get("architecture")
+            or None
+        )
+        dataset_available = any(
+            p.suffix.lower() in {".png", ".jpg", ".jpeg", ".bmp", ".webp", ".tif"}
+            for p in settings.dataset_dir.rglob("*")
+            if p.is_file()
+        ) if settings.dataset_dir.is_dir() else False
         overall_status = "healthy" if db_status.available else "degraded"
         return HealthResponse(
             status=overall_status,
@@ -249,6 +271,13 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             version=__version__,
             environment=settings.app_env,
             mock_mode=settings.mock_mode,
+            dataset_available=dataset_available,
+            model_loaded=bool(model_svc.model_loaded),
+            selected_model=str(selected_model) if selected_model else None,
+            model_version=model_svc.model_version,
+            checkpoint_available=bool(checkpoint_available),
+            inference_available=bool(model_svc.model_loaded),
+            gradcam_available=bool(gradcam_status.available),
             database=db_status,
             model=model_status,
             gradcam=gradcam_status,
@@ -261,6 +290,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     api_router.include_router(doctor_routes.router)
     api_router.include_router(patient_routes.router)
     api_router.include_router(admin_routes.router)
+    api_router.include_router(examination_routes.router)
     api_router.include_router(image_routes.router)
     api_router.include_router(prediction_routes.router)
     api_router.include_router(summary_routes.router)

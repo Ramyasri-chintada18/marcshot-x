@@ -1,9 +1,8 @@
-import { FileText, Upload, ShieldCheck, UserCircle2, LogOut } from "lucide-react";
+import { FileText, Upload, UserCircle2, LogOut } from "lucide-react";
 
 const items = [
   { key: "reports", label: "Reports", icon: FileText },
   { key: "upload", label: "Upload MRI / Report", icon: Upload },
-  { key: "consents", label: "Consent & Access", icon: ShieldCheck },
   { key: "profile", label: "My Profile", icon: UserCircle2 },
 ];
 

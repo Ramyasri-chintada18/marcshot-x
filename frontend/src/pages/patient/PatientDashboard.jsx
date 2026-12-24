@@ -8,16 +8,13 @@ import {
   Clock,
   Download,
   FileText,
-  Layers,
   ShieldCheck,
-  Sparkles,
   Trash2,
   Upload,
 } from "lucide-react";
 import PatientSidebar from "../../components/layout/PatientSidebar";
 import { useAuth } from "../../context/AuthContext";
 import {
-  analyzePatientUpload,
   deletePatientUpload,
   downloadPatientReport,
   downloadPatientUpload,
@@ -33,13 +30,6 @@ import {
   uploadPatientFile,
 } from "../../services/authService";
 
-const CLASS_DISPLAY = {
-  glioma: "Glioma",
-  meningioma: "Meningioma",
-  pituitary: "Pituitary",
-  notumor: "No Tumor",
-};
-
 function formatFileSize(bytes) {
   if (!bytes || bytes < 1024) return `${bytes || 0} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -49,15 +39,11 @@ function formatFileSize(bytes) {
 function PatientUploadCard({
   upload,
   hospitals = [],
-  onAnalyze,
   onSendForReview,
   onDelete,
-  analyzingId,
   sendingId,
 }) {
   const [imageUrl, setImageUrl] = useState(null);
-  const [heatmapUrl, setHeatmapUrl] = useState(null);
-  const [showHeatmap, setShowHeatmap] = useState(false);
   const [targetHospitalId, setTargetHospitalId] = useState(
     upload.sent_to_hospital_id ? String(upload.sent_to_hospital_id) : ""
   );
@@ -69,8 +55,6 @@ function PatientUploadCard({
   useEffect(() => {
     let active = true;
     let objImg = null;
-    let objHeat = null;
-
     if (isImage) {
       fetchPatientUploadBlobUrl(upload.id, "file")
         .then((url) => {
@@ -79,31 +63,16 @@ function PatientUploadCard({
         })
         .catch(() => {});
     }
-    if (upload.heatmap_url) {
-      fetchPatientUploadBlobUrl(upload.id, "heatmap")
-        .then((url) => {
-          objHeat = url;
-          if (active) setHeatmapUrl(url);
-        })
-        .catch(() => {});
-    }
-
     return () => {
       active = false;
       if (objImg) window.URL.revokeObjectURL(objImg);
-      if (objHeat) window.URL.revokeObjectURL(objHeat);
     };
-  }, [upload.id, upload.heatmap_url, isImage]);
+  }, [upload.id, isImage]);
 
-  const classScores = upload.class_scores || {};
-  const scoreEntries = Object.entries(classScores);
-  const predDisplay =
-    CLASS_DISPLAY[String(upload.predicted_class || "").toLowerCase()] ||
-    upload.predicted_class;
+  const statusLabel = upload.examination_status || "Submitted";
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-      {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <FileText className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
@@ -119,126 +88,64 @@ function PatientUploadCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {upload.is_mock && upload.analysis_status === "completed" && (
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-semibold">
-              DEMO / MOCK AI
-            </span>
-          )}
-          {upload.analysis_status === "completed" && upload.flagged && (
+          {upload.needs_rereview_mock && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">
-              <AlertTriangle className="w-3 h-3" /> Flagged for Review
-            </span>
-          )}
-          {upload.analysis_status === "completed" && !upload.flagged && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
-              <CheckCircle2 className="w-3 h-3" /> Analyzed
+              <AlertTriangle className="w-3 h-3" /> Mock Output — Re-review Required
             </span>
           )}
           <span
-            className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
-              upload.upload_type === "mri_scan"
-                ? "bg-sky-100 text-sky-800"
-                : "bg-slate-100 text-slate-700"
+            className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+              upload.is_approved
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-sky-100 text-sky-800"
             }`}
           >
-            {upload.upload_type === "mri_scan" ? "MRI Scan" : "Past Report"}
+            {statusLabel}
           </span>
         </div>
       </div>
 
-      {/* Content Grid: Image + AI Text Finding */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
         {isImage && (
-          <div className="space-y-2">
-            <div className="bg-slate-950 rounded-xl overflow-hidden h-56 flex items-center justify-center">
-              {showHeatmap && heatmapUrl ? (
-                <img
-                  src={heatmapUrl}
-                  alt="Grad-CAM Attention Heatmap"
-                  className="max-h-full max-w-full object-contain"
-                />
-              ) : imageUrl ? (
-                <img
-                  src={imageUrl}
-                  alt={upload.title}
-                  className="max-h-full max-w-full object-contain"
-                />
-              ) : (
-                <span className="text-xs text-slate-400">Loading scan preview...</span>
-              )}
-            </div>
-            {heatmapUrl && (
-              <button
-                type="button"
-                onClick={() => setShowHeatmap((prev) => !prev)}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700"
-              >
-                <Layers className="w-3.5 h-3.5 text-teal-600" />
-                {showHeatmap ? "Show Original MRI" : "Show AI Attention Heatmap"}
-              </button>
+          <div className="bg-slate-950 rounded-xl overflow-hidden h-44 flex items-center justify-center">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={upload.title}
+                className="max-h-full max-w-full object-contain"
+              />
+            ) : (
+              <span className="text-xs text-slate-400">Loading scan preview...</span>
             )}
           </div>
         )}
 
-        <div className={isImage ? "lg:col-span-2 space-y-3" : "lg:col-span-3 space-y-3"}>
-          {/* AI Preliminary Text Summary */}
-          <div className="rounded-xl bg-[#f0f7ff] border border-sky-200 p-4 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0f2942] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-teal-600" />
-                AI Analysis Finding (Text Format)
-              </p>
-              {upload.analysis_status === "completed" && predDisplay && (
-                <span className="text-xs font-semibold text-teal-800">
-                  Detected: {predDisplay} ({((upload.confidence_score || 0) * 100).toFixed(1)}%)
-                </span>
-              )}
-            </div>
-
-            {upload.ai_summary ? (
-              <p className="text-sm text-slate-800 whitespace-pre-line leading-relaxed">
-                {upload.ai_summary}
-              </p>
-            ) : (
-              <p className="text-xs text-slate-600">
-                No AI text summary generated yet. Click{" "}
-                <strong>Analyze with AI</strong> below to inspect this MRI scan.
-              </p>
-            )}
+        <div className={isImage ? "md:col-span-2 space-y-2 text-sm text-slate-700" : "md:col-span-3 space-y-2 text-sm text-slate-700"}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p>
+              <strong className="text-slate-600">Selected Hospital:</strong>{" "}
+              {upload.sent_to_hospital_name || "Not yet selected"}
+            </p>
+            <p>
+              <strong className="text-slate-600">Assigned Radiologist:</strong>{" "}
+              {upload.assigned_radiologist || "Pending assignment"}
+            </p>
+            <p>
+              <strong className="text-slate-600">Examination Status:</strong>{" "}
+              {statusLabel}
+            </p>
+            <p>
+              <strong className="text-slate-600">Approved Report:</strong>{" "}
+              {upload.is_approved ? "Available under Doctor Approved" : "Not yet published"}
+            </p>
           </div>
 
-          {/* Class Probability Breakdown */}
-          {scoreEntries.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {scoreEntries.map(([key, val]) => {
-                const pct = Math.round(Number(val) * 1000) / 10;
-                const isTop =
-                  String(key).toLowerCase() ===
-                  String(upload.predicted_class || "").toLowerCase();
-                return (
-                  <div
-                    key={key}
-                    className={`rounded-lg border p-2 text-xs ${
-                      isTop
-                        ? "border-teal-400 bg-teal-50/70"
-                        : "border-slate-200 bg-slate-50"
-                    }`}
-                  >
-                    <p className="text-slate-600 font-medium">
-                      {CLASS_DISPLAY[String(key).toLowerCase()] || key}
-                    </p>
-                    <p className="text-sm font-bold text-[#0f2942] mt-0.5">{pct}%</p>
-                    <div className="mt-1 h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${isTop ? "bg-teal-600" : "bg-slate-400"}`}
-                        style={{ width: `${Math.min(100, pct)}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <p className="text-xs text-slate-500 leading-relaxed">
+            For patient safety, raw AI predictions, confidence scores, unapproved summaries, and
+            internal attention heatmaps are restricted to verified radiologists. Once a doctor
+            completes review and approves your report, it will appear under{" "}
+            <strong>Doctor Approved</strong>.
+          </p>
 
           {upload.notes && (
             <p className="text-xs text-slate-600">
@@ -248,23 +155,14 @@ function PatientUploadCard({
         </div>
       </div>
 
-      {/* Doctor Review Routing Bar */}
-      {isImage && upload.analysis_status === "completed" && (
+      {/* Request Doctor Review Bar */}
+      {isImage && (
         <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          {upload.sent_to_hospital_name ? (
-            <span className="text-slate-700">
-              Sent to <strong>{upload.sent_to_hospital_name}</strong> · Doctor Review Status:{" "}
-              <strong className="uppercase text-teal-700">
-                {upload.review_status === "accepted" || upload.review_status === "corrected"
-                  ? "Doctor Approved"
-                  : upload.review_status || "Pending"}
-              </strong>
-            </span>
-          ) : (
-            <span className="text-slate-600">
-              Send this MRI scan & AI finding to a verified hospital doctor for approval:
-            </span>
-          )}
+          <span className="text-slate-600">
+            {upload.sent_to_hospital_name
+              ? `Submitted to ${upload.sent_to_hospital_name} for doctor review.`
+              : "Choose a verified hospital to request radiologist review:"}
+          </span>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={targetHospitalId}
@@ -289,37 +187,22 @@ function PatientUploadCard({
                 ? "Sending..."
                 : upload.sent_to_hospital_id
                 ? "Update Hospital"
-                : "Send to Doctor"}
+                : "Request Review"}
             </button>
           </div>
         </div>
       )}
 
-      {/* Footer Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
         <span className="text-[11px] text-slate-400">
-          Preliminary AI output only — confirm with a certified radiologist.
+          Clinical AI analysis and approval are performed exclusively by verified doctors.
         </span>
-        <div className="flex flex-wrap items-center gap-2">
-          {isImage && (
-            <button
-              onClick={() => onAnalyze(upload.id)}
-              disabled={analyzingId === upload.id}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0f2942] text-white hover:bg-[#153a5c] font-medium disabled:opacity-50"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              {analyzingId === upload.id
-                ? "Analyzing..."
-                : upload.analysis_status === "completed"
-                ? "Re-run AI Analysis"
-                : "Analyze with AI"}
-            </button>
-          )}
+        <div className="flex items-center gap-2">
           <button
             onClick={() => downloadPatientUpload(upload.id, upload.original_filename)}
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 font-medium"
           >
-            <Download className="w-3.5 h-3.5" /> Download
+            <Download className="w-3.5 h-3.5" /> Download File
           </button>
           <button
             onClick={() => onDelete(upload.id)}
@@ -346,13 +229,11 @@ export default function PatientDashboard() {
   const [consentHospitalId, setConsentHospitalId] = useState("");
   const [consentDays, setConsentDays] = useState(90);
 
-  // Upload form state
   const [uploadFile, setUploadFile] = useState(null);
   const [uploadType, setUploadType] = useState("mri_scan");
   const [uploadTitle, setUploadTitle] = useState("");
   const [uploadNotes, setUploadNotes] = useState("");
   const [uploading, setUploading] = useState(false);
-  const [analyzingId, setAnalyzingId] = useState(null);
   const [sendingId, setSendingId] = useState(null);
   const [uploadHospitalId, setUploadHospitalId] = useState(
     user?.patient?.preferred_hospital_id
@@ -409,9 +290,7 @@ export default function PatientDashboard() {
         notes: uploadNotes.trim(),
         hospitalId: uploadHospitalId || null,
       });
-      setMessage(
-        res.message || "Uploaded and analyzed! See your AI text summary in Reports."
-      );
+      setMessage(res.message || "Examination submitted for radiologist review.");
       setUploadFile(null);
       setUploadTitle("");
       setUploadNotes("");
@@ -426,28 +305,13 @@ export default function PatientDashboard() {
     }
   };
 
-  const handleAnalyzeUpload = async (id) => {
-    setAnalyzingId(id);
-    setError("");
-    setMessage("");
-    try {
-      const res = await analyzePatientUpload(id);
-      setMessage(res.message || "AI analysis completed.");
-      await loadData();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setAnalyzingId(null);
-    }
-  };
-
   const handleSendForReview = async (id, hospitalId) => {
     setSendingId(id);
     setError("");
     setMessage("");
     try {
       const res = await sendPatientUploadForReview(id, hospitalId);
-      setMessage(res.message || "Sent to doctor dashboard for approval.");
+      setMessage(res.message || "Review request sent to hospital.");
       await loadData();
     } catch (err) {
       setError(err.message);
@@ -567,15 +431,14 @@ export default function PatientDashboard() {
             </div>
           )}
 
-          {/* REPORTS SECTION */}
           {activeTab === "reports" && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-2xl font-bold text-[#0f2942]">Reports</h2>
                   <p className="text-sm text-slate-500">
-                    View AI text findings from your uploaded MRI scans, saved past reports, and
-                    doctor-approved hospital reports.
+                    Track your MRI examinations, request radiologist review, and download
+                    doctor-approved reports.
                   </p>
                 </div>
                 <button
@@ -589,9 +452,9 @@ export default function PatientDashboard() {
               <div className="flex flex-wrap gap-2">
                 {[
                   { key: "all", label: `All (${reports.length + uploads.length})` },
-                  { key: "past", label: `Uploaded Scans & Past Reports (${uploads.length})` },
                   { key: "approved", label: "Doctor Approved" },
                   { key: "pending", label: "Pending Review" },
+                  { key: "past", label: `Uploaded Scans & Past Reports (${uploads.length})` },
                 ].map((f) => (
                   <button
                     key={f.key}
@@ -607,39 +470,10 @@ export default function PatientDashboard() {
                 ))}
               </div>
 
-              {/* Uploaded MRI Scans & Past Reports WITH AI Text Findings */}
-              {showUploads && (
-                <div className="space-y-4">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
-                    Uploaded MRI Scans & Past Reports (with AI Text Analysis)
-                  </h3>
-                  {uploads.map((u) => (
-                    <PatientUploadCard
-                      key={u.id}
-                      upload={u}
-                      hospitals={hospitals}
-                      analyzingId={analyzingId}
-                      sendingId={sendingId}
-                      onAnalyze={handleAnalyzeUpload}
-                      onSendForReview={handleSendForReview}
-                      onDelete={handleDeleteUpload}
-                    />
-                  ))}
-                  {uploads.length === 0 && (
-                    <div className="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center text-sm text-slate-500">
-                      No past reports or MRI scans uploaded yet. Click{" "}
-                      <strong>Upload MRI / Report</strong> to upload a scan and generate a text AI
-                      analysis summary.
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* New & Doctor-Reviewed Hospital Reports */}
               {showNewReports && (
                 <div className="space-y-3">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
-                    Hospital-Reviewed Reports
+                    Doctor-Reviewed Reports
                   </h3>
                   {filteredReports.map((r) => (
                     <div
@@ -669,20 +503,33 @@ export default function PatientDashboard() {
                         </span>
                       </div>
 
-                      {r.is_approved ? (
+                      {r.is_approved && !r.re_review_required ? (
                         <div className="space-y-3">
-                          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-800">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                              Approved Summary
+                          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-800 space-y-1.5">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                              Radiologist-Approved Findings
                             </p>
-                            <p>{r.approved_summary}</p>
+                            <p>{r.reviewed_findings || r.approved_summary}</p>
+                            {r.impression && (
+                              <p className="text-xs text-slate-700 pt-1">
+                                <strong>Impression:</strong> {r.impression}
+                              </p>
+                            )}
+                            {r.radiologist_name && (
+                              <p className="text-[11px] text-slate-500">
+                                Approved by: {r.radiologist_name}
+                                {r.approval_date ? ` · ${r.approval_date}` : ""}
+                              </p>
+                            )}
                           </div>
                           {r.doctor_recommendations && (
                             <div className="text-xs text-slate-700">
-                              <strong>Doctor Recommendations:</strong> {r.doctor_recommendations}
+                              <strong>Recommendations:</strong> {r.doctor_recommendations}
                             </div>
                           )}
-                          <p className="text-xs text-slate-500">{r.follow_up_info}</p>
+                          <p className="text-xs text-slate-500">
+                            <strong>Follow-up:</strong> {r.follow_up_info}
+                          </p>
                           <button
                             onClick={() => downloadPatientReport(r.analysis_id)}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold"
@@ -691,7 +538,10 @@ export default function PatientDashboard() {
                           </button>
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-600 bg-amber-50 border border-amber-100 rounded-xl p-3">
+                        <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                          {r.re_review_required && (
+                            <strong className="block mb-0.5">RE_REVIEW_REQUIRED:</strong>
+                          )}
                           {r.follow_up_info}
                         </p>
                       )}
@@ -699,7 +549,30 @@ export default function PatientDashboard() {
                   ))}
                   {filteredReports.length === 0 && (
                     <div className="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center text-sm text-slate-500">
-                      No hospital-reviewed reports available yet.
+                      No doctor-approved reports available yet.
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {showUploads && (
+                <div className="space-y-4">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+                    Uploaded MRI Examinations & Past Reports
+                  </h3>
+                  {uploads.map((u) => (
+                    <PatientUploadCard
+                      key={u.id}
+                      upload={u}
+                      hospitals={hospitals}
+                      sendingId={sendingId}
+                      onSendForReview={handleSendForReview}
+                      onDelete={handleDeleteUpload}
+                    />
+                  ))}
+                  {uploads.length === 0 && (
+                    <div className="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center text-sm text-slate-500">
+                      No past reports or MRI scans uploaded yet.
                     </div>
                   )}
                 </div>
@@ -707,7 +580,6 @@ export default function PatientDashboard() {
             </div>
           )}
 
-          {/* UPLOAD TAB */}
           {activeTab === "upload" && (
             <form
               onSubmit={handleFileUpload}
@@ -718,9 +590,8 @@ export default function PatientDashboard() {
                   <Upload className="w-5 h-5 text-teal-600" /> Upload MRI Scan or Past Report
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  When you upload an <strong>MRI Scan Image</strong> (PNG, JPG, JPEG, WEBP), AI
-                  automatically analyzes it and writes a plain-English <strong>text summary</strong>{" "}
-                  of potential findings (plus an attention heatmap) in your Reports section.
+                  Supported formats: PNG, JPG, JPEG, WEBP, PDF, TXT (max 20 MB). Uploaded MRI
+                  examinations are routed to your selected hospital for review by a verified doctor.
                 </p>
               </div>
 
@@ -733,7 +604,7 @@ export default function PatientDashboard() {
                   onChange={(e) => setUploadType(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
                 >
-                  <option value="mri_scan">MRI Scan Image (auto-analyzes with AI)</option>
+                  <option value="mri_scan">MRI Scan Image</option>
                   <option value="past_report">Past Medical Report (PDF / Image / TXT)</option>
                 </select>
               </div>
@@ -767,7 +638,7 @@ export default function PatientDashboard() {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                  Send to Hospital for Doctor Approval (Optional)
+                  Send to Hospital for Doctor Review (Optional)
                 </label>
                 <select
                   value={uploadHospitalId}
@@ -801,13 +672,12 @@ export default function PatientDashboard() {
                 disabled={uploading}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold disabled:opacity-60"
               >
-                <Sparkles className="w-4 h-4" />
-                {uploading ? "Uploading & Analyzing..." : "Upload & Analyze with AI"}
+                <Upload className="w-4 h-4" />
+                {uploading ? "Submitting..." : "Submit Examination"}
               </button>
             </form>
           )}
 
-          {/* CONSENT & ACCESS */}
           {activeTab === "consents" && (
             <div className="space-y-5">
               <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-900">
@@ -897,7 +767,6 @@ export default function PatientDashboard() {
             </div>
           )}
 
-          {/* PROFILE TAB */}
           {activeTab === "profile" && (
             <form
               onSubmit={handleProfileSave}

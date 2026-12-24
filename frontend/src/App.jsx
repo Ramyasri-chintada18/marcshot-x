@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, getDashboardPathForRole, useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import Login from "./pages/auth/Login";
+import LandingPage from "./pages/LandingPage";
 import AdminLogin from "./pages/auth/AdminLogin";
 import Signup from "./pages/auth/Signup";
 import ForgotPassword from "./pages/auth/ForgotPassword";
@@ -21,7 +22,7 @@ function HomeRedirect() {
     );
   }
   if (!isAuthenticated || !user) {
-    return <Navigate to="/login" replace />;
+    return <LandingPage />;
   }
   return <Navigate to={getDashboardPathForRole(user.role)} replace />;
 }

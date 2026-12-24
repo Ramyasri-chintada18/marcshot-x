@@ -24,8 +24,14 @@ pandas>=2.2.0
 scikit-learn>=1.4.0
 matplotlib>=3.8.0
 
-# Generative AI (Google Gen AI SDK)
+# Generative AI (Google Gen AI SDK & Groq)
 google-genai>=1.0.0
+groq>=0.11.0
+
+# Authentication & security
+PyJWT>=2.9.0
+pwdlib[argon2]>=0.2.1
+email-validator>=2.2.0
 
 # Testing
 pytest>=8.0.0

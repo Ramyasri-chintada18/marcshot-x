@@ -187,6 +187,61 @@ export default function AdminDashboard() {
                   accent="slate"
                 />
               </div>
+
+              {stats.service_status && (
+                <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+                  <h3 className="text-base font-bold text-[#0f2942]">AI Pipeline Service Status</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    {Object.entries(stats.service_status)
+                      .filter(([, v]) => v && typeof v === "object" && "available" in v)
+                      .map(([name, info]) => (
+                        <div
+                          key={name}
+                          className="border border-slate-200 rounded-xl p-3 space-y-1 bg-slate-50"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-slate-800 capitalize">
+                              {name.replace(/_/g, " ")}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                info.available
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {info.available ? "READY" : "UNAVAILABLE"}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-500">{info.detail}</p>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+
+              {stats.pipeline_statistics && (
+                <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+                  <h3 className="text-base font-bold text-[#0f2942]">Aggregate Pipeline Statistics</h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    {[
+                      ["Real Model Predictions", stats.pipeline_statistics.real_model_predictions],
+                      ["Real LLM Summaries", stats.pipeline_statistics.real_llm_summaries],
+                      ["Evaluated Summaries", stats.pipeline_statistics.evaluated_summaries],
+                      ["Requiring Revision", stats.pipeline_statistics.summaries_requiring_revision],
+                      ["Failed LLM Requests", stats.pipeline_statistics.failed_llm_requests],
+                      ["Pending Doctor Reviews", stats.pipeline_statistics.pending_radiologist_reviews],
+                      ["Published Reports", stats.pipeline_statistics.published_reports],
+                      ["Mock Flagged Re-review", stats.pipeline_statistics.mock_reports_flagged_re_review],
+                    ].map(([label, val]) => (
+                      <div key={label} className="border border-slate-200 rounded-xl p-3">
+                        <p className="text-slate-500 text-[11px]">{label}</p>
+                        <p className="text-xl font-bold text-[#0f2942] mt-0.5">{val ?? 0}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

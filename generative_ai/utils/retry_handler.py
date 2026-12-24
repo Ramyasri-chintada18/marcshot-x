@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+import time
 from typing import Callable, TypeVar
 
 import httpx
-from tenacity import (
-    retry,
-    retry_if_exception,
-    stop_after_attempt,
-    wait_exponential,
-)
+
+try:
+    from tenacity import (
+        retry,
+        retry_if_exception,
+        stop_after_attempt,
+        wait_exponential,
+    )
+    _HAS_TENACITY = True
+except ImportError:
+    _HAS_TENACITY = False
 
 T = TypeVar("T")
 
@@ -35,13 +41,27 @@ def execute_with_retry(
     """Execute ``func`` with bounded exponential backoff on transient failures."""
     attempts = max(1, int(max_retries))
 
-    @retry(
-        reraise=True,
-        stop=stop_after_attempt(attempts),
-        wait=wait_exponential(multiplier=1, min=min_wait_sec, max=max_wait_sec),
-        retry=retry_if_exception(_is_retryable_error),
-    )
-    def _wrapped() -> T:
-        return func()
+    if _HAS_TENACITY:
+        @retry(
+            reraise=True,
+            stop=stop_after_attempt(attempts),
+            wait=wait_exponential(multiplier=1, min=min_wait_sec, max=max_wait_sec),
+            retry=retry_if_exception(_is_retryable_error),
+        )
+        def _wrapped() -> T:
+            return func()
 
-    return _wrapped()
+        return _wrapped()
+
+    last_exc: BaseException | None = None
+    for idx in range(attempts):
+        try:
+            return func()
+        except BaseException as exc:
+            last_exc = exc
+            if idx + 1 >= attempts or not _is_retryable_error(exc):
+                raise
+            wait_sec = min(max_wait_sec, max(min_wait_sec, float(2 ** idx)))
+            time.sleep(wait_sec)
+    assert last_exc is not None
+    raise last_exc

@@ -9,7 +9,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from generative_ai.config import ENV_PATH
+from generative_ai.config import ENV_PATH, PROJECT_ROOT
 from generative_ai.utils.logger import get_logger
 from generative_ai.utils.retry_handler import execute_with_retry
 
@@ -58,35 +58,53 @@ class LLMSettings:
 
 
 def load_llm_settings(env_path: Path = ENV_PATH, override: bool = False) -> LLMSettings:
-    """Load LLM settings from project root `.env` (supports Groq & Gemini)."""
+    """Load LLM settings from ``backend/.env`` and project root ``.env`` (supports Groq & Gemini)."""
+    backend_env = PROJECT_ROOT / "backend" / ".env"
+    if backend_env.is_file():
+        load_dotenv(dotenv_path=backend_env, override=override)
     if env_path.is_file():
         load_dotenv(dotenv_path=env_path, override=override)
 
     explicit_provider = (os.getenv("LLM_PROVIDER") or "").strip().lower()
     gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    groq_key = (os.getenv("GROQ_API_KEY") or "").strip()
     generic_key = (os.getenv("LLM_API_KEY") or "").strip()
 
     if explicit_provider in {"groq", "gemini"}:
         provider = explicit_provider
-    elif gemini_key and gemini_key.lower() not in {"your_api_key_here", "replace_me"}:
-        provider = "gemini"
+    elif groq_key and groq_key.lower() not in {"your_groq_api_key_here", "replace_me"}:
+        provider = "groq"
     elif generic_key.startswith("gsk_"):
         provider = "groq"
-    else:
+    elif gemini_key and gemini_key.lower() not in {"your_api_key_here", "replace_me"}:
         provider = "gemini"
+    else:
+        provider = "groq"
 
     if provider == "groq":
-        api_key = generic_key or (os.getenv("GROQ_API_KEY") or "").strip()
-        generator_model = (os.getenv("LLM_MODEL") or os.getenv("GROQ_MODEL") or "").strip()
-        judge_model = (os.getenv("LLM_JUDGE_MODEL") or generator_model).strip()
+        api_key = (
+            (generic_key if generic_key.lower() not in {"your_api_key_here", "replace_me"} else "")
+            or groq_key
+        ).strip()
+        generator_model = (
+            os.getenv("LLM_GENERATOR_MODEL")
+            or os.getenv("LLM_MODEL")
+            or os.getenv("GROQ_MODEL")
+            or "openai/gpt-oss-120b"
+        ).strip()
+        judge_model = (os.getenv("LLM_JUDGE_MODEL") or "openai/gpt-oss-20b").strip()
     else:
         api_key = gemini_key
-        generator_model = (os.getenv("GEMINI_MODEL") or "").strip()
-        judge_model = (os.getenv("GEMINI_JUDGE_MODEL") or generator_model).strip()
+        generator_model = (
+            os.getenv("LLM_GENERATOR_MODEL") or os.getenv("GEMINI_MODEL") or ""
+        ).strip()
+        judge_model = (
+            os.getenv("LLM_JUDGE_MODEL") or os.getenv("GEMINI_JUDGE_MODEL") or ""
+        ).strip()
 
     mock_mode = _parse_bool(os.getenv("MOCK_MODE"), default=True)
     temperature = float(os.getenv("LLM_TEMPERATURE", "0.1"))
-    timeout_sec = float(os.getenv("LLM_TIMEOUT", "60"))
+    timeout_sec = float(os.getenv("LLM_TIMEOUT") or os.getenv("LLM_TIMEOUT_SECONDS") or "60")
     max_retries = int(os.getenv("LLM_MAX_RETRIES", "3"))
 
     return LLMSettings(
@@ -101,14 +119,37 @@ def load_llm_settings(env_path: Path = ENV_PATH, override: bool = False) -> LLMS
     )
 
 
+def validate_distinct_models(settings: LLMSettings) -> None:
+    """Reject silently reusing the same model for both Summary Generator and Independent Judge."""
+    gen = (settings.generator_model or "").strip().lower()
+    jdg = (settings.judge_model or "").strip().lower()
+    if not gen or not jdg:
+        raise LLMConfigurationError(
+            "Both LLM_GENERATOR_MODEL and LLM_JUDGE_MODEL must be explicitly configured."
+        )
+    if gen == jdg:
+        raise LLMConfigurationError(
+            f"Summary Generator and Independent LLM Judge must use different models "
+            f"(both configured as '{settings.generator_model}')."
+        )
+
+
 def validate_live_settings(settings: LLMSettings, role: str = "generator") -> str:
-    """Ensure API key and model ID are configured when running in live mode."""
-    key_var = "LLM_API_KEY" if settings.provider == "groq" else "GEMINI_API_KEY"
-    if not settings.api_key or settings.api_key.lower() in {"your_api_key_here", "replace_me"}:
+    """Ensure API key, distinct models, and requested model ID are valid in live mode."""
+    key_var = "GROQ_API_KEY / LLM_API_KEY" if settings.provider == "groq" else "GEMINI_API_KEY"
+    if not settings.api_key or settings.api_key.lower() in {
+        "your_api_key_here",
+        "your_groq_api_key_here",
+        "existing_groq_api_key",
+        "replace_me",
+    }:
         raise LLMConfigurationError(f"{key_var} is missing or still a placeholder.")
+    validate_distinct_models(settings)
     model_id = settings.generator_model if role == "generator" else settings.judge_model
     if not model_id or model_id.lower() in {"your_model_name_here", "replace_me"}:
-        env_var = ("LLM_MODEL" if role == "generator" else "LLM_JUDGE_MODEL") if settings.provider == "groq" else ("GEMINI_MODEL" if role == "generator" else "GEMINI_JUDGE_MODEL")
+        env_var = (
+            "LLM_GENERATOR_MODEL" if role == "generator" else "LLM_JUDGE_MODEL"
+        )
         raise LLMConfigurationError(f"{env_var} is missing or still a placeholder.")
     return model_id
 

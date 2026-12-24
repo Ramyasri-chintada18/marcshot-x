@@ -183,12 +183,13 @@ def test_full_multi_hospital_authorization_and_isolation(test_env):
         )
         assert rev.status_code == 201
 
-        # Patient now sees approved summary & can download report
+        # Strict clinical safety: mock-mode reports cannot be published/downloaded as verified real-model reports
         approved_reports = client.get("/api/v1/patients/reports", headers=h_p).json()["items"]
-        assert approved_reports[0]["is_approved"] is True
-        assert approved_reports[0]["approved_summary"]
+        assert approved_reports[0]["is_approved"] is False
+        assert approved_reports[0]["re_review_required"] is True
+        assert approved_reports[0]["report_status"] == "Re-review Required"
         dl = client.get(f"/api/v1/patients/reports/{anl_id}/download", headers=h_p)
-        assert dl.status_code == 200
+        assert dl.status_code == 403
 
         # Patient grants & revokes cross-hospital consent
         grant = client.post(
@@ -207,7 +208,6 @@ def test_full_multi_hospital_authorization_and_isolation(test_env):
         assert "user_signup" in actions
         assert "mri_analysis_created" in actions
         assert "review_submitted" in actions
-        assert "patient_downloaded_report" in actions
         assert "patient_consent_granted" in actions
         assert "patient_consent_revoked" in actions
 
@@ -346,8 +346,9 @@ def test_patient_upload_sent_to_doctor_dashboard_and_approved(test_env):
         )
         assert rev.status_code == 200
 
-        # Patient now sees it under Doctor Approved reports!
+        # Strict clinical safety: mock AI report is flagged RE_REVIEW_REQUIRED instead of verified approval
         reps = client.get("/api/v1/patients/reports", headers=h_p).json()["items"]
         assert len(reps) == 1
-        assert reps[0]["is_approved"] is True
-        assert reps[0]["doctor_recommendations"] == "Reviewed and approved."
+        assert reps[0]["is_approved"] is False
+        assert reps[0]["re_review_required"] is True
+        assert reps[0]["report_status"] == "Re-review Required"

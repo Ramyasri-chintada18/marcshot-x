@@ -19,10 +19,20 @@ function useAuthImage(rawUrl) {
       return;
     }
 
+    let reqUrl = rawUrl;
+    try {
+      if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
+        const parsed = new URL(rawUrl);
+        reqUrl = `${parsed.pathname}${parsed.search}`;
+      }
+    } catch {
+      reqUrl = rawUrl;
+    }
+
     let active = true;
     let objUrl = null;
     api
-      .get(rawUrl, { responseType: "blob", baseURL: "" })
+      .get(reqUrl, { responseType: "blob", baseURL: "" })
       .then((res) => {
         objUrl = window.URL.createObjectURL(new Blob([res.data]));
         if (active) setResolved(objUrl);

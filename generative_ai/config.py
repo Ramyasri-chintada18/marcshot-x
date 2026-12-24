@@ -44,7 +44,7 @@ DOCUMENTATION_DIR: Path = PROJECT_ROOT / "documentation"
 LOW_CONFIDENCE_THRESHOLD: float = 0.70
 CLASS_SCORE_SUM_TOLERANCE: float = 0.02
 TUMOR_SCORE_TOLERANCE: float = 0.02
-MAX_REGENERATION_ATTEMPTS: int = 1
+MAX_REGENERATION_ATTEMPTS: int = 2
 
 # Initial summary quality gate thresholds (out of 25; refine via manual evaluation)
 QUALITY_PASS_MIN_SCORE: int = 22

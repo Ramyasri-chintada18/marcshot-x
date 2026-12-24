@@ -5,7 +5,11 @@ from __future__ import annotations
 import torch.nn as nn
 
 from ml_model.models.cnn import BaselineCNN
-from ml_model.models.resnet import BrainMRIResNet18
+
+try:
+    from ml_model.models.resnet import BrainMRIResNet18
+except ImportError:
+    BrainMRIResNet18 = None  # type: ignore[assignment,misc]
 
 
 def build_model(
@@ -20,6 +24,10 @@ def build_model(
     if key in {"baseline_cnn", "cnn"}:
         return BaselineCNN(num_classes=num_classes, dropout=dropout)
     if key in {"resnet18", "resnet"}:
+        if BrainMRIResNet18 is None:
+            raise ImportError(
+                "torchvision is required for ResNet18. Install torchvision to use architecture='resnet18'."
+            )
         return BrainMRIResNet18(
             num_classes=num_classes,
             pretrained=pretrained,

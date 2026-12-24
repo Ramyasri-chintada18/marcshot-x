@@ -136,15 +136,15 @@ class ModelService:
         arch = str(model_cfg.get("architecture", "resnet")).lower()
 
         candidates = (
-            [("ml_model.models.cnn", ["build_cnn", "create_model", "BrainMRICNN"])]
+            [("ml_model.models.cnn", ["BaselineCNN", "build_cnn", "create_model", "BrainMRICNN"])]
             if "cnn" in arch
-            else [("ml_model.models.resnet", ["build_resnet", "create_model", "BrainMRIResNet"])]
+            else [("ml_model.models.resnet", ["BrainMRIResNet18", "build_resnet", "create_model", "BrainMRIResNet"])]
         )
         # Also try the alternate module if the primary has no factory yet
         candidates.append(
-            ("ml_model.models.cnn", ["build_cnn", "create_model", "BrainMRICNN"])
+            ("ml_model.models.cnn", ["BaselineCNN", "build_cnn", "create_model", "BrainMRICNN"])
             if "cnn" not in arch
-            else ("ml_model.models.resnet", ["build_resnet", "create_model", "BrainMRIResNet"])
+            else ("ml_model.models.resnet", ["BrainMRIResNet18", "build_resnet", "create_model", "BrainMRIResNet"])
         )
 
         for module_name, attr_names in candidates:
